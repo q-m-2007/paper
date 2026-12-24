@@ -1,0 +1,10 @@
+{
+  "version": "mevis_valid793_native_p2a_gate_rescue_v1",
+  "rejected_a_frames": 1147,
+  "rescued_rejected_frames": 648,
+  "still_empty_rejected_frames": 499,
+  "mean_native_change_vs_current_rescue_total": -0.08397479672186303,
+  "final_native_total": 61.43142704987881,
+  "passes_61": true,
+  "current_native_total": 61.515401846600675
+}

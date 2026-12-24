@@ -1,0 +1,93 @@
+{
+  "version": "mevis_fresh70_transfer_p2a_gate_v1",
+  "model": {
+    "type": "HistGradientBoostingRegressor",
+    "common_features": 199,
+    "train_a_actions": 1641,
+    "threshold": 19.099237060546876,
+    "oof_weighted_delta": 1.0142328675842283,
+    "oof_selected": 755
+  },
+  "fresh": {
+    "a_actions": 724,
+    "a_kept": 425,
+    "a_rejected": 299,
+    "variants": [
+      {
+        "name": "p1",
+        "jf": 61.42219578269722,
+        "delta_vs_p1": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "drop_top1": 0.0,
+        "drop_top3": 0.0,
+        "drop_top5": 0.0,
+        "improved_gt_0_5": 0,
+        "regressed_lt_minus_0_5": 0,
+        "actions": 0
+      },
+      {
+        "name": "current_ab",
+        "jf": 63.660218524261694,
+        "delta_vs_p1": 2.2380227415644804,
+        "ci95": [
+          0.20750844708586708,
+          4.770580905722847
+        ],
+        "drop_top1": 1.5118324766243127,
+        "drop_top3": 0.3123783419170098,
+        "drop_top5": 0.04702867515472611,
+        "improved_gt_0_5": 19,
+        "regressed_lt_minus_0_5": 8,
+        "actions": 1638
+      },
+      {
+        "name": "a_gated_b_current",
+        "jf": 63.55530402266275,
+        "delta_vs_p1": 2.1331082399655528,
+        "ci95": [
+          0.4708854102049768,
+          4.279541042484618
+        ],
+        "drop_top1": 1.405397475002212,
+        "drop_top3": 0.6242010466173783,
+        "drop_top5": 0.3755290808695329,
+        "improved_gt_0_5": 23,
+        "regressed_lt_minus_0_5": 3,
+        "actions": 1339
+      },
+      {
+        "name": "a_gated_b_residual",
+        "jf": 63.309180639837905,
+        "delta_vs_p1": 1.886984857140688,
+        "ci95": [
+          0.368775917438511,
+          4.00668333286712
+        ],
+        "drop_top1": 1.155707086629161,
+        "drop_top3": 0.367144791955487,
+        "drop_top5": 0.16105212451287507,
+        "improved_gt_0_5": 12,
+        "regressed_lt_minus_0_5": 1,
+        "actions": 1167
+      },
+      {
+        "name": "a_gated_only",
+        "jf": 63.28152953832231,
+        "delta_vs_p1": 1.8593337556250955,
+        "ci95": [
+          0.3484556670279625,
+          3.9831669903765947
+        ],
+        "drop_top1": 1.1275299574420872,
+        "drop_top3": 0.3383716701706707,
+        "drop_top5": 0.13424383969608497,
+        "improved_gt_0_5": 8,
+        "regressed_lt_minus_0_5": 0,
+        "actions": 425
+      }
+    ]
+  }
+}

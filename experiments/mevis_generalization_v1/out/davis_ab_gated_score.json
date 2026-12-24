@@ -1,0 +1,9 @@
+{
+  "dataset": "Ref-DAVIS17 valid",
+  "protocol": "official DAVISEvaluation, four annotator groups",
+  "j_percent": 67.2,
+  "f_percent": 74.31,
+  "jf_percent": 70.76,
+  "assembled_predictions": "reports/mevis_generalization_v1/cross_gated/davis/evaluation/davis_official_predictions",
+  "log": "reports/mevis_generalization_v1/cross_gated/davis/evaluation/davis_official_eval.log"
+}

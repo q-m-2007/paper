@@ -1,0 +1,10 @@
+{
+  "rows": 1277,
+  "A": 363,
+  "B": 914,
+  "videos": 100,
+  "dense_dim": 44,
+  "dense_valid_dim": 12,
+  "d5_dim": 44,
+  "d5_valid_dim": 44
+}

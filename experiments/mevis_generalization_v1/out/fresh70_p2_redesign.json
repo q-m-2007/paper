@@ -1,0 +1,156 @@
+{
+  "version": "mevis_fresh70_p2_redesign_v1",
+  "protocol": {
+    "videos": 70,
+    "metric": "96x96 proxy J&F, expression/video macro",
+    "a_short": "seen committed P1 target and causal gap_age <= threshold",
+    "b_residual": "B action adds only always-shadow pixels within 2px dilation of P1 and bounded area",
+    "gt_used_only_for_evaluation": true
+  },
+  "variants": [
+    {
+      "name": "p1",
+      "jf": 61.42219578269722,
+      "delta_vs_p1": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "median_delta": 0.0,
+      "improved_gt_0_5": 0,
+      "regressed_lt_minus_0_5": 0,
+      "drop_top1_delta": 0.0,
+      "drop_top3_delta": 0.0,
+      "drop_top5_delta": 0.0,
+      "actions": 0
+    },
+    {
+      "name": "current_ab",
+      "jf": 63.660218524261694,
+      "delta_vs_p1": 2.2380227415644804,
+      "ci95": [
+        0.20750844708586708,
+        4.770580905722847
+      ],
+      "median_delta": 0.0,
+      "improved_gt_0_5": 19,
+      "regressed_lt_minus_0_5": 8,
+      "drop_top1_delta": 1.5118324766243127,
+      "drop_top3_delta": 0.3123783419170098,
+      "drop_top5_delta": 0.04702867515472611,
+      "actions": 1638
+    },
+    {
+      "name": "a_short2",
+      "jf": 61.394656178688784,
+      "delta_vs_p1": -0.027539604008442558,
+      "ci95": [
+        -0.10862768578265085,
+        0.035583540253253394
+      ],
+      "median_delta": 0.0,
+      "improved_gt_0_5": 1,
+      "regressed_lt_minus_0_5": 3,
+      "drop_top1_delta": -0.038457548078864555,
+      "drop_top3_delta": -0.05300058076182587,
+      "drop_top5_delta": -0.05777155869861806,
+      "actions": 18
+    },
+    {
+      "name": "a_short4",
+      "jf": 61.252111480653,
+      "delta_vs_p1": -0.17008430204420363,
+      "ci95": [
+        -0.42299995514597516,
+        0.008647773161071537
+      ],
+      "median_delta": 0.0,
+      "improved_gt_0_5": 1,
+      "regressed_lt_minus_0_5": 6,
+      "drop_top1_delta": -0.19324281322167086,
+      "drop_top3_delta": -0.21240630158053683,
+      "drop_top5_delta": -0.22231623831005698,
+      "actions": 37
+    },
+    {
+      "name": "a_short2_b_current",
+      "jf": 61.66843066302923,
+      "delta_vs_p1": 0.24623488033201454,
+      "ci95": [
+        -0.5585668726569659,
+        0.9075890603491845
+      ],
+      "median_delta": 0.0,
+      "improved_gt_0_5": 15,
+      "regressed_lt_minus_0_5": 6,
+      "drop_top1_delta": 0.11549130983993607,
+      "drop_top3_delta": -0.058930148391362736,
+      "drop_top5_delta": -0.17154264961659682,
+      "actions": 932
+    },
+    {
+      "name": "b_residual_r2_q50",
+      "jf": 61.44984688421282,
+      "delta_vs_p1": 0.027651101515592268,
+      "ci95": [
+        -0.05096441336539433,
+        0.0957601558412477
+      ],
+      "median_delta": 0.0,
+      "improved_gt_0_5": 4,
+      "regressed_lt_minus_0_5": 1,
+      "drop_top1_delta": 0.01251633199528006,
+      "drop_top3_delta": -0.0071408173745044785,
+      "drop_top5_delta": -0.02211125687424177,
+      "actions": 742
+    },
+    {
+      "name": "b_residual_r2_q100",
+      "jf": 61.44660457809207,
+      "delta_vs_p1": 0.024408795394845553,
+      "ci95": [
+        -0.11083196911470403,
+        0.1316807481532364
+      ],
+      "median_delta": 0.0,
+      "improved_gt_0_5": 5,
+      "regressed_lt_minus_0_5": 1,
+      "drop_top1_delta": -0.0004953961189413284,
+      "drop_top3_delta": -0.024684664444786758,
+      "drop_top5_delta": -0.04399464245961018,
+      "actions": 796
+    },
+    {
+      "name": "a_short2_b_residual_r2_q50",
+      "jf": 61.42230728020438,
+      "delta_vs_p1": 0.0001114975071498143,
+      "ci95": [
+        -0.10763632600773744,
+        0.09288293765174273
+      ],
+      "median_delta": 0.0,
+      "improved_gt_0_5": 5,
+      "regressed_lt_minus_0_5": 4,
+      "drop_top1_delta": -0.01542239670893692,
+      "drop_top3_delta": -0.03681906753930698,
+      "drop_top5_delta": -0.056502411803192557,
+      "actions": 760
+    },
+    {
+      "name": "a_short4_b_residual_r2_q50",
+      "jf": 61.279762582168615,
+      "delta_vs_p1": -0.1424332005286112,
+      "ci95": [
+        -0.3932428989867853,
+        0.05194485707365062
+      ],
+      "median_delta": 0.0,
+      "improved_gt_0_5": 5,
+      "regressed_lt_minus_0_5": 7,
+      "drop_top1_delta": -0.16519097110440314,
+      "drop_top3_delta": -0.19622478835801785,
+      "drop_top5_delta": -0.2208129240317099,
+      "actions": 779
+    }
+  ]
+}

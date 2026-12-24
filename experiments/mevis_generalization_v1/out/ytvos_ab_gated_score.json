@@ -1,0 +1,10 @@
+{
+  "dataset": "Ref-YouTube-VOS valid 1fps",
+  "protocol": "official scorer functions, per-expression, first frame skipped",
+  "expressions": 834,
+  "j_percent": 67.67,
+  "f_percent": 70.09,
+  "jf_percent": 68.88,
+  "per_expression_csv": "reports/mevis_generalization_v1/cross_gated/ytvos/evaluation/ytvos_per_expression.csv",
+  "log": "reports/mevis_generalization_v1/cross_gated/ytvos/evaluation/ytvos_official_eval.log"
+}
