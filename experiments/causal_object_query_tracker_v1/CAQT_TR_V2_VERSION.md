@@ -156,6 +156,24 @@ This version intentionally protects P1 and the non-target distribution; its
 formal fold-0 evaluation must confirm both target gains and retention before
 replacing either prior checkpoint.
 
+## v2.2 Retention-Aware Formal Fold-0 Evaluation
+
+Checkpoint: remote `causal_object_query_tracker_p2_retain_v1/caqt_p2.pt`
+
+- P1 is byte-for-byte behaviorally preserved relative to v2.0 on fold0:
+  target/non-target top-1 R50 `0.0 / 0.19375`, non-target union R50
+  `0.1875`, non-target union mIoU `0.2900`.
+- P2 non-target top-1 R50 `0.2563`, union R50 `0.2563`, top-1/union mIoU
+  `0.3096`; this is the strongest non-target result so far.
+- P2 target top-1/union R50 remains `0.0`; target mIoU is `0.0266`, slightly
+  better than v2.0 (`0.0238`) but below v2.1 (`0.0511`).
+
+Conclusion: v2.2 is the best retention checkpoint for non-target and is the
+preferred base for the next target-specific stage. The target R50 problem is
+not solved; it requires either stronger target sampling/optimization of the
+P2 high-resolution branch or an explicit high-resolution target-query
+objective, without unfreezing the whole P1 path.
+
 ## Files
 
 - `train_caqt.py`: CAQT P1 scaffold (existing)
