@@ -65,6 +65,28 @@ Full training status at commit time:
 - training continues after this commit; checkpoints and logs remain on the
   remote server and are intentionally excluded from Git.
 
+## Formal Held-out Fold-0 Evaluation (after epoch 5)
+
+Checkpoint: remote `causal_object_query_tracker_p2_v1/caqt_p2.pt`
+
+Protocol: 160 target + 160 non-target fold-0 anchors, causal up-to-K8
+context, resolution 392. The first 40 anchors of each bucket is also reported
+to align with the phase-1 evaluation convention.
+
+- Target bucket (all 160): P1 top-1 R50 `0.0000`, P2 top-1 R50 `0.0000`;
+  P1 top-1 mIoU `0.0221`, P2 top-1 mIoU `0.0238`.
+- Non-target bucket (all 160): P1 top-1 R50 `0.1938`, P2 top-1 R50
+  `0.2313`; P1 top-1 mIoU `0.2538`, P2 top-1 mIoU `0.2826`.
+- Non-target union R50: P1 `0.1875`, P2 `0.1938` (P1 union mIoU `0.2900`,
+  P2 union mIoU `0.2461`).
+- Phase-1-aligned first 40: non-target P1 top-1 R50 `0.1750`, P2 top-1
+  R50 `0.3250`; target remains `0.0000` for both.
+
+Interpretation: P2 provides a positive signal on the easier/non-target
+bucket, but the hard target bucket is still not solved. The union output
+and mIoU need separate calibration; this checkpoint is not a final P2
+replacement.
+
 ## Files
 
 - `train_caqt.py`: CAQT P1 scaffold (existing)

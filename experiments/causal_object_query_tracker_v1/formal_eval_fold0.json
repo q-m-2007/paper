@@ -1,0 +1,57 @@
+{
+  "checkpoint": "/mnt/data0/qiaomai/Documents/reports/causal_object_query_tracker_p2_v1/caqt_p2.pt",
+  "protocol": {
+    "fold": 0,
+    "context": "causal up-to-K8",
+    "resolution": 392,
+    "eval_limit_per_bucket": 160
+  },
+  "all_fold0": {
+    "target": {
+      "anchors": 160,
+      "p1_top1_r50": 0.0,
+      "p1_union_r50": 0.0,
+      "p2_top1_r50": 0.0,
+      "p2_union_r50": 0.0,
+      "p1_top1_miou": 0.022054508288855867,
+      "p1_union_miou": 0.019800085749770685,
+      "p2_top1_miou": 0.023757908461310318,
+      "p2_union_miou": 0.02095820255510792
+    },
+    "non_target": {
+      "anchors": 160,
+      "p1_top1_r50": 0.19375,
+      "p1_union_r50": 0.1875,
+      "p2_top1_r50": 0.23125,
+      "p2_union_r50": 0.19375,
+      "p1_top1_miou": 0.2537876881410344,
+      "p1_union_miou": 0.29001763707801964,
+      "p2_top1_miou": 0.2826255680091684,
+      "p2_union_miou": 0.24605389451530213
+    }
+  },
+  "phase1_40_each": {
+    "target": {
+      "anchors": 40,
+      "p1_top1_r50": 0.0,
+      "p1_union_r50": 0.0,
+      "p2_top1_r50": 0.0,
+      "p2_union_r50": 0.0,
+      "p1_top1_miou": 0.02606430109427953,
+      "p1_union_miou": 0.0098737461736817,
+      "p2_top1_miou": 0.02277550711153455,
+      "p2_union_miou": 0.02548573272841368
+    },
+    "non_target": {
+      "anchors": 40,
+      "p1_top1_r50": 0.175,
+      "p1_union_r50": 0.275,
+      "p2_top1_r50": 0.325,
+      "p2_union_r50": 0.175,
+      "p1_top1_miou": 0.2831967860781499,
+      "p1_union_miou": 0.3652386805750835,
+      "p2_top1_miou": 0.33103902703287735,
+      "p2_union_miou": 0.2643381643748274
+    }
+  }
+}
