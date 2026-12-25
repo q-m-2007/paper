@@ -94,6 +94,7 @@ def main():
     )
     parser.add_argument("--eval-limit", type=int, default=160)
     parser.add_argument("--resolution", type=int, default=392)
+    parser.add_argument("--out-json", type=Path, default=None)
     args = parser.parse_args()
 
     device = torch.device("cuda")
@@ -243,7 +244,11 @@ def main():
             "non_target": summarize(records_40["non_target"]),
         },
     }
-    out_path = P2_OUT / "formal_eval_fold0.json"
+    out_path = (
+        args.out_json
+        if args.out_json is not None
+        else args.ckpt.parent / "formal_eval_fold0.json"
+    )
     out_path.write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report, indent=2))
 

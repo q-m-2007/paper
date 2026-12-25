@@ -113,6 +113,27 @@ Follow-up targeting the fold-0 tiny-object failure:
 This v2.1 run is a targeted continuation experiment; it does not replace
 the v2 checkpoint until its formal fold-0 evaluation is completed.
 
+## v2.1 Formal Fold-0 Evaluation
+
+Checkpoint: remote `causal_object_query_tracker_p2_hr_v1/caqt_p2.pt`
+
+- Target bucket (160): P1/P2 top-1 R50 `0.0125/0.0125`; P2 top-1 mIoU
+  improved to `0.0511` from v2.0 `0.0238`.
+- Target first-40: P2 top-1 mIoU `0.0945`; target R50 becomes nonzero
+  (`0.025`).
+- Non-target bucket (160): P2 top-1 R50 `0.1813`, top-1 mIoU `0.2343`,
+  both below v2.0 (`0.2313 / 0.2826`).
+- Non-target P1 top-1 R50 also fell to `0.0313`, indicating the
+  small-target-biased continuation caused representation drift on the
+  easier/non-target distribution.
+
+Conclusion: small-target high-resolution training helps the previously
+zero target bucket, but 35% small-target sampling for 5 full epochs
+over-corrects and degrades non-target retention. v2.1 is not a final
+replacement; the next step is a lighter retention-aware continuation
+(lower small-target ratio / frozen backbone or P1 retention) rather than
+discarding the high-resolution branch.
+
 ## Files
 
 - `train_caqt.py`: CAQT P1 scaffold (existing)

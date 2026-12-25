@@ -1,0 +1,57 @@
+{
+  "checkpoint": "/mnt/data0/qiaomai/Documents/reports/causal_object_query_tracker_p2_hr_v1/caqt_p2.pt",
+  "protocol": {
+    "fold": 0,
+    "context": "causal up-to-K8",
+    "resolution": 392,
+    "eval_limit_per_bucket": 160
+  },
+  "all_fold0": {
+    "target": {
+      "anchors": 160,
+      "p1_top1_r50": 0.0125,
+      "p1_union_r50": 0.0,
+      "p2_top1_r50": 0.0125,
+      "p2_union_r50": 0.0125,
+      "p1_top1_miou": 0.046566337094491386,
+      "p1_union_miou": 0.02534731671276087,
+      "p2_top1_miou": 0.051130275422878055,
+      "p2_union_miou": 0.051130275422878055
+    },
+    "non_target": {
+      "anchors": 160,
+      "p1_top1_r50": 0.03125,
+      "p1_union_r50": 0.16875,
+      "p2_top1_r50": 0.18125,
+      "p2_union_r50": 0.18125,
+      "p1_top1_miou": 0.13047112083898985,
+      "p1_union_miou": 0.2663123498422877,
+      "p2_top1_miou": 0.23434983029072587,
+      "p2_union_miou": 0.23432123733531213
+    }
+  },
+  "phase1_40_each": {
+    "target": {
+      "anchors": 40,
+      "p1_top1_r50": 0.025,
+      "p1_union_r50": 0.0,
+      "p2_top1_r50": 0.025,
+      "p2_union_r50": 0.025,
+      "p1_top1_miou": 0.07709243612564279,
+      "p1_union_miou": 0.011354918189189007,
+      "p2_top1_miou": 0.0944775161233394,
+      "p2_union_miou": 0.0944775161233394
+    },
+    "non_target": {
+      "anchors": 40,
+      "p1_top1_r50": 0.05,
+      "p1_union_r50": 0.3,
+      "p2_top1_r50": 0.2,
+      "p2_union_r50": 0.2,
+      "p1_top1_miou": 0.11504812810535478,
+      "p1_union_miou": 0.33663161354838006,
+      "p2_top1_miou": 0.2579660633076066,
+      "p2_union_miou": 0.2579660633076066
+    }
+  }
+}
