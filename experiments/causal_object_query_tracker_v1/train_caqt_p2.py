@@ -81,6 +81,8 @@ def load_clip(
     clip_len,
     mode=None,
     end_pos=None,
+    small_prob=0.35,
+    empty_prob=0.15,
 ):
     video, exp_id, annos, nframes = row
     if nframes < clip_len:
@@ -100,9 +102,9 @@ def load_clip(
             draw = random.random()
             mode = (
                 "small"
-                if draw < 0.35
+                if draw < small_prob
                 else "empty"
-                if draw < 0.50
+                if draw < small_prob + empty_prob
                 else "uniform"
             )
         tries = 6 if mode != "uniform" else 1
@@ -447,6 +449,11 @@ def main():
     parser.add_argument("--eval-limit", type=int, default=16)
     parser.add_argument("--save-dir", default=str(OUT_DIR))
     parser.add_argument("--init-ckpt", type=Path, default=None)
+    parser.add_argument("--init-highres-ckpt", type=Path, default=None)
+    parser.add_argument("--freeze-backbone", action="store_true")
+    parser.add_argument("--freeze-p1", action="store_true")
+    parser.add_argument("--small-prob", type=float, default=0.35)
+    parser.add_argument("--empty-prob", type=float, default=0.15)
     parser.add_argument("--smoke", action="store_true")
     args = parser.parse_args()
     if args.smoke:
@@ -498,14 +505,29 @@ def main():
             map_location="cpu",
             weights_only=False,
         )
+        model_state = state["model"]
+        if args.init_highres_ckpt is not None:
+            hr_state = torch.load(
+                args.init_highres_ckpt,
+                map_location="cpu",
+                weights_only=False,
+            )["model"]
+            for key, value in hr_state.items():
+                if key.startswith("highres_"):
+                    model_state[key] = value
         result = model.load_state_dict(
-            state["model"], strict=False
+            model_state, strict=False
         )
         print(
             json.dumps(
                 {
                     "stage": "init_ckpt",
                     "path": str(args.init_ckpt),
+                    "highres_path": (
+                        str(args.init_highres_ckpt)
+                        if args.init_highres_ckpt is not None
+                        else None
+                    ),
                     "missing_keys": len(result.missing_keys),
                     "unexpected_keys": len(result.unexpected_keys),
                     "missing_sample": result.missing_keys[:8],
@@ -513,20 +535,62 @@ def main():
             ),
             flush=True,
         )
+    if args.freeze_p1:
+        p2_trainable = (
+            "highres_stem",
+            "highres_fuse",
+            "track_embed",
+            "track_time_embed",
+            "temporal_attn",
+            "temporal_norm",
+            "track_decoder",
+            "exist_embed",
+            "mask_token_encoder",
+            "p2_exist_head",
+            "p2_pixel_head",
+        )
+        for name, param in model.named_parameters():
+            param.requires_grad = name.startswith(p2_trainable)
+    elif args.freeze_backbone:
+        for name, param in model.named_parameters():
+            if (
+                name.startswith("dino.")
+                or name.startswith("text_model.")
+                or name.startswith("layer_proj")
+                or name.startswith("text_proj")
+                or name.startswith("fuse.")
+            ):
+                param.requires_grad = False
     backbone_params = list(model.dino.parameters()) + list(
         model.text_model.parameters()
     )
+    backbone_params = [
+        p for p in backbone_params if p.requires_grad
+    ]
     decoder_params = [
         p
         for n, p in model.named_parameters()
         if not n.startswith("dino.")
         and not n.startswith("text_model.")
+        and p.requires_grad
     ]
+    groups = []
+    if backbone_params:
+        groups.append(
+            {
+                "params": backbone_params,
+                "lr": args.lr_backbone,
+            }
+        )
+    if decoder_params:
+        groups.append(
+            {
+                "params": decoder_params,
+                "lr": args.lr_decoder,
+            }
+        )
     opt = torch.optim.AdamW(
-        [
-            {"params": backbone_params, "lr": args.lr_backbone},
-            {"params": decoder_params, "lr": args.lr_decoder},
-        ],
+        groups,
         weight_decay=1e-4,
     )
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
@@ -551,6 +615,8 @@ def main():
                     mask_dict,
                     args.resolution,
                     args.clip_len,
+                    small_prob=args.small_prob,
+                    empty_prob=args.empty_prob,
                 )
                 if clip is not None:
                     clips.append(clip)

@@ -117,7 +117,9 @@ class CausalObjectQueryP2Tracker(CausalObjectQuerySegmenter):
         for layer in self.layers:
             q = layer(q, memory, memory_mask)
         class_logits = self.class_head(q).squeeze(-1)
-        pixel_feat = self.pixel_head(visual_hr)
+        # P1 stays on the original low-resolution visual feature path so
+        # P2 high-resolution refinement does not alter P1 behavior.
+        pixel_feat = self.pixel_head(visual)
         ph, pw = pixel_feat.shape[-2:]
         qmask = torch.einsum(
             "bqd,bdn->bqn",

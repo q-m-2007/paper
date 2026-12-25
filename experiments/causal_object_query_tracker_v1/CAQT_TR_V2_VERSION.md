@@ -134,6 +134,28 @@ replacement; the next step is a lighter retention-aware continuation
 (lower small-target ratio / frozen backbone or P1 retention) rather than
 discarding the high-resolution branch.
 
+## Retention-Aware Continuation (v2.2)
+
+To preserve v2.0's non-target performance while keeping the high-resolution
+P2 branch:
+
+- P1 mask head is restored to the original low-resolution visual path;
+- high-resolution RGB stem/fusion is used only by the P2 mask head;
+- shared DINOv2/CLIP, P1 decoder, P1 class head, and P1 pixel head are
+  frozen during continuation;
+- only high-resolution P2 parameters and P2 temporal track heads train;
+- clip sampling changes to 15% small-target, 10% empty, and 75% uniform;
+- initialization takes shared/P1 parameters from v2.0
+  (`causal_object_query_tracker_p2_v1/caqt_p2.pt`) and only the highres
+  branch parameters from v2.1
+  (`causal_object_query_tracker_p2_hr_v1/caqt_p2.pt`);
+- output directory on remote:
+  `causal_object_query_tracker_p2_retain_v1/`.
+
+This version intentionally protects P1 and the non-target distribution; its
+formal fold-0 evaluation must confirm both target gains and retention before
+replacing either prior checkpoint.
+
 ## Files
 
 - `train_caqt.py`: CAQT P1 scaffold (existing)
