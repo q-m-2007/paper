@@ -186,6 +186,24 @@ Starting from the v2.2 retention checkpoint with P1/backbone frozen:
 Purpose: test whether v2.2's retained P1 protection allows stronger
 target-focused P2 training without repeating v2.1's non-target degradation.
 
+## v2.3 Target-Curriculum Formal Fold-0 Evaluation
+
+Checkpoint: remote `causal_object_query_tracker_p2_curriculum_v1/caqt_p2.pt`
+
+- P1 stays exactly at the v2.2 fold0 metrics on both target and non-target.
+- Target P2 top-1/union R50 remains `0.0`; target P2 mIoU moves from
+  `0.02659` to `0.02758` (`+0.00099`).
+- Non-target P2 top-1/union R50 falls from `0.25625` to `0.25000`
+  (`-0.00625`), and top-1 mIoU falls from `0.30956` to `0.29238`
+  (`-0.01718`).
+- The phase-1 non-target subset shows the same regression: R50
+  `0.325 -> 0.300`, mIoU `0.3643 -> 0.3365`.
+
+Conclusion: v2.3 fails the non-degradation requirement. The stronger target
+curriculum produces only a tiny target-mIoU gain while still losing the
+retention advantage, so v2.2 remains the preferred checkpoint. Do not use
+v2.3 as the next base or tune its sampling weights on the formal fold.
+
 ## Files
 
 - `train_caqt.py`: CAQT P1 scaffold (existing)
