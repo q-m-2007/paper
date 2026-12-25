@@ -32,15 +32,16 @@ is not saturated.
 
 ## Candidate-Branch Signal
 
-On target-present frames in the counterfactual branch pools, using
+On target-present frames in the frozen counterfactual branch pools
+(`counterfactual_pool_v4/train`, 815 tasks; and valid793), using
 `branch_jf >= 50` as the no-training correctness label:
 
-- train529: 149,484 branch rows, positive rate 68.63%;
+- train pool: 149,484 branch rows, positive rate 68.63%;
 - valid793: 186,472 branch rows, positive rate 57.31%.
 
 Strongest cross-domain single features (identical sign):
 
-| Feature | train AUROC | valid AUROC |
+| Feature | train-pool AUROC | valid AUROC |
 |---|---:|---:|
 | `union_other_iou` | 0.810 | 0.804 |
 | `peer_union_iou_mean` | 0.820 | 0.803 |
