@@ -30,6 +30,8 @@ Package meanings:
 
 ## Experiment artifacts
 
+- `experiments/causal_object_query_tracker_v1/`: end-to-end causal
+  object-query tracker and CAQT-TR v2 temporal track-set P2 refiner.
 - `experiments/mevis_generalization_v1/`: P2-A/B risk gates, official-valid
   package builders, native valid793 checks, cross-dataset transfer results,
   and the final report.
