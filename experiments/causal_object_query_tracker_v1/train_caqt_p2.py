@@ -45,14 +45,95 @@ def get_expression(meta, video, exp_id):
     return str(exp) or "object"
 
 
-def load_clip(row, meta, mask_dict, resolution, clip_len):
+def frame_targets(video, pos, annos, mask_dict):
+    masks = {}
+    inst = []
+    area = 0.0
+    for aid in annos:
+        key = str(aid)
+        seq = mask_dict.get(key)
+        mask128 = None
+        present = False
+        if (
+            isinstance(seq, list)
+            and pos < len(seq)
+            and seq[pos] is not None
+        ):
+            native = coco_mask.decode(seq[pos]).astype(bool)
+            if native.any():
+                present = True
+                area += float(native.sum()) / max(float(native.size), 1.0)
+                mask128 = resize_mask(native, 128)
+                inst.append(mask128)
+        masks[key] = (mask128, present)
+    if inst:
+        union = torch.stack(inst).any(dim=0)
+    else:
+        union = torch.zeros(128, 128, dtype=torch.bool)
+    return masks, inst, union, area
+
+
+def load_clip(
+    row,
+    meta,
+    mask_dict,
+    resolution,
+    clip_len,
+    mode=None,
+    end_pos=None,
+):
     video, exp_id, annos, nframes = row
     if nframes < clip_len:
         return None
-    end = random.randrange(clip_len - 1, nframes)
-    positions = list(
-        range(end - clip_len + 1, end + 1)
-    )
+    if end_pos is not None:
+        end_pos = int(end_pos)
+        positions = list(
+            range(end_pos - clip_len + 1, end_pos + 1)
+        )
+    elif mode == "uniform":
+        end_pos = random.randrange(clip_len - 1, nframes)
+        positions = list(
+            range(end_pos - clip_len + 1, end_pos + 1)
+        )
+    else:
+        if mode is None:
+            draw = random.random()
+            mode = (
+                "small"
+                if draw < 0.35
+                else "empty"
+                if draw < 0.50
+                else "uniform"
+            )
+        tries = 6 if mode != "uniform" else 1
+        best = None
+        best_score = float("inf")
+        for _ in range(tries):
+            candidate_end = random.randrange(
+                clip_len - 1, nframes
+            )
+            _, final_inst, _, final_area = frame_targets(
+                video, candidate_end, annos, mask_dict
+            )
+            score = final_area if final_inst else 1e9
+            if (
+                mode == "small"
+                and final_inst
+                and final_area < 0.01
+            ):
+                best = candidate_end
+                break
+            if mode == "empty" and not final_inst:
+                best = candidate_end
+                break
+            if score < best_score:
+                best_score = score
+                best = candidate_end
+        end_pos = int(best)
+        positions = list(
+            range(end_pos - clip_len + 1, end_pos + 1)
+        )
+
     pixels = []
     gt_instances = []
     gt_union = []
@@ -76,31 +157,18 @@ def load_clip(row, meta, mask_dict, resolution, clip_len):
         pixels.append(
             torch.from_numpy(np.transpose(arr, (2, 0, 1)))
         )
-        inst = []
+        masks, inst, union, _ = frame_targets(
+            video, pos, annos, mask_dict
+        )
         for aid in annos:
-            seq = mask_dict.get(str(aid))
-            mask128 = None
-            if (
-                isinstance(seq, list)
-                and pos < len(seq)
-                and seq[pos] is not None
-            ):
-                native = coco_mask.decode(seq[pos]).astype(bool)
-                if native.any():
-                    mask128 = resize_mask(native, 128)
-            if mask128 is not None:
-                inst.append(mask128)
+            mask128, present = masks[str(aid)]
+            if present:
                 track_masks[str(aid)].append(mask128)
-                track_present[str(aid)].append(True)
             else:
                 track_masks[str(aid)].append(
                     torch.zeros(128, 128, dtype=torch.bool)
                 )
-                track_present[str(aid)].append(False)
-        if inst:
-            union = torch.stack(inst).any(dim=0)
-        else:
-            union = torch.zeros(128, 128, dtype=torch.bool)
+            track_present[str(aid)].append(present)
         gt_instances.append(inst)
         gt_union.append(union)
     tracks = []
@@ -297,7 +365,13 @@ def evaluate(model, rows, meta, mask_dict, processor, device, res, clip_len):
     with torch.no_grad():
         for row in rows:
             clip = load_clip(
-                row, meta, mask_dict, res, min(clip_len, row[3])
+                row,
+                meta,
+                mask_dict,
+                res,
+                min(clip_len, row[3]),
+                mode="uniform",
+                end_pos=row[3] - 1,
             )
             if clip is None:
                 continue
@@ -371,6 +445,8 @@ def main():
     parser.add_argument("--p2-weight", type=float, default=1.0)
     parser.add_argument("--p1-dropout", type=float, default=0.2)
     parser.add_argument("--eval-limit", type=int, default=16)
+    parser.add_argument("--save-dir", default=str(OUT_DIR))
+    parser.add_argument("--init-ckpt", type=Path, default=None)
     parser.add_argument("--smoke", action="store_true")
     args = parser.parse_args()
     if args.smoke:
@@ -381,7 +457,8 @@ def main():
         args.resolution = 224
         args.eval_limit = 2
 
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    out_dir = Path(args.save_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
     meta = json.loads(META_PATH.read_text())["videos"]
     mask_dict = json.loads(MASK_DICT_PATH.read_text())
     rows = [
@@ -415,6 +492,27 @@ def main():
         num_tracks=args.num_tracks,
         memory_len=args.clip_len,
     ).to(device)
+    if args.init_ckpt is not None:
+        state = torch.load(
+            args.init_ckpt,
+            map_location="cpu",
+            weights_only=False,
+        )
+        result = model.load_state_dict(
+            state["model"], strict=False
+        )
+        print(
+            json.dumps(
+                {
+                    "stage": "init_ckpt",
+                    "path": str(args.init_ckpt),
+                    "missing_keys": len(result.missing_keys),
+                    "unexpected_keys": len(result.unexpected_keys),
+                    "missing_sample": result.missing_keys[:8],
+                }
+            ),
+            flush=True,
+        )
     backbone_params = list(model.dino.parameters()) + list(
         model.text_model.parameters()
     )
@@ -504,6 +602,7 @@ def main():
                 cached.append(
                     {
                         "visual": out["visual"].detach(),
+                        "visual_hr": out["visual_hr"].detach(),
                         "visual_tokens": out["visual_tokens"].detach(),
                         "text_tokens": out["text_tokens"].detach(),
                         "p1_query": out["p1_query"].detach(),
@@ -584,9 +683,9 @@ def main():
                 "args": vars(args),
                 "epoch": epoch + 1,
             },
-            OUT_DIR / "caqt_p2.pt",
+            out_dir / "caqt_p2.pt",
         )
-        (OUT_DIR / "history.json").write_text(
+        (out_dir / "history.json").write_text(
             json.dumps(history, indent=2) + "\n"
         )
         print(

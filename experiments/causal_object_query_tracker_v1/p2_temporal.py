@@ -67,9 +67,39 @@ class CausalObjectQueryP2Tracker(CausalObjectQuerySegmenter):
             nn.GELU(),
             nn.Conv2d(dim, dim, 1),
         )
+        # High-resolution RGB stem for tiny targets.  DINO patch tokens at
+        # 392 input are 28x28; this branch provides a 49x49 feature map and
+        # is fused only into the pixel mask decoder.
+        self.highres_stem = nn.Sequential(
+            nn.Conv2d(3, 16, 3, stride=2, padding=1),
+            nn.GELU(),
+            nn.Conv2d(16, 32, 3, stride=2, padding=1),
+            nn.GELU(),
+            nn.Conv2d(32, dim, 3, stride=2, padding=1),
+            nn.GELU(),
+        )
+        self.highres_fuse = nn.Sequential(
+            nn.Conv2d(dim * 2, dim, 1),
+            nn.GroupNorm(8, dim),
+            nn.GELU(),
+            nn.Conv2d(dim, dim, 3, padding=1),
+            nn.GroupNorm(8, dim),
+            nn.GELU(),
+        )
+
+    def encode_visual_hr(self, pixel_values, visual):
+        hr = self.highres_stem(pixel_values.float())
+        base = F.interpolate(
+            visual,
+            size=hr.shape[-2:],
+            mode="bilinear",
+            align_corners=False,
+        )
+        return self.highres_fuse(torch.cat([base, hr], dim=1))
 
     def p1_step(self, pixel_values, input_ids, attention_mask):
         visual = self.encode_visual(pixel_values)
+        visual_hr = self.encode_visual_hr(pixel_values, visual)
         bsz, _, h, w = visual.shape
         vtok = visual.flatten(2).transpose(1, 2)
         text = self.encode_text(input_ids, attention_mask)
@@ -87,12 +117,13 @@ class CausalObjectQueryP2Tracker(CausalObjectQuerySegmenter):
         for layer in self.layers:
             q = layer(q, memory, memory_mask)
         class_logits = self.class_head(q).squeeze(-1)
-        pixel_feat = self.pixel_head(visual)
+        pixel_feat = self.pixel_head(visual_hr)
+        ph, pw = pixel_feat.shape[-2:]
         qmask = torch.einsum(
             "bqd,bdn->bqn",
             q,
             pixel_feat.flatten(2),
-        ).reshape(bsz, -1, h, w)
+        ).reshape(bsz, -1, ph, pw)
         mask_logits = F.interpolate(
             qmask,
             size=(128, 128),
@@ -104,6 +135,7 @@ class CausalObjectQueryP2Tracker(CausalObjectQuerySegmenter):
             "p1_mask": mask_logits,
             "p1_query": q,
             "visual": visual,
+            "visual_hr": visual_hr,
             "visual_tokens": vtok,
             "text_tokens": text,
             "visual_mask": vmask,
@@ -205,12 +237,13 @@ class CausalObjectQueryP2Tracker(CausalObjectQuerySegmenter):
         q = self.track_decoder(q, memory, memory_mask)
 
         exist_logits = self.p2_exist_head(q).squeeze(-1)
-        pixel_feat = self.p2_pixel_head(visual)
+        pixel_feat = self.p2_pixel_head(p1["visual_hr"])
+        ph, pw = pixel_feat.shape[-2:]
         low = torch.einsum(
             "bmd,bdn->bmn",
             q,
             pixel_feat.flatten(2),
-        ).reshape(bsz, n_tracks, *visual.shape[-2:])
+        ).reshape(bsz, n_tracks, ph, pw)
         low32 = F.interpolate(
             low,
             size=(32, 32),

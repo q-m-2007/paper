@@ -94,6 +94,25 @@ union threshold error. The hard target bucket is still not solved: tiny
 GT masks need small-target resolution/area-balanced training. This
 checkpoint is not a final P2 replacement.
 
+## Small-Target High-Resolution Extension (v2.1)
+
+Follow-up targeting the fold-0 tiny-object failure:
+
+- added a trainable 392 -> 49x49 RGB high-resolution stem fused with the
+  DINO visual feature before the P1/P2 mask pixel heads;
+- changed clip sampling to 35% small-target frames (area < 1%), 15% empty
+  frames, and 50% uniform frames;
+- continued from `causal_object_query_tracker_p2_v1/caqt_p2.pt`; the old
+  checkpoint initializes all shared parameters and leaves only the new
+  high-resolution stem/fusion parameters randomly initialized;
+- training config remains `resolution=392, clip_len=8, steps=300,
+  epochs=5, batch_size=1`, strictly causal K8;
+- output directory on remote:
+  `causal_object_query_tracker_p2_hr_v1/`.
+
+This v2.1 run is a targeted continuation experiment; it does not replace
+the v2 checkpoint until its formal fold-0 evaluation is completed.
+
 ## Files
 
 - `train_caqt.py`: CAQT P1 scaffold (existing)
