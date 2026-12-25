@@ -239,24 +239,47 @@ def build_expr_list(meta):
 
 def load_sample(row, meta, mask_dict, resolution=392):
     video, exp_id, annos, nframes = row
-    pos = random.randrange(nframes)
-    frame = meta[video]["frames"][pos]
+    mode_draw = random.random()
+    mode = (
+        "small"
+        if mode_draw < 0.35
+        else "empty"
+        if mode_draw < 0.50
+        else "uniform"
+    )
+    chosen = None
+    for _ in range(6 if mode != "uniform" else 1):
+        pos = random.randrange(nframes)
+        frame = meta[video]["frames"][pos]
+        gt_instances = []
+        native_area = 0.0
+        native_total = 1.0
+        for aid in annos:
+            seq = mask_dict.get(aid)
+            if (
+                isinstance(seq, list)
+                and pos < len(seq)
+                and seq[pos] is not None
+            ):
+                mask = coco_mask.decode(seq[pos]).astype(bool)
+                native_total = float(mask.size)
+                if mask.any():
+                    native_area += float(mask.sum())
+                    gt_instances.append(resize_mask(mask, 128))
+        area = native_area / max(native_total, 1.0)
+        chosen = (pos, frame, gt_instances)
+        if mode == "uniform":
+            break
+        if mode == "small" and gt_instances and area < 0.01:
+            break
+        if mode == "empty" and not gt_instances:
+            break
+    pos, frame, gt_instances = chosen
     img = Image.open(
         TRAIN_ROOT / "JPEGImages" / video / f"{frame}.jpg"
     ).convert("RGB")
     width, height = img.size
     image_np = np.asarray(img)
-    gt_instances = []
-    for aid in annos:
-        seq = mask_dict.get(aid)
-        if (
-            isinstance(seq, list)
-            and pos < len(seq)
-            and seq[pos] is not None
-        ):
-            mask = coco_mask.decode(seq[pos]).astype(bool)
-            if mask.any():
-                gt_instances.append(resize_mask(mask, 128))
     img = img.resize(
         (resolution, resolution), Image.Resampling.BICUBIC
     )
@@ -336,6 +359,7 @@ def main():
     parser.add_argument("--lr-backbone", type=float, default=2e-5)
     parser.add_argument("--lr-decoder", type=float, default=5e-4)
     parser.add_argument("--eval-limit", type=int, default=40)
+    parser.add_argument("--save-dir", default=str(OUT_DIR))
     parser.add_argument("--smoke", action="store_true")
     args = parser.parse_args()
     if args.smoke:
@@ -343,7 +367,8 @@ def main():
         args.epochs = 1
         args.eval_limit = 4
 
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    out_dir = Path(args.save_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
     meta = json.loads(META_PATH.read_text())["videos"]
     mask_dict = json.loads(MASK_DICT_PATH.read_text())
     rows = build_expr_list(meta)
@@ -392,6 +417,7 @@ def main():
     }
     start = time.monotonic()
     history = []
+    best_score = -1.0
     for epoch in range(args.epochs):
         model.train()
         total = 0.0
@@ -569,9 +595,25 @@ def main():
                 "args": vars(args),
                 "epoch": epoch + 1,
             },
-            OUT_DIR / "caqt_phase1.pt",
+            out_dir / "caqt_phase1_last.pt",
         )
-        (OUT_DIR / "history.json").write_text(
+        score = (
+            metrics["target"]["top1_r50"]
+            + metrics["target"]["mean_iou"]
+            + 0.25 * metrics["non_target"]["top1_r50"]
+        )
+        if score > best_score:
+            best_score = score
+            torch.save(
+                {
+                    "model": model.state_dict(),
+                    "args": vars(args),
+                    "epoch": epoch + 1,
+                    "metrics": metrics,
+                },
+                out_dir / "caqt_phase1_best.pt",
+            )
+        (out_dir / "history.json").write_text(
             json.dumps(history, indent=2) + "\n"
         )
     print(json.dumps({"stage": "done", "history": history}, indent=2))
