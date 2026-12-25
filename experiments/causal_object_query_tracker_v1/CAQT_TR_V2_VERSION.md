@@ -174,6 +174,18 @@ not solved; it requires either stronger target sampling/optimization of the
 P2 high-resolution branch or an explicit high-resolution target-query
 objective, without unfreezing the whole P1 path.
 
+## Target-Curriculum Continuation (v2.3)
+
+Starting from the v2.2 retention checkpoint with P1/backbone frozen:
+
+- sampling returns to 35% small-target, 15% empty, 50% uniform;
+- only the P2 high-resolution branch/track-set heads are updated;
+- remote output directory: `causal_object_query_tracker_p2_curriculum_v1/`;
+- same `resolution=392, clip_len=8, steps=300, epochs=5` schedule.
+
+Purpose: test whether v2.2's retained P1 protection allows stronger
+target-focused P2 training without repeating v2.1's non-target degradation.
+
 ## Files
 
 - `train_caqt.py`: CAQT P1 scaffold (existing)
