@@ -223,6 +223,76 @@ class CausalObjectQuerySegmenter(nn.Module):
         return class_logits, mask_logits, q
 
 
+class CausalObjectQuerySegmenterHighRes(CausalObjectQuerySegmenter):
+    """Phase-1b: trainable stride-4 pixel branch and 256 mask output."""
+
+    def __init__(self, resolution=448, dim=256, num_queries=32):
+        super().__init__(resolution=resolution, dim=dim, num_queries=num_queries)
+        self.high_stem = nn.Sequential(
+            nn.Conv2d(3, 32, 3, stride=2, padding=1),
+            nn.GroupNorm(8, 32),
+            nn.GELU(),
+            nn.Conv2d(32, 64, 3, stride=2, padding=1),
+            nn.GroupNorm(8, 64),
+            nn.GELU(),
+            nn.Conv2d(64, 128, 3, stride=2, padding=1),
+            nn.GroupNorm(8, 128),
+            nn.GELU(),
+            nn.Conv2d(128, dim, 3, padding=1),
+            nn.GroupNorm(8, dim),
+            nn.GELU(),
+        )
+        self.high_fuse = nn.Sequential(
+            nn.Conv2d(dim * 2, dim, 1),
+            nn.GroupNorm(8, dim),
+            nn.GELU(),
+            nn.Conv2d(dim, dim, 3, padding=1),
+            nn.GroupNorm(8, dim),
+            nn.GELU(),
+        )
+        self.aux_head = nn.Conv2d(dim, 1, 1)
+
+    def forward(self, pixel_values, input_ids, attention_mask):
+        visual = self.encode_visual(pixel_values)
+        high = self.high_stem(pixel_values)
+        visual = F.interpolate(
+            visual,
+            size=high.shape[-2:],
+            mode="bicubic",
+            align_corners=False,
+        )
+        pixel_feat = self.high_fuse(torch.cat([high, visual], dim=1))
+        bsz, _, h, w = pixel_feat.shape
+        vtok = pixel_feat.flatten(2).transpose(1, 2)
+        text = self.encode_text(input_ids, attention_mask)
+        memory = torch.cat([vtok, text], dim=1)
+        vmask = torch.ones(
+            bsz, vtok.shape[1], dtype=torch.bool, device=vtok.device
+        )
+        memory_mask = torch.cat(
+            [vmask, attention_mask.bool()], dim=1
+        )
+        q = self.query_embed[None].expand(bsz, -1, -1)
+        for layer in self.layers:
+            q = layer(q, memory, memory_mask)
+        class_logits = self.class_head(q).squeeze(-1)
+        qmask = torch.einsum(
+            "bqd,bdn->bqn",
+            q,
+            pixel_feat.flatten(2),
+        ).reshape(bsz, -1, h, w)
+        mask_logits = F.interpolate(
+            qmask, size=(256, 256), mode="bilinear", align_corners=False
+        )
+        aux_logits = F.interpolate(
+            self.aux_head(pixel_feat),
+            size=(256, 256),
+            mode="bilinear",
+            align_corners=False,
+        )[:, 0]
+        return class_logits, mask_logits, q, aux_logits
+
+
 def build_expr_list(meta):
     rows = []
     for video, info in meta.items():
@@ -237,7 +307,9 @@ def build_expr_list(meta):
     return rows
 
 
-def load_sample(row, meta, mask_dict, resolution=392):
+def load_sample(
+    row, meta, mask_dict, resolution=392, mask_size=128
+):
     video, exp_id, annos, nframes = row
     mode_draw = random.random()
     mode = (
@@ -265,7 +337,9 @@ def load_sample(row, meta, mask_dict, resolution=392):
                 native_total = float(mask.size)
                 if mask.any():
                     native_area += float(mask.sum())
-                    gt_instances.append(resize_mask(mask, 128))
+                    gt_instances.append(
+                        resize_mask(mask, mask_size)
+                    )
         area = native_area / max(native_total, 1.0)
         chosen = (pos, frame, gt_instances)
         if mode == "uniform":
@@ -298,7 +372,12 @@ def dice_loss(logits, target):
     return 1.0 - (2 * inter + 1.0) / (denom + 1.0)
 
 
-def match_and_loss(class_logits, mask_logits, targets):
+def match_and_loss(
+    class_logits,
+    mask_logits,
+    targets,
+    aux_logits=None,
+):
     bsz, qn = class_logits.shape
     cls_target = torch.zeros_like(class_logits)
     mask_loss = class_logits.new_tensor(0.0)
@@ -347,7 +426,39 @@ def match_and_loss(class_logits, mask_logits, targets):
         cls_target,
         pos_weight=torch.tensor(5.0, device=class_logits.device),
     )
-    return cls_loss + mask_loss, cls_loss, mask_loss
+    aux_loss = class_logits.new_tensor(0.0)
+    if aux_logits is not None:
+        size = aux_logits.shape[-1]
+        aux_values = []
+        for b in range(bsz):
+            if targets[b]:
+                gt_union = (
+                    torch.stack(targets[b])
+                    .to(aux_logits.device)
+                    .any(0)
+                    .float()
+                )
+                if gt_union.shape[-1] != size:
+                    gt_union = F.interpolate(
+                        gt_union[None, None],
+                        size=(size, size),
+                        mode="nearest",
+                    )[0, 0]
+            else:
+                gt_union = torch.zeros(
+                    (size, size),
+                    device=aux_logits.device,
+                    dtype=torch.float32,
+                )
+            aux_values.append(
+                dice_loss(aux_logits[b], gt_union)
+                + 0.5
+                * F.binary_cross_entropy_with_logits(
+                    aux_logits[b], gt_union
+                )
+            )
+        aux_loss = torch.stack(aux_values).mean()
+    return cls_loss + mask_loss + 0.5 * aux_loss, cls_loss, mask_loss + 0.5 * aux_loss
 
 
 def main():
@@ -360,6 +471,7 @@ def main():
     parser.add_argument("--lr-decoder", type=float, default=5e-4)
     parser.add_argument("--eval-limit", type=int, default=40)
     parser.add_argument("--save-dir", default=str(OUT_DIR))
+    parser.add_argument("--highres", action="store_true")
     parser.add_argument("--smoke", action="store_true")
     args = parser.parse_args()
     if args.smoke:
@@ -385,9 +497,15 @@ def main():
     eval_non = np.flatnonzero((fold == 0) & (group == 0))[: args.eval_limit]
 
     device = torch.device("cuda")
-    model = CausalObjectQuerySegmenter(
-        resolution=args.resolution
-    ).to(device)
+    model = (
+        CausalObjectQuerySegmenterHighRes(
+            resolution=args.resolution
+        ).to(device)
+        if args.highres
+        else CausalObjectQuerySegmenter(
+            resolution=args.resolution
+        ).to(device)
+    )
     # Full fine-tuning: no frozen DINO or CLIP text parameters.
     backbone_params = list(model.dino.parameters()) + list(
         model.text_model.parameters()
@@ -428,6 +546,7 @@ def main():
                     meta,
                     mask_dict,
                     args.resolution,
+                    256 if args.highres else 128,
                 )
                 for _ in range(args.batch_size)
             ]
@@ -465,16 +584,26 @@ def main():
                 return_tensors="pt",
             ).to(device)
             with torch.amp.autocast("cuda", dtype=torch.bfloat16):
-                cls_logits, mask_logits, _ = model(
+                outputs = model(
                     pixels,
                     tok["input_ids"],
                     tok["attention_mask"],
                 )
-                loss, cls_loss, mask_loss = match_and_loss(
-                    cls_logits.float(),
-                    mask_logits.float(),
-                    [x[4] for x in batch],
-                )
+                if args.highres:
+                    cls_logits, mask_logits, _, aux_logits = outputs
+                    loss, cls_loss, mask_loss = match_and_loss(
+                        cls_logits.float(),
+                        mask_logits.float(),
+                        [x[4] for x in batch],
+                        aux_logits.float(),
+                    )
+                else:
+                    cls_logits, mask_logits, _ = outputs
+                    loss, cls_loss, mask_loss = match_and_loss(
+                        cls_logits.float(),
+                        mask_logits.float(),
+                        [x[4] for x in batch],
+                    )
             opt.zero_grad(set_to_none=True)
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 5.0)
@@ -544,9 +673,10 @@ def main():
                         max_length=48,
                         return_tensors="pt",
                     ).to(device)
-                    cls, ml, _ = model(
+                    outputs = model(
                         pix, tok["input_ids"], tok["attention_mask"]
                     )
+                    cls, ml = outputs[0], outputs[1]
                     top = int(cls[0].argmax())
                     pm = ml[0, top].sigmoid() > 0.5
                     # union of all predicted target queries >0.5
@@ -557,12 +687,16 @@ def main():
                             "anno_id", []
                         )
                     ]
-                    gt = torch.zeros((128, 128), dtype=torch.bool)
+                    mask_size = 256 if args.highres else 128
+                    gt = torch.zeros(
+                        (mask_size, mask_size), dtype=torch.bool
+                    )
                     for aid in aids:
                         seq = mask_dict.get(aid)
                         if isinstance(seq, list) and pos < len(seq) and seq[pos] is not None:
                             gt |= resize_mask(
-                                coco_mask.decode(seq[pos]).astype(bool), 128
+                                coco_mask.decode(seq[pos]).astype(bool),
+                                mask_size,
                             )
                     gt = gt.to(device)
                     inter = (pm & gt).sum().item()

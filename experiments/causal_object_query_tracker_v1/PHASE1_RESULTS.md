@@ -43,3 +43,36 @@ python -u train_caqt.py \
 
 The long run saves `caqt_phase1_last.pt`, `caqt_phase1_best.pt`, and
 `history.json` under `phase1_long_v1/`.
+
+Completed 30-epoch result (`phase1_long_history.json`):
+
+- best checkpoint: epoch 25
+- target Top-1 R50: 0.05
+- target mean IoU: 0.0777
+- non-target Top-1 R50: 0.275
+- non-target mean IoU: 0.2904
+- final epoch 30: target Top-1 0.05, non-target Top-1 0.225
+
+Query-level audit of the best checkpoint on 80 held-out fold-0 target
+anchors found `oracle_union = top1_union = 4/80 = 5%` (no hidden correct
+query rejected by the classification head), so the next step is spatial
+resolution rather than query ranking or temporal memory.
+
+## Phase-1b high-resolution continuation
+
+Added a separately named `CausalObjectQuerySegmenterHighRes` subclass so the
+original Phase-1/P2 interface remains unchanged:
+
+- input resolution 448;
+- trainable stride-8 CNN pixel stem fused with DINOv2 multi-scale tokens;
+- 256x256 mask head;
+- query-agnostic auxiliary mask loss (Dice + BCE);
+- same full unfreezing, fold-0 exclusion, and balanced sampling.
+
+Launched on GPU2:
+
+```bash
+python -u train_caqt.py --highres --resolution 448 \
+  --epochs 30 --steps 800 --batch-size 2 --eval-limit 80 \
+  --save-dir .../causal_object_query_tracker_v1/phase1b_highres_v1
+```
