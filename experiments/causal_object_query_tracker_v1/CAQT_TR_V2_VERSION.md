@@ -77,15 +77,22 @@ to align with the phase-1 evaluation convention.
   P1 top-1 mIoU `0.0221`, P2 top-1 mIoU `0.0238`.
 - Non-target bucket (all 160): P1 top-1 R50 `0.1938`, P2 top-1 R50
   `0.2313`; P1 top-1 mIoU `0.2538`, P2 top-1 mIoU `0.2826`.
-- Non-target union R50: P1 `0.1875`, P2 `0.1938` (P1 union mIoU `0.2900`,
-  P2 union mIoU `0.2461`).
+- Non-target union R50: P1 `0.1875`, P2 `0.2500` (P1 union mIoU
+  `0.2900`, P2 union mIoU `0.2870`) after changing the P2 probability
+  calibration from `mask_p * exist_p` to the threshold-preserving
+  `min(mask_p, exist_p)`.
 - Phase-1-aligned first 40: non-target P1 top-1 R50 `0.1750`, P2 top-1
   R50 `0.3250`; target remains `0.0000` for both.
+- Fold-0 target diagnosis: in the first 40 target anchors GT mean area is
+  `0.0031`; P1/P2 predicted areas are `0.052 / 0.074`. P2's 32-track
+  oracle-best track still has R50 `0.0`, confirming the target failure is
+  mask resolution/learning rather than only track selection.
 
 Interpretation: P2 provides a positive signal on the easier/non-target
-bucket, but the hard target bucket is still not solved. The union output
-and mIoU need separate calibration; this checkpoint is not a final P2
-replacement.
+bucket, and the `min(mask_p, exist_p)` calibration removes part of the
+union threshold error. The hard target bucket is still not solved: tiny
+GT masks need small-target resolution/area-balanced training. This
+checkpoint is not a final P2 replacement.
 
 ## Files
 

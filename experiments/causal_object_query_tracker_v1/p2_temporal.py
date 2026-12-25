@@ -302,7 +302,9 @@ class CausalObjectQueryP2Tracker(CausalObjectQuerySegmenter):
 
     @staticmethod
     def final_probability(p2_mask_logits, p2_exist_logits):
-        return (
-            p2_mask_logits.sigmoid()
-            * p2_exist_logits.sigmoid()[..., None, None]
+        # Preserve the standard 0.5 threshold for both mask and existence:
+        # at threshold 0.5, min(mask_p, exist_p) > 0.5 iff both > 0.5.
+        return torch.minimum(
+            p2_mask_logits.sigmoid(),
+            p2_exist_logits.sigmoid()[..., None, None],
         )
