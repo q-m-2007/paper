@@ -1,0 +1,97 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 1.6049570272366205,
+    "metrics": {
+      "target": {
+        "anchors": 40,
+        "top1_r50": 0.0,
+        "union_r50": 0.0,
+        "mean_iou": 0.0
+      },
+      "non_target": {
+        "anchors": 40,
+        "top1_r50": 0.0,
+        "union_r50": 0.0,
+        "mean_iou": 0.0
+      }
+    },
+    "elapsed_s": 72.69231392000802
+  },
+  {
+    "epoch": 2,
+    "train_loss": 1.1933452505369981,
+    "metrics": {
+      "target": {
+        "anchors": 40,
+        "top1_r50": 0.0,
+        "union_r50": 0.0,
+        "mean_iou": 0.011885519490956994
+      },
+      "non_target": {
+        "anchors": 40,
+        "top1_r50": 0.05,
+        "union_r50": 0.025,
+        "mean_iou": 0.15071355180840054
+      }
+    },
+    "elapsed_s": 141.47419757803436
+  },
+  {
+    "epoch": 3,
+    "train_loss": 1.1344111719230812,
+    "metrics": {
+      "target": {
+        "anchors": 40,
+        "top1_r50": 0.0,
+        "union_r50": 0.0,
+        "mean_iou": 0.012668480866257839
+      },
+      "non_target": {
+        "anchors": 40,
+        "top1_r50": 0.075,
+        "union_r50": 0.125,
+        "mean_iou": 0.1862841281373365
+      }
+    },
+    "elapsed_s": 206.94109693507198
+  },
+  {
+    "epoch": 4,
+    "train_loss": 1.0826245793203513,
+    "metrics": {
+      "target": {
+        "anchors": 40,
+        "top1_r50": 0.0,
+        "union_r50": 0.0,
+        "mean_iou": 0.012435455836669971
+      },
+      "non_target": {
+        "anchors": 40,
+        "top1_r50": 0.25,
+        "union_r50": 0.15,
+        "mean_iou": 0.28559847084188705
+      }
+    },
+    "elapsed_s": 277.72145598905627
+  },
+  {
+    "epoch": 5,
+    "train_loss": 1.0270400154093902,
+    "metrics": {
+      "target": {
+        "anchors": 40,
+        "top1_r50": 0.0,
+        "union_r50": 0.0,
+        "mean_iou": 0.0136897938815248
+      },
+      "non_target": {
+        "anchors": 40,
+        "top1_r50": 0.15,
+        "union_r50": 0.125,
+        "mean_iou": 0.252118523260346
+      }
+    },
+    "elapsed_s": 349.2452093170723
+  }
+]
