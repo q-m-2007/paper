@@ -1,0 +1,62 @@
+{
+  "BC": {
+    "delta": 2.1211654190640377,
+    "acted_windows": 1302,
+    "acted_frames": 8369,
+    "severe_expression": 42,
+    "fix_expression": 188,
+    "break_expression": 137
+  },
+  "D9": {
+    "delta": 3.0111018857541714,
+    "acted_windows": 1767,
+    "acted_frames": 10598,
+    "severe_expression": 53,
+    "fix_expression": 227,
+    "break_expression": 169
+  },
+  "D10": {
+    "delta": 3.0307356616905166,
+    "acted_windows": 1652,
+    "acted_frames": 10319,
+    "severe_expression": 50,
+    "fix_expression": 221,
+    "break_expression": 156
+  },
+  "frame": {
+    "delta": 2.580464994258348,
+    "acted_windows": 1531,
+    "acted_frames": 9167,
+    "severe_expression": 48,
+    "fix_expression": 219,
+    "break_expression": 151
+  },
+  "G": {
+    "delta": 2.413296510247524,
+    "acted_windows": 1439,
+    "acted_frames": 8795,
+    "severe_expression": 46,
+    "fix_expression": 206,
+    "break_expression": 149
+  },
+  "D15": {
+    "delta": 2.186396047107382,
+    "acted_windows": 1356,
+    "acted_frames": 8472,
+    "severe_expression": 42,
+    "fix_expression": 199,
+    "break_expression": 140
+  },
+  "combined": {
+    "delta": 2.4208307093922894,
+    "acted_windows": 1415,
+    "acted_frames": 8751,
+    "severe_expression": 44,
+    "fix_expression": 203,
+    "break_expression": 147
+  },
+  "base_jf": 57.07527855418171,
+  "tasks": 793,
+  "frames": 49836,
+  "windows": 6547
+}
