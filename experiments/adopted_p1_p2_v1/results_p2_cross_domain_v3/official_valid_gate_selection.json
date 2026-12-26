@@ -1,0 +1,713 @@
+{
+  "bundle": "/mnt/data0/qiaomai/Documents/reports/p1_candidate_selector_v1/results/p2_cross_domain_train_v3/gate31_asym_m10_v2/p2_gate_v3_bundle.joblib",
+  "model": "hgb_clf_mono",
+  "threshold": 0.4,
+  "frames": 138719,
+  "effective_frames": 128735,
+  "selected_frames": 3250,
+  "selected_rate": 0.02342865793438534,
+  "selected_rate_effective": 0.0252456596885074,
+  "selected_videos": 114,
+  "per_video": {
+    "01ba60148047": {
+      "frames": 780,
+      "effective": 699,
+      "selected": 11
+    },
+    "025d896f9f7c": {
+      "frames": 840,
+      "effective": 840,
+      "selected": 3
+    },
+    "039bfd0833e8": {
+      "frames": 180,
+      "effective": 180,
+      "selected": 0
+    },
+    "04c37ec36b6a": {
+      "frames": 700,
+      "effective": 700,
+      "selected": 138
+    },
+    "059233943835": {
+      "frames": 756,
+      "effective": 756,
+      "selected": 40
+    },
+    "05e9ff48a507": {
+      "frames": 540,
+      "effective": 533,
+      "selected": 26
+    },
+    "062d44e624ad": {
+      "frames": 204,
+      "effective": 204,
+      "selected": 5
+    },
+    "07add82ef7c8": {
+      "frames": 792,
+      "effective": 758,
+      "selected": 24
+    },
+    "081cd325b2fa": {
+      "frames": 1080,
+      "effective": 883,
+      "selected": 52
+    },
+    "0ab4afe7fb46": {
+      "frames": 560,
+      "effective": 503,
+      "selected": 40
+    },
+    "0fea0cb75a25": {
+      "frames": 600,
+      "effective": 600,
+      "selected": 11
+    },
+    "11ab9d35a7d7": {
+      "frames": 810,
+      "effective": 588,
+      "selected": 14
+    },
+    "13020af6292b": {
+      "frames": 360,
+      "effective": 304,
+      "selected": 2
+    },
+    "1723c3e35cc7": {
+      "frames": 1050,
+      "effective": 1016,
+      "selected": 20
+    },
+    "1823e4ab9557": {
+      "frames": 1188,
+      "effective": 1188,
+      "selected": 17
+    },
+    "1966a0d01bee": {
+      "frames": 540,
+      "effective": 540,
+      "selected": 0
+    },
+    "1b58bba35157": {
+      "frames": 396,
+      "effective": 380,
+      "selected": 1
+    },
+    "1c30621ee530": {
+      "frames": 900,
+      "effective": 900,
+      "selected": 12
+    },
+    "1c57f7160620": {
+      "frames": 297,
+      "effective": 288,
+      "selected": 8
+    },
+    "1d36f85bf0b1": {
+      "frames": 5376,
+      "effective": 5219,
+      "selected": 183
+    },
+    "1d906e623692": {
+      "frames": 702,
+      "effective": 702,
+      "selected": 6
+    },
+    "1f2fa08212d8": {
+      "frames": 279,
+      "effective": 279,
+      "selected": 2
+    },
+    "217b2ec36f5c": {
+      "frames": 2394,
+      "effective": 2226,
+      "selected": 126
+    },
+    "2361d1ebb72a": {
+      "frames": 781,
+      "effective": 507,
+      "selected": 1
+    },
+    "23bc555b0505": {
+      "frames": 357,
+      "effective": 357,
+      "selected": 0
+    },
+    "273350822662": {
+      "frames": 572,
+      "effective": 569,
+      "selected": 9
+    },
+    "288c8972e070": {
+      "frames": 270,
+      "effective": 264,
+      "selected": 5
+    },
+    "317e4e964e57": {
+      "frames": 240,
+      "effective": 236,
+      "selected": 0
+    },
+    "35087d00d351": {
+      "frames": 792,
+      "effective": 792,
+      "selected": 10
+    },
+    "352ba0a7e4c4": {
+      "frames": 720,
+      "effective": 616,
+      "selected": 13
+    },
+    "357b9e0b6051": {
+      "frames": 1728,
+      "effective": 1650,
+      "selected": 19
+    },
+    "3881ebb1477d": {
+      "frames": 180,
+      "effective": 180,
+      "selected": 8
+    },
+    "393e589b401b": {
+      "frames": 816,
+      "effective": 806,
+      "selected": 9
+    },
+    "3cb187e0303a": {
+      "frames": 375,
+      "effective": 375,
+      "selected": 18
+    },
+    "3e2d55dc94fb": {
+      "frames": 180,
+      "effective": 180,
+      "selected": 0
+    },
+    "4395aaf49024": {
+      "frames": 203,
+      "effective": 202,
+      "selected": 1
+    },
+    "440c84ae8d0b": {
+      "frames": 400,
+      "effective": 395,
+      "selected": 4
+    },
+    "44128d5bc02d": {
+      "frames": 525,
+      "effective": 525,
+      "selected": 2
+    },
+    "44218c44a1e3": {
+      "frames": 261,
+      "effective": 261,
+      "selected": 38
+    },
+    "447a66e7adcf": {
+      "frames": 300,
+      "effective": 300,
+      "selected": 9
+    },
+    "44825702a638": {
+      "frames": 828,
+      "effective": 782,
+      "selected": 21
+    },
+    "45c9f1bf282f": {
+      "frames": 2635,
+      "effective": 2520,
+      "selected": 0
+    },
+    "45fef1660d6d": {
+      "frames": 252,
+      "effective": 236,
+      "selected": 3
+    },
+    "4760e9c91113": {
+      "frames": 665,
+      "effective": 665,
+      "selected": 20
+    },
+    "4916737e770b": {
+      "frames": 810,
+      "effective": 810,
+      "selected": 1
+    },
+    "51062055025f": {
+      "frames": 264,
+      "effective": 264,
+      "selected": 46
+    },
+    "5164e5e3e3ba": {
+      "frames": 294,
+      "effective": 294,
+      "selected": 0
+    },
+    "5359bc2249a1": {
+      "frames": 310,
+      "effective": 310,
+      "selected": 10
+    },
+    "55c82db22205": {
+      "frames": 180,
+      "effective": 180,
+      "selected": 0
+    },
+    "56fe3ba35b2f": {
+      "frames": 468,
+      "effective": 468,
+      "selected": 0
+    },
+    "58ff659120fb": {
+      "frames": 1035,
+      "effective": 1005,
+      "selected": 0
+    },
+    "598ccf70ab11": {
+      "frames": 275,
+      "effective": 269,
+      "selected": 7
+    },
+    "5a1d2cbd224c": {
+      "frames": 1275,
+      "effective": 1226,
+      "selected": 124
+    },
+    "5a3c776662dc": {
+      "frames": 378,
+      "effective": 378,
+      "selected": 3
+    },
+    "5b0e3f5f4486": {
+      "frames": 300,
+      "effective": 252,
+      "selected": 18
+    },
+    "5b97417d4891": {
+      "frames": 450,
+      "effective": 444,
+      "selected": 33
+    },
+    "5c95db55e688": {
+      "frames": 525,
+      "effective": 525,
+      "selected": 0
+    },
+    "5d30958807a2": {
+      "frames": 869,
+      "effective": 869,
+      "selected": 38
+    },
+    "60046c081482": {
+      "frames": 1659,
+      "effective": 1641,
+      "selected": 35
+    },
+    "60bf25991479": {
+      "frames": 660,
+      "effective": 659,
+      "selected": 23
+    },
+    "611a5942da65": {
+      "frames": 2350,
+      "effective": 2233,
+      "selected": 22
+    },
+    "6200271d2d86": {
+      "frames": 1944,
+      "effective": 787,
+      "selected": 2
+    },
+    "646449b95e93": {
+      "frames": 2016,
+      "effective": 2010,
+      "selected": 36
+    },
+    "6473fb9a6a88": {
+      "frames": 1008,
+      "effective": 1007,
+      "selected": 33
+    },
+    "64f9e6434d13": {
+      "frames": 2760,
+      "effective": 2708,
+      "selected": 17
+    },
+    "6707bdc41381": {
+      "frames": 240,
+      "effective": 227,
+      "selected": 0
+    },
+    "6758d506b300": {
+      "frames": 72,
+      "effective": 72,
+      "selected": 1
+    },
+    "6d78af88a44e": {
+      "frames": 4209,
+      "effective": 4179,
+      "selected": 68
+    },
+    "7103dd95c74a": {
+      "frames": 1496,
+      "effective": 1396,
+      "selected": 1
+    },
+    "72eeec67100b": {
+      "frames": 996,
+      "effective": 887,
+      "selected": 19
+    },
+    "73111873f72a": {
+      "frames": 2508,
+      "effective": 1888,
+      "selected": 19
+    },
+    "7887284a9941": {
+      "frames": 360,
+      "effective": 225,
+      "selected": 9
+    },
+    "7b8708c2b1c7": {
+      "frames": 855,
+      "effective": 840,
+      "selected": 6
+    },
+    "7bcfe468f6af": {
+      "frames": 510,
+      "effective": 510,
+      "selected": 4
+    },
+    "7cd7434c8128": {
+      "frames": 504,
+      "effective": 503,
+      "selected": 1
+    },
+    "7f1e949e9816": {
+      "frames": 756,
+      "effective": 752,
+      "selected": 40
+    },
+    "80eed91e17ac": {
+      "frames": 1000,
+      "effective": 1000,
+      "selected": 0
+    },
+    "81cbb3f5b8bf": {
+      "frames": 798,
+      "effective": 531,
+      "selected": 0
+    },
+    "83b4fc545af8": {
+      "frames": 2020,
+      "effective": 1470,
+      "selected": 33
+    },
+    "847561bedfde": {
+      "frames": 462,
+      "effective": 459,
+      "selected": 3
+    },
+    "89485567360a": {
+      "frames": 90,
+      "effective": 65,
+      "selected": 0
+    },
+    "8a3305abbe71": {
+      "frames": 1368,
+      "effective": 1365,
+      "selected": 1
+    },
+    "8e4c1da2aa74": {
+      "frames": 2296,
+      "effective": 2296,
+      "selected": 59
+    },
+    "8ec86a7f4201": {
+      "frames": 481,
+      "effective": 455,
+      "selected": 5
+    },
+    "909b90399732": {
+      "frames": 105,
+      "effective": 105,
+      "selected": 0
+    },
+    "9138c5019d45": {
+      "frames": 1400,
+      "effective": 1361,
+      "selected": 103
+    },
+    "934218e3b759": {
+      "frames": 540,
+      "effective": 537,
+      "selected": 6
+    },
+    "9546cea9e4e7": {
+      "frames": 480,
+      "effective": 476,
+      "selected": 7
+    },
+    "960040aaa76f": {
+      "frames": 168,
+      "effective": 168,
+      "selected": 0
+    },
+    "982da887f54e": {
+      "frames": 288,
+      "effective": 288,
+      "selected": 0
+    },
+    "988d575369f6": {
+      "frames": 648,
+      "effective": 648,
+      "selected": 0
+    },
+    "993374afb82f": {
+      "frames": 2280,
+      "effective": 2178,
+      "selected": 1
+    },
+    "9eedbf6ee969": {
+      "frames": 760,
+      "effective": 722,
+      "selected": 18
+    },
+    "a4cda9b15f82": {
+      "frames": 480,
+      "effective": 479,
+      "selected": 16
+    },
+    "a53af03a1bdf": {
+      "frames": 990,
+      "effective": 883,
+      "selected": 19
+    },
+    "a9ebbcb813ee": {
+      "frames": 438,
+      "effective": 432,
+      "selected": 35
+    },
+    "aa2a09ef24da": {
+      "frames": 294,
+      "effective": 149,
+      "selected": 0
+    },
+    "abf24ec51029": {
+      "frames": 1936,
+      "effective": 1936,
+      "selected": 80
+    },
+    "ad1a4bad45f6": {
+      "frames": 1210,
+      "effective": 1210,
+      "selected": 15
+    },
+    "af89047d7a9f": {
+      "frames": 1456,
+      "effective": 1450,
+      "selected": 47
+    },
+    "b2b7739917ff": {
+      "frames": 2760,
+      "effective": 2757,
+      "selected": 45
+    },
+    "b3f85bc98424": {
+      "frames": 360,
+      "effective": 360,
+      "selected": 1
+    },
+    "bb127fe34107": {
+      "frames": 468,
+      "effective": 388,
+      "selected": 4
+    },
+    "bb6548e74e34": {
+      "frames": 595,
+      "effective": 595,
+      "selected": 47
+    },
+    "bbc0c9de36ba": {
+      "frames": 864,
+      "effective": 864,
+      "selected": 16
+    },
+    "bc15c30bae6f": {
+      "frames": 3456,
+      "effective": 3237,
+      "selected": 74
+    },
+    "bc4feb307822": {
+      "frames": 120,
+      "effective": 91,
+      "selected": 2
+    },
+    "bdaadd6df03f": {
+      "frames": 700,
+      "effective": 700,
+      "selected": 1
+    },
+    "bde141a5e460": {
+      "frames": 864,
+      "effective": 864,
+      "selected": 15
+    },
+    "c55c4019e54a": {
+      "frames": 480,
+      "effective": 479,
+      "selected": 7
+    },
+    "c6278d27e10c": {
+      "frames": 420,
+      "effective": 414,
+      "selected": 0
+    },
+    "c67cee3d30bb": {
+      "frames": 972,
+      "effective": 961,
+      "selected": 0
+    },
+    "c6a057b9788b": {
+      "frames": 4847,
+      "effective": 4847,
+      "selected": 0
+    },
+    "cd93bc2f033f": {
+      "frames": 168,
+      "effective": 168,
+      "selected": 0
+    },
+    "d0adcb3c5f36": {
+      "frames": 600,
+      "effective": 593,
+      "selected": 34
+    },
+    "d5949e5432cb": {
+      "frames": 990,
+      "effective": 979,
+      "selected": 48
+    },
+    "d9c3412146b6": {
+      "frames": 325,
+      "effective": 266,
+      "selected": 8
+    },
+    "db345176c4e5": {
+      "frames": 864,
+      "effective": 863,
+      "selected": 9
+    },
+    "dc82c712f1d9": {
+      "frames": 510,
+      "effective": 505,
+      "selected": 54
+    },
+    "dda9eb46aaad": {
+      "frames": 297,
+      "effective": 291,
+      "selected": 21
+    },
+    "de6deb39fcca": {
+      "frames": 828,
+      "effective": 338,
+      "selected": 0
+    },
+    "e610fde8a3b4": {
+      "frames": 1260,
+      "effective": 488,
+      "selected": 3
+    },
+    "e73f3511d01c": {
+      "frames": 960,
+      "effective": 960,
+      "selected": 68
+    },
+    "eb1e5a4f5dfd": {
+      "frames": 576,
+      "effective": 576,
+      "selected": 16
+    },
+    "f1b814208c5b": {
+      "frames": 2058,
+      "effective": 2058,
+      "selected": 19
+    },
+    "f420e09ce08b": {
+      "frames": 1056,
+      "effective": 711,
+      "selected": 1
+    },
+    "f64488979254": {
+      "frames": 660,
+      "effective": 655,
+      "selected": 24
+    },
+    "f66a069d4f69": {
+      "frames": 713,
+      "effective": 460,
+      "selected": 4
+    },
+    "f68d08ff11d0": {
+      "frames": 2520,
+      "effective": 2501,
+      "selected": 6
+    },
+    "f97e8c417f45": {
+      "frames": 648,
+      "effective": 648,
+      "selected": 10
+    },
+    "fa2e361965c5": {
+      "frames": 750,
+      "effective": 704,
+      "selected": 5
+    },
+    "fb509a24f386": {
+      "frames": 594,
+      "effective": 594,
+      "selected": 1
+    },
+    "fb964058e182": {
+      "frames": 1460,
+      "effective": 1460,
+      "selected": 22
+    },
+    "fbb15bae9cd0": {
+      "frames": 495,
+      "effective": 486,
+      "selected": 4
+    },
+    "fbb505ac1bda": {
+      "frames": 8316,
+      "effective": 6781,
+      "selected": 226
+    },
+    "fda3e902061c": {
+      "frames": 1080,
+      "effective": 1044,
+      "selected": 31
+    },
+    "fe717b155b8e": {
+      "frames": 116,
+      "effective": 116,
+      "selected": 0
+    },
+    "ff6295ebcc56": {
+      "frames": 1221,
+      "effective": 1208,
+      "selected": 123
+    },
+    "ff6a312b4f9c": {
+      "frames": 3600,
+      "effective": 3120,
+      "selected": 292
+    },
+    "ffc3ff33f27e": {
+      "frames": 420,
+      "effective": 420,
+      "selected": 14
+    }
+  }
+}

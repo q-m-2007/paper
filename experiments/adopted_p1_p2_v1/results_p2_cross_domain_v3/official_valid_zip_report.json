@@ -1,0 +1,11 @@
+{
+  "base_zip": "/mnt/data0/qiaomai/Documents/reports/p1_candidate_selector_v1/results/official_valid_shadow_v1/p1_candidate_shadow_mevis_valid.zip",
+  "out_zip": "/mnt/data0/qiaomai/Documents/reports/p1_candidate_selector_v1/results/official_valid_p2_v3/p2_cross_domain_gate_v3_mevis_valid.zip",
+  "entries": 141095,
+  "files": 138719,
+  "directories": 2376,
+  "replacement_pngs": 3250,
+  "rewritten_frames": 3250,
+  "bytes": 610052785,
+  "sha256": "7b9224c19986befa211847e67476b507c4b0373d09eb686466de4e291fc123a4"
+}

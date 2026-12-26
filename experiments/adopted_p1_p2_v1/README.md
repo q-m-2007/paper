@@ -104,3 +104,84 @@ value. P2 is therefore **disabled** on adopted P1. The next valid path is a
 new cross-domain P2 training set with Ref-DAVIS17 train and YouTube-VOS train
 supervision plus LODO evaluation; until then, the official mainline remains
 adopted P1 only (`50.1415` official valid).
+
+## Cross-domain P2 v3
+
+Date: 2026-12-26
+
+The missing cross-domain P2 data was completed without touching
+`extra_val80_v4` or `extra223`:
+
+- Ref-DAVIS17 train: 123 tasks, 8,606 frames;
+- YouTube-VOS train: 632 tasks, 16,240 frames;
+- MeViS train529: 280 tasks, 15,012 frames;
+- frozen old-P1 `raw` decisions were recomputed for the 755 external
+  train tasks, and adopted P1 was reconstructed as
+  `old_raw + setwise only at old_raw == 0`;
+- all 755 external K8-always mask files passed key and frame-count
+  assertions.
+
+The P2 gate uses 31 causal features: 16 whole-mask geometry/consensus
+features plus 15 added-region features measuring branch support, overlap,
+appearance-identity consistency and temporal recovery. Setwise scores were
+excluded from gate fitting to avoid LODO leakage. Confidence/object-score
+features were also tested, but reduced LODO and were not used.
+
+Model selection used only three-domain LODO
+(`MeViS train529`, `Ref-DAVIS17 train`, `YouTube-VOS train`) with
+YouTube-VOS frame 0 skipped by its evaluation protocol. The selected model is
+`hgb_clf_mono`, with threshold `0.40`, asymmetric loss-avoidance sample
+weights, and `label_margin=1.0`.
+
+Training-domain LODO:
+
+| Domain | LODO Delta J&F | OOF Delta J&F |
+|---|---:|---:|
+| MeViS train529 | `+0.0148` | `-0.0084` |
+| Ref-DAVIS17 train | `+0.0750` | `-0.0309` |
+| YouTube-VOS train | `+0.0113` | `+0.0470` |
+
+Held-out regression evaluation with the frozen bundle:
+
+| Dataset | Adopted P1 exact96 | Frozen P2 Delta | Gated exact96 | Selected frames |
+|---|---:|---:|---:|---:|
+| MeViS valid793 | `62.29475` | `+0.07079` | `62.36554` | 1,019 |
+| Ref-DAVIS17 valid | `77.20461` | `+0.04847` | `77.25308` | 168 |
+| Ref-YTVOS 1fps valid | `72.39219` | `+0.02161` | `72.41380` | 224 |
+
+All three held-out domains are positive, but the margin is small and the
+worst-task deltas remain negative, so this is a conservative P2 candidate
+rather than a large-gain replacement.
+
+Official valid:
+
+- gate selection: 3,250 / 138,719 frames (`2.34%`) across 114 videos;
+- native-resolution K8 rendering completed for all 3,250 frames;
+- submission zip: `official_valid_p2_v3/p2_cross_domain_gate_v3_mevis_valid.zip`;
+- entries: 141,095; PNG files: 138,719; replaced frames: 3,250;
+- SHA-256: `7b9224c19986befa211847e67476b507c4b0373d09eb686466de4e291fc123a4`.
+- all 3,250 replacement PNGs passed grayscale/binary/native-size checks;
+  the full 138,719-entry structure check and 694-image stride check passed.
+
+Official Codabench score is pending submission. Do not replace the adopted
+P1 mainline based on this P2 candidate until the official score and a fresh
+regression audit both confirm non-degradation.
+
+Selected bundle:
+`p2_cross_domain_train_v3/gate31_asym_m10_v2/p2_gate_v3_bundle.joblib`.
+
+Reproduce the frozen 31-feature gate (setwise and model-quality columns are
+dropped before fitting):
+
+```bash
+python train_p2_cross_domain_gate_v3.py \
+  --features train529_features.npz --domain-name mevis_train529 \
+  --features davis_train_features.npz --domain-name ref_davis17_train \
+  --features ytvos_train_features.npz --domain-name youtube_vos_train \
+  --drop-feature setwise_best_score --drop-feature setwise_margin_top2 \
+  --drop-feature p1_quality --drop-feature always_quality \
+  --drop-feature always_object_score \
+  --skip-first-frame-domain youtube_vos_train \
+  --weight-mode asym --label-margin 1.0 \
+  --out-dir gate31_asym_m10_v2
+```

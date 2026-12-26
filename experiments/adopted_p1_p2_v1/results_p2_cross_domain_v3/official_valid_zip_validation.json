@@ -1,0 +1,10 @@
+{
+  "videos": 140,
+  "expressions": 2236,
+  "files": 138719,
+  "checked_images_sampled": 694,
+  "sample_every": 200,
+  "replacement_pngs_fully_checked": 3250,
+  "replacement_png_bad": 0,
+  "valid": true
+}
