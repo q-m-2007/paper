@@ -1,0 +1,162 @@
+{
+  "scope": {
+    "dataset": "MeViS train529",
+    "tasks": 529,
+    "frames": 28247,
+    "gap_frames": 6339,
+    "metric": "exact96 J&F, expression macro, complete 529-task denominator",
+    "candidate_source": "current-frame frozen SAM2 AMG, points_per_side=16",
+    "strictly_causal_k8": true,
+    "future_frames": false,
+    "p1_modified": false,
+    "blind_splits_touched": false
+  },
+  "coverage": {
+    "any_candidate_frames": 6339,
+    "r50_frames": 3622,
+    "r50_rate_all_gap_frames": 0.5713834989746017,
+    "positive_gain_frames": 5618,
+    "best_iou_when_r50": {
+      "n": 3622,
+      "mean": 0.8326860338712778,
+      "p10": 0.6167117178440094,
+      "p50": 0.875,
+      "p90": 0.9674848139286041,
+      "max": 1.0
+    },
+    "max_iou_any": {
+      "n": 6339,
+      "mean": 0.5462139216597598,
+      "p10": 0.0,
+      "p50": 0.644444465637207,
+      "p90": 0.9530561923980713,
+      "max": 1.0
+    },
+    "kept_candidates_per_frame": {
+      "n": 6339,
+      "mean": 41.2748067518536,
+      "p10": 20.0,
+      "p50": 40.0,
+      "p90": 64.0,
+      "max": 64.0
+    }
+  },
+  "metrics_exact96": {
+    "p1_baseline_jf": 61.26771077677067,
+    "oracle_replace_jf": 72.81017680985398,
+    "oracle_delta_jf": 11.542466033083315,
+    "quality_top1_always_replace_jf": 59.67994347101071,
+    "quality_top1_always_replace_delta_jf": -1.5877673057599608,
+    "quality_top1_oracle_gate_jf": 62.946230438591975,
+    "quality_top1_oracle_gate_delta_jf": 1.678519661821305
+  },
+  "splits": {
+    "by_gt_area": {
+      "lt_1pct": {
+        "name": "lt_1pct",
+        "frames": 2774,
+        "r50_frames": 1029,
+        "r50_rate": 0.37094448449891854,
+        "positive_gain_frames": 2327,
+        "oracle_gain_mean_on_subset": 39.71880892463958,
+        "quality_top1_signed_mean": -11.989197328881309,
+        "kept_candidates": {
+          "n": 2774,
+          "mean": 45.60310021629416,
+          "p10": 23.0,
+          "p50": 46.0,
+          "p90": 64.0,
+          "max": 64.0
+        }
+      },
+      "1_to_5pct": {
+        "name": "1_to_5pct",
+        "frames": 2209,
+        "r50_frames": 1613,
+        "r50_rate": 0.7301946582163875,
+        "positive_gain_frames": 2061,
+        "oracle_gain_mean_on_subset": 56.9849076428027,
+        "quality_top1_signed_mean": -9.91394580227701,
+        "kept_candidates": {
+          "n": 2209,
+          "mean": 40.65685830692621,
+          "p10": 19.0,
+          "p50": 39.0,
+          "p90": 64.0,
+          "max": 64.0
+        }
+      },
+      "ge_5pct": {
+        "name": "ge_5pct",
+        "frames": 1356,
+        "r50_frames": 980,
+        "r50_rate": 0.7227138643067846,
+        "positive_gain_frames": 1230,
+        "oracle_gain_mean_on_subset": 55.89537598626034,
+        "quality_top1_signed_mean": 2.1082558933782827,
+        "kept_candidates": {
+          "n": 1356,
+          "mean": 33.426991150442475,
+          "p10": 17.0,
+          "p50": 32.0,
+          "p90": 52.5,
+          "max": 64.0
+        }
+      }
+    },
+    "by_loc_validity": {
+      "loc_valid": {
+        "name": "loc_valid",
+        "frames": 2339,
+        "r50_frames": 1343,
+        "r50_rate": 0.5741769987174006,
+        "positive_gain_frames": 2066,
+        "oracle_gain_mean_on_subset": 49.288304351322964,
+        "quality_top1_signed_mean": -8.609628400432587,
+        "kept_candidates": {
+          "n": 2339,
+          "mean": 41.58785805899957,
+          "p10": 21.0,
+          "p50": 41.0,
+          "p90": 64.0,
+          "max": 64.0
+        }
+      },
+      "loc_invalid": {
+        "name": "loc_invalid",
+        "frames": 4000,
+        "r50_frames": 2279,
+        "r50_rate": 0.56975,
+        "positive_gain_frames": 3552,
+        "oracle_gain_mean_on_subset": 49.142105724881496,
+        "quality_top1_signed_mean": -8.040305961878472,
+        "kept_candidates": {
+          "n": 4000,
+          "mean": 41.09175,
+          "p10": 19.0,
+          "p50": 40.0,
+          "p90": 64.0,
+          "max": 64.0
+        }
+      }
+    }
+  },
+  "frame_gain": {
+    "oracle_positive": {
+      "n": 5622,
+      "mean": 55.47025378464432,
+      "p10": 9.09689528704328,
+      "p50": 56.5379255205331,
+      "p90": 96.03122043519394,
+      "max": 100.0
+    },
+    "quality_top1_signed_all": {
+      "n": 6339,
+      "mean": -8.25037776875307,
+      "p10": -50.142815649390705,
+      "p50": 0.0,
+      "p90": 14.879649160156424,
+      "max": 100.0
+    }
+  }
+}

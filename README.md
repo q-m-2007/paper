@@ -38,6 +38,9 @@ Package meanings:
 - `experiments/e2_dense_risk_fusion/`: R1 audit, natural action sample,
   Dense/D5 extraction, feature audit, nested OOF ablation, negative controls,
   and the negative E2 report.
+- `experiments/upstream_candidate_recovery_v1/`: AMG/ReferDINO upstream
+  candidate audits, causal K=8 LoRA fine-tuning, and negative post-hoc gate
+  evidence used to select the next joint P1-aware query-tracker line.
 
 The repository does not include model weights, the MeViS dataset, or raw
 per-frame mask PNG trees.

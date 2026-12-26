@@ -1,0 +1,76 @@
+{
+  "scope": {
+    "dataset": "MeViS train529",
+    "tasks": 529,
+    "frames": 28247,
+    "metric": "exact96 J&F, expression macro, complete denominator",
+    "strictly_causal_k8": true,
+    "future_frames": false,
+    "blind_splits_touched": false,
+    "p1_modified": false
+  },
+  "upstream_gap": {
+    "definition": "GT-present frame with max mask IoU over legal P1 actions {0,1,2,3,4,6} below 0.5",
+    "frames": 6339,
+    "frame_share": 0.22441321202251566,
+    "loc_invalid_frames": 4000,
+    "gt_area_buckets": {
+      "lt_1pct": 2774,
+      "ge_5pct": 1356,
+      "1_to_5pct": 2209
+    }
+  },
+  "cached_source": {
+    "name": "track_bank_train529full",
+    "records": 88138,
+    "no_good_frames_with_any_candidate": 5296,
+    "no_good_frames_with_any_candidate_share": 0.8354630067834043,
+    "no_good_frames_with_any_r50_candidate": 702,
+    "no_good_frames_with_any_r50_candidate_share": 0.11074301940369144,
+    "no_good_frames_with_any_positive_gain": 3719,
+    "no_good_frames_with_eligible_candidate": 3638,
+    "no_good_frames_with_eligible_r50": 307,
+    "no_good_frames_with_eligible_positive": 2497,
+    "positive_gain_by_gt_area": {
+      "lt_1pct": 1372,
+      "ge_5pct": 980,
+      "1_to_5pct": 1367
+    },
+    "r50_by_gt_area": {
+      "lt_1pct": 167,
+      "ge_5pct": 345,
+      "1_to_5pct": 190
+    },
+    "best_candidate_iou": {
+      "n": 5296,
+      "mean": 0.26003035287236625,
+      "p50": 0.2257402704937266,
+      "p75": 0.39642884541618717,
+      "p90": 0.6098072283512519,
+      "max": 0.976831091180867
+    },
+    "per_frame_oracle_gain": {
+      "n": 5296,
+      "mean": 19.178448935188836,
+      "p50": 4.5925207399708015,
+      "p75": 33.897397816625116,
+      "p90": 58.3681557272767,
+      "max": 97.73906597479615
+    },
+    "candidate_count_per_covered_frame": {
+      "n": 5296,
+      "mean": 3.8026812688821754,
+      "p50": 4.0,
+      "p75": 4.0,
+      "p90": 4.0,
+      "max": 4.0
+    }
+  },
+  "metrics_exact96": {
+    "p1_baseline_jf": 61.26771077677067,
+    "oracle_if_replace_on_no_good_frames": 64.90497018005662,
+    "oracle_delta_jf": 3.6372594032859524,
+    "quality_top1_delta_jf": 1.8457584261608346,
+    "gdino_top1_delta_jf": 1.6751349703677505
+  }
+}

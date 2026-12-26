@@ -1,0 +1,90 @@
+{
+  "scope": {
+    "pilot_frames": 1057,
+    "clip_windows": 902,
+    "checkpoint": "ryt_swinb.pth",
+    "checkpoint_training_data": [
+      "COCO",
+      "Ref-YouTube-VOS"
+    ],
+    "mevis_checkpoint_used": false,
+    "strictly_causal_k8": true,
+    "future_clip": false,
+    "threshold_search": false,
+    "online_qwen": false
+  },
+  "clip_top_query": {
+    "frames": 1057,
+    "mean_delta_jf": 9.383978299982155,
+    "median_delta_jf": 0.0,
+    "total_delta_jf": 9918.865063081139,
+    "r50_frames": 198,
+    "r50_rate": 0.18732261116367077,
+    "positive_gain_frames": 448,
+    "positive_gain_rate": 0.423841059602649,
+    "wins_gt_0_5": 448,
+    "losses_lt_minus_0_5": 341,
+    "ties": 268,
+    "worst_delta_jf": -70.60931899641577,
+    "gain": {
+      "n": 1057,
+      "mean": 9.383978299982155,
+      "p10": -31.94310839427421,
+      "p50": 0.0,
+      "p90": 77.13552453953201,
+      "max": 99.21923797626484
+    }
+  },
+  "frame_top_query": {
+    "frames": 1057,
+    "mean_delta_jf": 9.435480169992502,
+    "median_delta_jf": 0.0,
+    "wins_gt_0_5": 450,
+    "losses_lt_minus_0_5": 340,
+    "ties": 267,
+    "gain": {
+      "n": 1057,
+      "mean": 9.435480169992502,
+      "p10": -31.94310839427421,
+      "p50": 0.0,
+      "p90": 76.76698950890166,
+      "max": 99.21923797626484
+    }
+  },
+  "query_oracle": {
+    "mean_delta_jf": 31.46692019421912,
+    "median_delta_jf": 22.610294117647058,
+    "positive_gain_frames": 759,
+    "r50_frames": 418,
+    "gain": {
+      "n": 1057,
+      "mean": 31.46692019421912,
+      "p10": -4.6153750059689544,
+      "p50": 22.610294117647058,
+      "p90": 86.68899036022324,
+      "max": 99.37127729980146
+    }
+  },
+  "source_comparison": {
+    "amg_oracle_mean_gain_same_frames": 47.07238838822083,
+    "referdino_clip_top1_mean_gain_same_frames": 9.383978299982155,
+    "referdino_vs_amg_oracle_mean_gap": -37.688410088238676,
+    "frames_referdino_gt_0_5": 448,
+    "frames_amg_oracle_gt_0_5": 941,
+    "both_gt_0_5": 423
+  },
+  "confidence_signal": {
+    "clip_score_auc_for_gain_gt_0_5": 0.5975838611306592,
+    "clip_score_untied_auc": 0.5925651968998743,
+    "clip_score": {
+      "n": 1057,
+      "mean": 0.5052066429208897,
+      "p10": 0.3250470757484436,
+      "p50": 0.4598870575428009,
+      "p90": 0.7828316688537598,
+      "max": 0.9828058481216431
+    },
+    "clip_score_positive_mean": 0.5365598778506475,
+    "clip_score_negative_mean": 0.48739176416152385
+  }
+}

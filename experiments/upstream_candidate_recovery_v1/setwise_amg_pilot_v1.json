@@ -1,0 +1,32 @@
+{
+  "scope": {
+    "frames": 1057,
+    "feature_dim": 48,
+    "folds": "video-hash grouped 5-fold",
+    "model": "2-layer set transformer, hidden=64",
+    "strictly_causal_k8": true,
+    "threshold_search": false
+  },
+  "amg_oracle": {
+    "frames": 1057,
+    "mean_gain": 47.07238838822083,
+    "median_gain": 48.057151385227854,
+    "wins_gt_0_5": 941,
+    "losses_lt_minus_0_5": 101,
+    "ties": 15,
+    "positive_frame_hits": 941,
+    "positive_frame_recall": 1.0,
+    "worst_gain": -65.6910569105691
+  },
+  "setwise_oof": {
+    "frames": 1057,
+    "mean_gain": 3.4917901352176988,
+    "median_gain": 0.0,
+    "wins_gt_0_5": 338,
+    "losses_lt_minus_0_5": 418,
+    "ties": 301,
+    "positive_frame_hits": 338,
+    "positive_frame_recall": 0.359192348565356,
+    "worst_gain": -70.60931899641577
+  }
+}
