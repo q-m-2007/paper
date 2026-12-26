@@ -1,0 +1,60 @@
+{
+  "version": "p1_adopted_setwise_shadow_p2_handoff_v1",
+  "adopted_p1": {
+    "definition": "old P1-D17 + setwise Shadow on raw_code==0 to 1/2/3",
+    "threshold_empty": 0.375,
+    "threshold_nonempty": 0.825,
+    "empty_only": false,
+    "valid793": {
+      "tasks": 793,
+      "frames": 49836,
+      "changed_frames": 2229,
+      "changed_rate": 0.044726703587767876,
+      "action_counts": {
+        "1": 745,
+        "2": 1171,
+        "3": 313
+      },
+      "native_jf": 59.977752046497905,
+      "decisions_sha256": "83d38fb8c21fe532c2dfa23b1b3e35eda175cb62c7017f41c8f80740ea619195",
+      "adopted_raw_equals_evaluated_D9_raw": true,
+      "adopted_combined_roundtrip_equals_raw": true
+    },
+    "official_valid": {
+      "tasks": 2236,
+      "frames": 138719,
+      "changed_frames": 5401,
+      "changed_rate": 0.03893482507803545,
+      "action_counts": {
+        "1": 1966,
+        "2": 2510,
+        "3": 925
+      },
+      "official_jf": 50.14148184602409,
+      "decisions_sha256": "6c6dc31cdb1ea33c3a4a75d79935f4ee067aa1f8550b513fa2c840558d6a3aa6",
+      "raw_and_combined_match_submitted_decisions_shadow": true
+    }
+  },
+  "p2_handoff": {
+    "valid793": {
+      "old_p2_a": 2302,
+      "old_p2_b": 8328,
+      "shadow_changed_on_old_p2_a": 1536,
+      "shadow_changed_on_old_p2_b": 107,
+      "shadow_changed_outside_old_p2": 586,
+      "old_p2_a_remaining_p1_empty": 766,
+      "shadow_changed_eligible_for_new_p2_b": 1817,
+      "old_p2_b_remaining_nonempty": 8221
+    },
+    "official_valid": {
+      "scope": "pre-gate supported_always A+B action file",
+      "old_p2_a": 7972,
+      "old_p2_b": 23068,
+      "shadow_changed_on_old_p2_a": 3424,
+      "shadow_changed_on_old_p2_b": 244,
+      "shadow_changed_on_any_old_p2": 3668,
+      "shadow_changed_outside_old_p2": 1733
+    },
+    "decision": "rebuild P2 base pool, feature views, and actions on adopted P1; old P2 score cannot be reused"
+  }
+}

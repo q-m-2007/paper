@@ -380,7 +380,29 @@ MeViS v1 官方 `valid`（140 视频、2,236 表达、138,719 帧）返回：
 但幅度较小；因此保留集合排序 Shadow，不进入 Hard、不写 memory，
 并进入 P1 主链接入及在新 P1 上复核 P2 的阶段。
 
-### 11.3 跨域防退化
+### 11.3 P1 采用状态与 P2 交接
+
+当前采用的 P1 定义为：旧 P1-D17 输出 + 集合排序 Shadow 仅在
+`raw_code == 0` 帧做 `0 -> 1/2/3` 替换；冻结阈值
+`t_empty = 0.375`、`t_nonempty = 0.825`、`empty_only = false`。
+
+已生成可直接给下游 P2 使用的 adopted P1 工作目录：
+
+- valid793：`adopted_p1_valid793_v1`，2,229 个改写帧，`raw` 与
+  `combined` 均更新；`combined` 回放与已验证的 D9 Shadow 策略逐帧一致，
+  原生 valid793 仍为 **59.9778 J&F**；
+- 官方 valid：`adopted_p1_official_valid_v1`，5,401 个改写帧，`raw` 与
+  `combined` 与已提交的 `decisions_shadow.npz` 逐元素一致，官方
+  valid 为 **50.1415 J&F**。
+
+P2 不能在旧 P2 动作上直接叠加：valid793 中 adopted P1 改写的 2,229 帧
+有 1,536 帧与原 P2-A（共 2,302）重叠，原 P2-A 只剩 766 帧仍为 P1 空；
+同时 1,817 个改写帧变为 P1 非空、进入新 P2-B 候选。官方 valid 上，
+5,401 个改写帧有 3,424 帧与原门控前 P2-A（7,972）重叠、244 帧与
+原 P2-B（23,068）重叠。因此下一阶段必须基于 adopted P1 重建 P2
+base pool、特征视图和动作，不能沿用旧 P2 的 `61.5154`。
+
+### 11.4 跨域防退化
 
 同一冻结阈值在 96×96 统一口径的外部 held-out 切片：
 
@@ -396,7 +418,7 @@ MeViS v1 官方 `valid`（140 视频、2,236 表达、138,719 帧）返回：
 | Ref-DAVIS17 train | `+0.141` | `+1.750` |
 | YouTube-VOS train | `+0.137` | `+0.143` |
 
-### 11.4 原生复现
+### 11.5 原生复现
 
 ```bash
 python build_history_anchor_features_v1.py \
