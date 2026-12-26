@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""Evaluate P1-only branch-consensus mask unions on DAVIS/YTVOS."""
+from __future__ import annotations
+
+import argparse
+import json
+import multiprocessing
+import sys
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+import cv2
+import numpy as np
+from PIL import Image
+
+DOC_ROOT = Path("/mnt/data0/qiaomai/Documents")
+P2_CODE = DOC_ROOT / "reports/p2_identity_metric_v1/code"
+if str(P2_CODE) not in sys.path:
+    sys.path.insert(0, str(P2_CODE))
+from fast_patch_metrics_v1 import score_masks_fast  # noqa: E402
+
+CONFIGS = {
+    "davis": {
+        "p2": DOC_ROOT / "reports/p1p2_zero_empty_cross_dataset_v1/davis/main/p2",
+        "cand": DOC_ROOT
+        / "reports/p1_candidate_selector_v1/results/cross_valid_candidates_v1/davis",
+        "meta": DOC_ROOT
+        / "data/ref-davis/meta_expressions/valid/meta_expressions.json",
+        "anno": DOC_ROOT / "data/ref-davis/valid/Annotations",
+    },
+    "ytvos": {
+        "p2": DOC_ROOT / "reports/p1p2_zero_empty_cross_dataset_v1/ytvos/main/p2",
+        "cand": DOC_ROOT
+        / "reports/p1_candidate_selector_v1/results/cross_valid_candidates_v1/ytvos",
+        "meta": DOC_ROOT
+        / "data/ref-youtube-vos-1fps/meta_expressions/valid/meta_expressions.json",
+        "anno": DOC_ROOT / "data/ref-youtube-vos-1fps/valid/Annotations",
+    },
+}
+
+
+def _unpack(x: np.ndarray) -> np.ndarray:
+    return np.unpackbits(x.astype(np.uint8), axis=-1)[..., :96].astype(bool)
+
+
+def _selected(branches: np.ndarray, code: int) -> np.ndarray:
+    if code == 0:
+        return branches[0]
+    if 1 <= code <= 3:
+        return branches[code]
+    if code == 4:
+        return branches[0] | branches[1]
+    if code == 6:
+        return branches.any(axis=0)
+    raise ValueError(code)
+
+
+def _gt(anno: Path, video: str, frame: str, ids: list[int]) -> np.ndarray:
+    with Image.open(anno / video / f"{frame}.png") as im:
+        pal = np.asarray(im)
+    m = np.isin(pal, np.asarray(ids, dtype=pal.dtype))
+    return cv2.resize(
+        m.astype(np.uint8), (96, 96), interpolation=cv2.INTER_NEAREST
+    ) > 0
+
+
+TASKS = META = ANNO = FULL_PATHS = None
+NEW_RAW = DATASET = None
+
+
+def _eval(ti: int) -> dict:
+    task = TASKS[ti]
+    video = str(task["video"])
+    exp_id = str(task["exp_id"])
+    n = int(task["frames"])
+    with np.load(FULL_PATHS[ti], allow_pickle=True) as z:
+        branches = _unpack(z["masks"]).reshape(n, 4, 96, 96)
+    obj = META[video]["expressions"][exp_id]["obj_id"]
+    ids = [int(obj)] if not isinstance(obj, list) else [int(x) for x in obj]
+    frames = META[video]["frames"][:n]
+    start = 1 if DATASET == "ytvos" else 0
+    deltas = np.zeros((3, n), dtype=np.float64)
+    for pos in range(start, n):
+        br = branches[pos]
+        p1 = _selected(br, int(NEW_RAW[ti][pos]))
+        support = br.sum(axis=0)
+        masks = np.stack(
+            [
+                p1,
+                p1 | (support >= 2),
+                p1 | (support >= 3),
+                p1 | (support >= 4),
+            ]
+        )
+        gt = _gt(ANNO, video, str(frames[pos]), ids)
+        _, _, jf = score_masks_fast(gt, masks)
+        deltas[0, pos] = jf[1] - jf[0]
+        deltas[1, pos] = jf[2] - jf[0]
+        deltas[2, pos] = jf[3] - jf[0]
+    return {
+        "task": ti,
+        "deltas": deltas.mean(axis=1),
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--dataset", choices=("davis", "ytvos"), required=True)
+    parser.add_argument("--workers", type=int, default=16)
+    parser.add_argument("--out", type=Path, required=True)
+    args = parser.parse_args()
+    cfg = CONFIGS[args.dataset]
+    cand = np.load(cfg["cand"] / "candidates.npz", allow_pickle=True)
+    ev = np.load(cfg["cand"] / "eval.npz", allow_pickle=True)
+    old = np.load(cfg["cand"] / "old_p1.npz", allow_pickle=True)["raw_code"].astype(np.int16)
+    rows = ev["rows"].astype(np.int64)
+    n = len(cand["frame_task"])
+    fs = np.full((5, n, 4), np.nan, dtype=np.float32)
+    fs[:, rows] = ev["fold_scores"].astype(np.float32)
+    rel = (fs[:, :, 1:] - fs[:, :, 0:1]).mean(axis=0)
+    best = rel.argmax(axis=1)
+    best_score = rel[np.arange(n), best]
+    base_empty = cand["static"].astype(np.float32)[:, 0, 0] < 0.5
+    prop = np.where(
+        best_score > np.where(base_empty, 0.375, 0.825), best + 1, 0
+    ).astype(np.int16)
+    new = old.copy()
+    mask = (old == 0) & (prop != 0)
+    new[mask] = prop[mask]
+    global TASKS, META, ANNO, FULL_PATHS, NEW_RAW, DATASET
+    DATASET = args.dataset
+    TASKS = json.loads(
+        (
+            DOC_ROOT
+            / "reports/p1p2_zero_empty_cross_dataset_v1"
+            / args.dataset
+            / "main/p1/tasks.json"
+        ).read_text()
+    )
+    META = json.loads(cfg["meta"].read_text())["videos"]
+    ANNO = cfg["anno"]
+    FULL_PATHS = [str(x) for x in cand["task_full_path"].astype(str)]
+    tf = cand["task_frames"].astype(np.int64)
+    off = np.r_[0, np.cumsum(tf)]
+    NEW_RAW = [new[off[i] : off[i + 1]] for i in range(len(TASKS))]
+    ctx = multiprocessing.get_context("fork")
+    with ProcessPoolExecutor(max_workers=args.workers, mp_context=ctx) as pool:
+        res = list(pool.map(_eval, range(len(TASKS))))
+    values = np.stack([r["deltas"] for r in res], axis=0).mean(axis=0)
+    out = {
+        "sup2": float(values[0]),
+        "sup3": float(values[1]),
+        "sup4": float(values[2]),
+        "changed_frames": int(mask.sum()),
+    }
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(out, indent=2) + "\n")
+    print(json.dumps(out, indent=2))
+
+
+if __name__ == "__main__":
+    main()

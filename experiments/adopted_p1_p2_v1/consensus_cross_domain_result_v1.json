@@ -1,0 +1,38 @@
+{
+  "version": "p2_consensus_cross_domain_result_v1",
+  "k8_always_consensus": {
+    "davis": {
+      "new_a_sup2": 0.08294242820346119,
+      "new_a_sup3": 0.006428856372969636,
+      "new_a_sup4": 0.0,
+      "changed_other_sup2": -0.004279975366360977,
+      "changed_other_sup3": -0.003246313620956324,
+      "all_changed_sup2": -0.004279975366360977,
+      "all_changed_sup3": -0.003246313620956324
+    },
+    "ytvos": {
+      "new_a_sup2": -0.09987814969701801,
+      "new_a_sup3": -0.09770184099425493,
+      "new_a_sup4": 0.0,
+      "old_a_filled_sup2": -0.003348831974757882,
+      "old_a_filled_sup3": 0.0,
+      "changed_other_sup2": -0.09855694681671338,
+      "changed_other_sup3": -0.012454598889969358,
+      "all_changed_sup2": -0.10190577879147124,
+      "all_changed_sup3": -0.012454598889969358
+    }
+  },
+  "p1_branch_consensus": {
+    "davis": {
+      "sup2": -1.2513377455068027,
+      "sup3": -0.16288714575681384,
+      "sup4": 0.0
+    },
+    "ytvos": {
+      "sup2": -2.5608918294519043,
+      "sup3": -0.4806429326612296,
+      "sup4": 0.0
+    }
+  },
+  "decision": "disable P2 on adopted P1; require external-domain P2 training data and LODO training before another release attempt"
+}

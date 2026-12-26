@@ -88,3 +88,19 @@ P1 changes. P2 cannot be safely released from train529-only supervision.
 The next P2 attempt requires generating real cross-domain P2 training data
 (Ref-DAVIS17 train + YouTube-VOS train) and training with LODO, rather than
 another train529-only gate.
+
+## Final P2 disposition
+
+Stricter mask-consensus variants were also tested without any target tuning:
+
+- K8-always `supported3` on YTVOS: `new_A -0.0977`,
+  `changed_other -0.0125`; `supported4` gives no positive gain.
+- P1-only branch consensus on DAVIS/YTVOS:
+  DAVIS `sup2 -1.2513 / sup3 -0.1629`,
+  YTVOS `sup2 -2.5609 / sup3 -0.4806`.
+
+No P2 mechanism using the current mask sources has cross-domain positive
+value. P2 is therefore **disabled** on adopted P1. The next valid path is a
+new cross-domain P2 training set with Ref-DAVIS17 train and YouTube-VOS train
+supervision plus LODO evaluation; until then, the official mainline remains
+adopted P1 only (`50.1415` official valid).
