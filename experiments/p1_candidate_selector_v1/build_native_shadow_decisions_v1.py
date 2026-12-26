@@ -67,6 +67,8 @@ def main() -> None:
     with np.load(args.native_dir / "packed.npz", allow_pickle=True) as z:
         pack_meta = z["meta"].astype(np.int64)
         pack_keys = z["keys"].astype(str)
+        pack_order = z["order"].astype(np.int64)
+    inverse_order = np.argsort(pack_order, axis=2)
     with np.load(args.native_dir / "decisions.npz", allow_pickle=True) as z:
         old_combined = z["combined"].astype(np.int64)
         old_meta = z["meta"].astype(np.int64)
@@ -121,7 +123,12 @@ def main() -> None:
             key = (str(task_video[task]), str(task_exp[task]))
             native_task = key_index[key]
             g_row = starts[native_task] + (pos // 8)
-            target_stage[g_row, pos % 8] = int(choice)
+            h = pos % 8
+            # Candidate-selector indices are raw branch codes; decisions.npz
+            # stores the pre-order action code consumed by stage_eval.
+            target_stage[g_row, h] = int(
+                inverse_order[g_row, h, int(choice)]
+            )
         report["policies"][name] = {
             "stage": stage,
             "threshold_empty": te,

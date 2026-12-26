@@ -27,12 +27,14 @@ METAS = {
     "ref_davis17_train": EXTERNAL_VIEWS / "davis_train_view/meta_expressions.json",
     "youtube_vos_train": EXTERNAL_VIEWS / "ytvos_train_view/meta_expressions.json",
     "mevis_valid793": DOC / "data/MeViS_v1/valid_u/meta_expressions.json",
+    "official_valid": DOC / "data/MeViS_v1/valid/meta_expressions.json",
 }
 JPEG_ROOTS = {
     "mevis_train529": DOC / "data/MeViS_v1/train/JPEGImages",
     "ref_davis17_train": DOC / "data/ref-davis/train/JPEGImages",
     "youtube_vos_train": DOC / "data/youtube-vos-2019/train/JPEGImages",
     "mevis_valid793": DOC / "data/MeViS_v1/valid_u/JPEGImages",
+    "official_valid": DOC / "data/MeViS_v1/valid/JPEGImages",
 }
 
 

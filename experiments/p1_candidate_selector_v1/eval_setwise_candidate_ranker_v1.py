@@ -39,7 +39,7 @@ def main() -> None:
     parser.add_argument("--history-features", type=Path, default=None)
     parser.add_argument(
         "--row-set",
-        choices=("external", "valid793", "train_all"),
+        choices=("external", "valid793", "train_all", "official_valid"),
         default="external",
     )
     parser.add_argument("--old-p1", type=Path, default=None)
@@ -65,6 +65,8 @@ def main() -> None:
         )
     elif args.row_set == "valid793":
         rows = np.flatnonzero(frame_domain == "mevis_valid793")
+    elif args.row_set == "official_valid":
+        rows = np.flatnonzero(frame_domain == "official_valid")
     else:
         rows = np.flatnonzero(
             (
@@ -193,9 +195,9 @@ def main() -> None:
                     x_id, x_shape, x_scalar, x_roi, x_valid
                 )
                 scores.append(score.cpu().numpy())
-            if has_presence_head:
-                presence.append(frame_presence.cpu().numpy())
                 identities.append(identity_score.cpu().numpy())
+                if has_presence_head:
+                    presence.append(frame_presence.cpu().numpy())
             fold_scores.append(np.concatenate(scores, axis=0))
             if has_presence_head:
                 fold_presence.append(np.concatenate(presence, axis=0))

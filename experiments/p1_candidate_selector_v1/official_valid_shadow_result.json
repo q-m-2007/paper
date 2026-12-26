@@ -1,0 +1,21 @@
+{
+  "version": "p1_candidate_selector_v1_official_valid_shadow_result",
+  "dataset": "MeViS_v1/valid",
+  "videos": 140,
+  "expressions": 2236,
+  "frames": 138719,
+  "submission_package": "p1_candidate_shadow_mevis_valid.zip",
+  "submission_sha256": "891eb51b49b10dcfdcbdd1eb8a32ad8db19aec25c3d699662649fdd89f654289",
+  "rewritten_frames": 5401,
+  "rewrite_rate": 0.03893482507803545,
+  "official_scores": {
+    "jf": 0.5014148184602409,
+    "j": 0.47412621820578577,
+    "f": 0.5287034187146962
+  },
+  "reported_p1_only_baseline_jf": 0.5003,
+  "delta_vs_p1_only_jf": 0.00111481846024087,
+  "elapsed_time_seconds": 486.8952260017395,
+  "exit_code": 0,
+  "decision": "positive_but_small: keep setwise shadow, proceed to P1 integration and P2 joint replay; no Hard, no memory writeback"
+}
