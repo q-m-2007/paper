@@ -1,0 +1,30 @@
+{
+  "version": "p2_gate_v2_cross_domain_validation",
+  "training_protocol": "train529 OOF only, video-grouped 5-fold, frozen before external evaluation",
+  "models": {
+    "full_24_feature_hgb_reg": {
+      "train529_oof_delta": 0.5473147228182573,
+      "valid793_exact96_delta": 0.4661843209728315,
+      "valid793_exact96_total": 62.76093445034678,
+      "davis_exact96_delta": 0.038466718328596924,
+      "davis_exact96_total": 77.24307483521069,
+      "ytvos_exact96_delta": -0.19884987301779708,
+      "ytvos_exact96_total": 72.19334255060566
+    },
+    "mask_only_21_feature_hgb_clf": {
+      "train529_oof_delta": 0.4870918924622301,
+      "valid793_exact96_delta": 0.21597079184813683,
+      "valid793_exact96_total": 62.51072092122209,
+      "davis_exact96_delta": -0.08304150416674552,
+      "davis_exact96_total": 77.12156661271536,
+      "ytvos_exact96_delta": -0.4568367365993652,
+      "ytvos_exact96_total": 71.93535568702409
+    }
+  },
+  "consensus_check": {
+    "ytvos_new_a_sup3": -0.09770184099425493,
+    "ytvos_changed_other_sup3": -0.012454598889969358,
+    "ytvos_sup4_positive": false
+  },
+  "decision": "P2 remains disabled on adopted P1; train529-only gates do not generalize. Next attempt requires external-domain P2 training data and LODO training."
+}

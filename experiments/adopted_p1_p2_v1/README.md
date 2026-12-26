@@ -68,3 +68,23 @@ Key findings:
 **P1 adopted; P2 frozen.** Do not generate a P2 official-valid submission
 from this replay. The next P2 attempt must be retrained/re-derived on
 cross-domain training data with LODO gates, or P2 must be disabled.
+
+## Train529 OOF P2 gate attempts
+
+Two compact P2 union gates were trained only on train529 OOF and then frozen:
+
+| Gate | Train529 OOF Δ | valid793 Δ | DAVIS Δ | YTVOS Δ |
+|---|---:|---:|---:|---:|
+| 24-feature HGB reg | `+0.5473` | `+0.4662` | `+0.0385` | **`-0.1988`** |
+| mask-only HGB clf | `+0.4871` | `+0.2160` | `-0.0830` | **`-0.4568`** |
+
+Even stricter branch-consensus masks do not fix the external failure:
+YTVOS `new_A supported3` is `-0.0977`, `changed_other supported3` is
+`-0.0125`, and supported4 has no positive contribution.
+
+Conclusion: the problem is not a missing threshold or a single gate feature;
+the current K8-always P2 mask source itself has negative value on YTVOS after
+P1 changes. P2 cannot be safely released from train529-only supervision.
+The next P2 attempt requires generating real cross-domain P2 training data
+(Ref-DAVIS17 train + YouTube-VOS train) and training with LODO, rather than
+another train529-only gate.
