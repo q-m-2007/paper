@@ -17,6 +17,7 @@ def main() -> None:
     parser.add_argument("--eval-npz", type=Path, required=True)
     parser.add_argument("--threshold", type=float, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--require-base-empty", action="store_true")
     args = parser.parse_args()
     with np.load(args.dataset, allow_pickle=True) as z:
         data = {key: z[key] for key in z.files}
@@ -41,14 +42,15 @@ def main() -> None:
     best = relative.argmax(1)
     best_score = relative[np.arange(len(relative)), best]
     choice = np.where(best_score > args.threshold, best + 1, 0)
+    base_nonempty = static[:, 0, 0]
+    if args.require_base_empty:
+        choice = np.where(base_nonempty < 0.5, choice, 0)
     changed = (raw == 0) & (choice != 0)
     new_jf = jf[np.arange(len(jf)), choice]
     delta = new_jf - old_jf
     candidate_nonempty = static[
         np.arange(len(static)), np.maximum(choice, 0), 0
     ]
-    base_nonempty = static[:, 0, 0]
-
     records = []
     for index in np.flatnonzero(changed):
         task = int(frame_task[index])
@@ -102,6 +104,9 @@ def main() -> None:
     worst_frames = sorted(records, key=lambda item: item["delta"])[:20]
     result = {
         "changed_frames": len(records),
+        "changed_gt_present": int(
+            sum(item["gt_present"] for item in records)
+        ),
         "gt_absent_changed": int(
             sum(not item["gt_present"] for item in records)
         ),

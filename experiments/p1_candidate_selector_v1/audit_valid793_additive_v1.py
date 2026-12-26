@@ -16,6 +16,7 @@ def main() -> None:
     parser.add_argument("--eval-json", type=Path, required=True)
     parser.add_argument("--eval-npz", type=Path, required=True)
     parser.add_argument("--threshold", type=float, required=True)
+    parser.add_argument("--threshold-nonempty", type=float, default=None)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--require-base-nonempty", action="store_true")
     parser.add_argument("--require-base-empty", action="store_true")
@@ -41,7 +42,16 @@ def main() -> None:
     relative = scores[:, 1:] - scores[:, 0:1]
     best = relative.argmax(1)
     best_score = relative[np.arange(len(relative)), best]
-    choice = np.where(best_score > args.threshold, best + 1, 0)
+    threshold = np.full(
+        len(rows), float(args.threshold), dtype=np.float32
+    )
+    if args.threshold_nonempty is not None:
+        threshold = np.where(
+            base_nonempty,
+            args.threshold_nonempty,
+            args.threshold,
+        )
+    choice = np.where(best_score > threshold, best + 1, 0)
     if args.require_base_nonempty:
         choice = np.where(base_nonempty, choice, 0)
     if args.require_base_empty:

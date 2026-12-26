@@ -12,6 +12,7 @@ import torch
 from audit_setwise_oof_v1 import _lovo, _metrics
 from train_setwise_candidate_ranker_v1 import (
     CandidateSetRanker,
+    _load_history_candidate,
     _load_roi,
 )
 
@@ -35,6 +36,7 @@ def main() -> None:
     parser.add_argument("--model-dir", type=Path, required=True)
     parser.add_argument("--threshold", type=float, required=True)
     parser.add_argument("--roi-features", type=Path, action="append", default=None)
+    parser.add_argument("--history-features", type=Path, default=None)
     parser.add_argument(
         "--row-set",
         choices=("external", "valid793", "train_all"),
@@ -81,21 +83,44 @@ def main() -> None:
         np.linalg.norm(identity, axis=-1, keepdims=True), 1e-8
     )
     shape = data["shape"].astype(np.float32)
+    checkpoints = sorted(args.model_dir.glob("fold_*.pt"))
+    if len(checkpoints) != 5:
+        raise RuntimeError(("expected five fold checkpoints", checkpoints))
+    sample_ckpt = torch.load(
+        checkpoints[0], map_location="cpu", weights_only=False
+    )
+    static_keep = sample_ckpt.get("static_keep_indices")
     static = data["static"].astype(np.float32)
+    if static_keep is not None:
+        static = static[:, :, np.asarray(static_keep, dtype=np.int64)]
+    if args.history_features is not None:
+        static = np.concatenate(
+            [
+                static,
+                _load_history_candidate(
+                    args.history_features, len(static)
+                ),
+            ],
+            axis=-1,
+        )
     temporal = data["temporal"].astype(np.float32)
     clip = data["clip"].astype(np.float32)
-    clip = np.concatenate(
-        [clip, clip - clip.mean(axis=1, keepdims=True)], axis=-1
-    )
+    clip_mode = str(sample_ckpt.get("clip_mode", "raw_plus_center"))
+    if clip_mode == "none":
+        clip = np.zeros((len(clip), 4, 0), dtype=np.float32)
+    elif clip_mode == "raw_plus_center":
+        clip = np.concatenate(
+            [clip, clip - clip.mean(axis=1, keepdims=True)], axis=-1
+        )
+    elif clip_mode != "raw":
+        raise RuntimeError(("unknown clip mode", clip_mode))
     base_scalars = np.concatenate([static, temporal, clip], axis=-1)
     roi, roi_valid = _load_roi_files(
         args.roi_features or [], len(frame_task)
     )
 
     models = []
-    checkpoints = sorted(args.model_dir.glob("fold_*.pt"))
-    if len(checkpoints) != 5:
-        raise RuntimeError(("expected five fold checkpoints", checkpoints))
+    has_presence_head = True
     for path in checkpoints:
         ckpt = torch.load(path, map_location="cpu", weights_only=False)
         model = CandidateSetRanker(
@@ -108,11 +133,24 @@ def main() -> None:
             heads=ckpt["heads"],
             dropout=ckpt["dropout"],
         ).to(device)
-        model.load_state_dict(ckpt["model"])
+        missing, unexpected = model.load_state_dict(
+            ckpt["model"], strict=False
+        )
+        if unexpected or any(
+            not key.startswith("presence_head.") for key in missing
+        ):
+            raise RuntimeError(
+                ("checkpoint mismatch", path, missing, unexpected)
+            )
+        has_presence_head &= not any(
+            key.startswith("presence_head.") for key in missing
+        )
         model.eval()
         models.append((model, ckpt["stats"], int(ckpt["roi_dim"])))
 
     fold_scores = []
+    fold_presence = []
+    fold_identity = []
     with torch.inference_mode():
         for model, stats, roi_dim in models:
             scaled = np.clip(
@@ -134,6 +172,8 @@ def main() -> None:
                 axis=-1,
             )
             scores = []
+            presence = []
+            identities = []
             for start in range(0, len(rows), 128):
                 batch = rows[start : start + 128]
                 x_id = torch.from_numpy(identity[batch]).to(device)
@@ -149,11 +189,17 @@ def main() -> None:
                     if roi_dim > 0
                     else None
                 )
-                score, _, _ = model(
+                score, identity_score, _, frame_presence = model(
                     x_id, x_shape, x_scalar, x_roi, x_valid
                 )
                 scores.append(score.cpu().numpy())
+            if has_presence_head:
+                presence.append(frame_presence.cpu().numpy())
+                identities.append(identity_score.cpu().numpy())
             fold_scores.append(np.concatenate(scores, axis=0))
+            if has_presence_head:
+                fold_presence.append(np.concatenate(presence, axis=0))
+            fold_identity.append(np.concatenate(identities, axis=0))
     scores = np.mean(fold_scores, axis=0).astype(np.float32)
     jf = data["branch_jf"].astype(np.float32)
     result = {
@@ -248,11 +294,17 @@ def main() -> None:
         }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, indent=2) + "\n")
+    payload = {
+        "rows": rows,
+        "scores": scores,
+        "fold_scores": np.stack(fold_scores, axis=0),
+        "fold_identity": np.stack(fold_identity, axis=0),
+    }
+    if has_presence_head:
+        payload["fold_presence"] = np.stack(fold_presence, axis=0)
     np.savez_compressed(
         args.out.with_suffix(".npz"),
-        rows=rows,
-        scores=scores,
-        fold_scores=np.stack(fold_scores, axis=0),
+        **payload,
     )
     print(json.dumps(result, indent=2), flush=True)
 

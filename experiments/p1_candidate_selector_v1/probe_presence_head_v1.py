@@ -53,10 +53,12 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--dataset", type=Path, required=True)
     parser.add_argument("--fold-scores", type=Path, required=True)
+    parser.add_argument("--history-features", type=Path, required=True)
     parser.add_argument("--roi-features", type=Path, action="append", required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--valid-dataset", type=Path, required=True)
     parser.add_argument("--valid-roi-features", type=Path, action="append", required=True)
+    parser.add_argument("--valid-history-features", type=Path, required=True)
     args = parser.parse_args()
 
     def load_dataset(
@@ -101,6 +103,9 @@ def main() -> None:
     eligible = base_empty & candidate_nonempty
     y = data["gt_present"].astype(bool)[rows]
     x = x[rows]
+    with np.load(args.history_features, allow_pickle=True) as z:
+        history = z["features"].astype(np.float32)[rows]
+    x = np.concatenate([x, history], axis=-1)
     train_rows = np.flatnonzero(eligible & (frame_fold >= 0))
     task_frames = data["task_frames"].astype(np.float64)
     task_ids = frame_task[train_rows]
@@ -166,6 +171,9 @@ def main() -> None:
     valid, valid_x, _ = load_dataset(
         args.valid_dataset, args.valid_roi_features
     )
+    with np.load(args.valid_history_features, allow_pickle=True) as z:
+        valid_history = z["features"].astype(np.float32)
+    valid_x = np.concatenate([valid_x, valid_history], axis=-1)
     valid_rows = np.arange(len(valid["frame_task"]), dtype=np.int64)
     valid_empty = valid["static"].astype(np.float32)[:, 0, 0] < 0.5
     valid_candidate_nonempty = (

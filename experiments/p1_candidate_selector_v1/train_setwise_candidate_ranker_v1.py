@@ -72,15 +72,21 @@ class CandidateSetRanker(nn.Module):
         self.utility_head = nn.Linear(hidden, 1)
         self.quality_head = nn.Linear(hidden, 1)
         self.identity_head = nn.Linear(hidden, 1)
+        self.presence_head = nn.Sequential(
+            nn.LayerNorm(hidden),
+            nn.Linear(hidden, hidden),
+            nn.GELU(),
+            nn.Linear(hidden, 1),
+        )
 
-    def forward(
+    def encode(
         self,
         identity: torch.Tensor,
         shape: torch.Tensor,
         scalar: torch.Tensor,
         roi: torch.Tensor | None = None,
         roi_valid: torch.Tensor | None = None,
-    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+    ) -> torch.Tensor:
         tokens = (
             self.identity_proj(identity)
             + self.shape_proj(shape)
@@ -93,12 +99,31 @@ class CandidateSetRanker(nn.Module):
                 roi_valid[..., None].float()
             ) + self.roi_proj(roi) * roi_valid[..., None].float()
         tokens = self.token_norm(tokens)
-        tokens = self.encoder(tokens)
+        return self.encoder(tokens)
+
+    def forward(
+        self,
+        identity: torch.Tensor,
+        shape: torch.Tensor,
+        scalar: torch.Tensor,
+        roi: torch.Tensor | None = None,
+        roi_valid: torch.Tensor | None = None,
+    ) -> tuple[
+        torch.Tensor,
+        torch.Tensor,
+        torch.Tensor,
+        torch.Tensor,
+    ]:
+        tokens = self.encode(identity, shape, scalar, roi, roi_valid)
         out = self.head(tokens)
+        presence = self.presence_head(
+            out.detach()
+        ).squeeze(-1).amax(dim=1)
         return (
             self.utility_head(out).squeeze(-1),
             self.quality_head(out).squeeze(-1),
             self.identity_head(out).squeeze(-1),
+            presence,
         )
 
 
@@ -301,6 +326,29 @@ def _load_roi(
     return roi, valid
 
 
+def _load_history_candidate(
+    path: Path,
+    frame_count: int,
+) -> np.ndarray:
+    with np.load(path, allow_pickle=True) as z:
+        values = z["features"].astype(np.float32)
+    if values.shape != (frame_count, 16):
+        raise RuntimeError(("history feature shape mismatch", values.shape))
+    out = np.zeros((frame_count, 4, 8), dtype=np.float32)
+    out[:, :, 0] = values[:, 0:1]
+    out[:, :, 1] = values[:, 1:2]
+    out[:, :, 2] = values[:, 2:3]
+    out[:, 0, 3] = values[:, 0]
+    out[:, 0, 4] = values[:, 0]
+    for candidate in range(1, 4):
+        out[:, candidate, 3] = values[:, 2 + candidate]
+        out[:, candidate, 4] = values[:, 5 + candidate]
+        out[:, candidate, 5] = values[:, 11 + candidate]
+    out[:, :, 6] = values[:, 11:12]
+    out[:, :, 7] = values[:, 15:16]
+    return out
+
+
 def _make_weights(
     frame_rows: np.ndarray,
     frame_task: np.ndarray,
@@ -335,6 +383,7 @@ def main() -> None:
     parser.add_argument(
         "--roi-features", type=Path, action="append", default=None
     )
+    parser.add_argument("--history-features", type=Path, default=None)
     parser.add_argument("--out-dir", type=Path, required=True)
     parser.add_argument("--epochs", type=int, default=10)
     parser.add_argument("--steps-per-epoch", type=int, default=250)
@@ -346,6 +395,20 @@ def main() -> None:
     parser.add_argument("--lr", type=float, default=3e-4)
     parser.add_argument("--weight-decay", type=float, default=0.02)
     parser.add_argument("--seed", type=int, default=20261226)
+    parser.add_argument("--action-loss-weight", type=float, default=0.0)
+    parser.add_argument("--action-batch-size", type=int, default=32)
+    parser.add_argument(
+        "--action-negative-weight", type=float, default=1.5
+    )
+    parser.add_argument("--presence-loss-weight", type=float, default=0.0)
+    parser.add_argument(
+        "--presence-base-empty-weight", type=float, default=4.0
+    )
+    parser.add_argument(
+        "--drop-static-name", action="append", default=None
+    )
+    parser.add_argument("--drop-clip", action="store_true")
+    parser.add_argument("--drop-clip-diff", action="store_true")
     parser.add_argument("--smoke-test", action="store_true")
     parser.add_argument("--save-fold-models", action="store_true")
     parser.add_argument(
@@ -425,11 +488,43 @@ def main() -> None:
     )
     shape = data["shape"].astype(np.float32)
     static = data["static"].astype(np.float32)
+    static_names = data["static_names"].astype(str).tolist()
+    dropped = set(args.drop_static_name or [])
+    static_keep_indices = np.asarray(
+        [
+            index
+            for index, name in enumerate(static_names)
+            if name not in dropped
+        ],
+        dtype=np.int64,
+    )
+    if len(static_keep_indices) == 0:
+        raise RuntimeError("all static features dropped")
+    static = static[:, :, static_keep_indices]
     temporal = data["temporal"].astype(np.float32)
     clip = data["clip"].astype(np.float32)
-    clip = np.concatenate(
-        [clip, clip - clip.mean(axis=1, keepdims=True)], axis=-1
-    )
+    clip_mode = "raw_plus_center"
+    if args.drop_clip:
+        clip = np.zeros(
+            (len(clip), 4, 0), dtype=np.float32
+        )
+        clip_mode = "none"
+    elif args.drop_clip_diff:
+        clip_mode = "raw"
+    else:
+        clip = np.concatenate(
+            [clip, clip - clip.mean(axis=1, keepdims=True)], axis=-1
+        )
+    if args.history_features is not None:
+        static = np.concatenate(
+            [
+                static,
+                _load_history_candidate(
+                    args.history_features, len(static)
+                ),
+            ],
+            axis=-1,
+        )
     jf = data["branch_jf"].astype(np.float32)
     gt_present = data["gt_present"].astype(bool)
     nonempty = static[:, :, 0] > 0.5
@@ -443,6 +538,7 @@ def main() -> None:
         roi_dim = roi.shape[-1]
 
     oof_scores = np.full((len(jf), 4), np.nan, dtype=np.float32)
+    oof_presence = np.full(len(jf), np.nan, dtype=np.float32)
     oof_choose = np.full(len(jf), -1, dtype=np.int16)
     fold_reports = []
     thresholds = []
@@ -482,6 +578,16 @@ def main() -> None:
         probabilities = _make_weights(
             fit_rows, frame_task, task_domain, task_frames
         )
+        action_fit_rows = fit_rows[
+            nonempty[fit_rows, 0] == False  # noqa: E712
+        ]
+        action_probabilities = (
+            _make_weights(
+                action_fit_rows, frame_task, task_domain, task_frames
+            )
+            if len(action_fit_rows)
+            else None
+        )
         rng = np.random.default_rng(args.seed + held_fold)
         generator = torch.Generator(device=device)
         generator.manual_seed(args.seed + held_fold)
@@ -510,7 +616,7 @@ def main() -> None:
                 x_scalar = _gather_candidates(x_scalar, perm)
                 y_jf = _gather_candidates(y_jf, perm)
                 x_nonempty = _gather_candidates(x_nonempty, perm)
-                scores, quality, identity_logit = model(
+                scores, quality, identity_logit, presence_logit = model(
                     x_id,
                     x_shape,
                     x_scalar,
@@ -539,12 +645,91 @@ def main() -> None:
                 identity_loss = F.binary_cross_entropy_with_logits(
                     identity_logit, good
                 )
+                presence_weight = torch.where(
+                    ~x_nonempty[:, 0],
+                    torch.full_like(y_gt.float(), 1.0 + args.presence_base_empty_weight),
+                    torch.ones_like(y_gt.float()),
+                )
+                presence_each = F.binary_cross_entropy_with_logits(
+                    presence_logit,
+                    y_gt.float(),
+                    reduction="none",
+                )
+                presence_loss = (
+                    presence_each * presence_weight
+                ).sum() / presence_weight.sum()
                 loss = (
                     rank_loss
                     + 0.6 * delta_loss
                     + 0.2 * quality_loss
                     + 0.2 * identity_loss
+                    + args.presence_loss_weight * presence_loss
                 )
+                if (
+                    args.action_loss_weight > 0.0
+                    and len(action_fit_rows)
+                ):
+                    action_selected = rng.choice(
+                        action_fit_rows,
+                        size=min(
+                            args.action_batch_size,
+                            len(action_fit_rows),
+                        ),
+                        replace=True,
+                        p=action_probabilities,
+                    )
+                    action_jf = torch.from_numpy(
+                        jf[action_selected] / 100.0
+                    ).to(device)
+                    action_scores, _, _, _ = model(
+                        torch.from_numpy(
+                            identity[action_selected]
+                        ).to(device),
+                        torch.from_numpy(
+                            shape[action_selected]
+                        ).to(device),
+                        torch.from_numpy(
+                            scalars[action_selected]
+                        ).to(device),
+                        torch.from_numpy(
+                            roi[action_selected]
+                        ).to(device)
+                        if roi is not None
+                        else None,
+                        torch.from_numpy(
+                            roi_valid[action_selected]
+                        ).to(device)
+                        if roi_valid is not None
+                        else None,
+                    )
+                    best_relative = (
+                        action_scores[:, 1:]
+                        - action_scores[:, 0:1]
+                    ).amax(dim=1)
+                    best_gain_jf = (
+                        action_jf[:, 1:]
+                        - action_jf[:, 0:1]
+                    ).amax(dim=1) * 100.0
+                    action_target = (
+                        best_gain_jf > 0.5
+                    ).float()
+                    negative_weight = torch.where(
+                        action_target > 0.5,
+                        torch.ones_like(action_target),
+                        torch.full_like(
+                            action_target,
+                            args.action_negative_weight,
+                        ),
+                    )
+                    action_loss = F.binary_cross_entropy_with_logits(
+                        best_relative,
+                        action_target,
+                        reduction="none",
+                    )
+                    action_loss = (
+                        action_loss * negative_weight
+                    ).mean()
+                    loss = loss + args.action_loss_weight * action_loss
                 opt.zero_grad(set_to_none=True)
                 loss.backward()
                 torch.nn.utils.clip_grad_norm_(model.parameters(), 2.0)
@@ -554,9 +739,10 @@ def main() -> None:
             model.eval()
             with torch.no_grad():
                 inner_scores = []
+                inner_presence = []
                 for start in range(0, len(inner_rows), 128):
                     batch_rows = inner_rows[start : start + 128]
-                    scores, _, _ = model(
+                    scores, _, _, presence = model(
                         torch.from_numpy(identity[batch_rows]).to(device),
                         torch.from_numpy(shape[batch_rows]).to(device),
                         torch.from_numpy(scalars[batch_rows]).to(device),
@@ -568,7 +754,11 @@ def main() -> None:
                         else None,
                     )
                     inner_scores.append(scores.cpu().numpy())
+                    inner_presence.append(presence.cpu().numpy())
                 inner_scores = np.concatenate(inner_scores, axis=0)
+                inner_presence = np.concatenate(
+                    inner_presence, axis=0
+                )
                 inner_jf = jf[inner_rows]
                 inner_y = inner_jf / 100.0
                 inner_jt = torch.from_numpy(inner_y).to(device)
@@ -587,6 +777,109 @@ def main() -> None:
                         )
                     ).item()
                 )
+                if args.presence_loss_weight > 0.0:
+                    inner_presence_weight = torch.where(
+                        torch.from_numpy(
+                            nonempty[inner_rows, 0]
+                        ).to(device),
+                        torch.ones(len(inner_rows), device=device),
+                        torch.full(
+                            (len(inner_rows),),
+                            1.0 + args.presence_base_empty_weight,
+                            device=device,
+                        ),
+                    )
+                    inner_presence_each = (
+                        F.binary_cross_entropy_with_logits(
+                            torch.from_numpy(
+                                inner_presence
+                            ).to(device),
+                            torch.from_numpy(
+                                gt_present[inner_rows].astype(
+                                    np.float32
+                                )
+                            ).to(device),
+                            reduction="none",
+                        )
+                    )
+                    inner_presence_loss = float(
+                        (
+                            inner_presence_each
+                            * inner_presence_weight
+                        ).sum().item()
+                        / inner_presence_weight.sum().item()
+                    )
+                    inner_loss += (
+                        args.presence_loss_weight
+                        * inner_presence_loss
+                    )
+                if args.action_loss_weight > 0.0:
+                    action_mask = nonempty[inner_rows, 0] == False  # noqa: E712
+                    if action_mask.any():
+                        action_inner = inner_rows[action_mask]
+                        action_scores = []
+                        for start in range(
+                            0, len(action_inner), 128
+                        ):
+                            batch_rows = action_inner[start : start + 128]
+                            score, _, _, _ = model(
+                                torch.from_numpy(
+                                    identity[batch_rows]
+                                ).to(device),
+                                torch.from_numpy(
+                                    shape[batch_rows]
+                                ).to(device),
+                                torch.from_numpy(
+                                    scalars[batch_rows]
+                                ).to(device),
+                                torch.from_numpy(
+                                    roi[batch_rows]
+                                ).to(device)
+                                if roi is not None
+                                else None,
+                                torch.from_numpy(
+                                    roi_valid[batch_rows]
+                                ).to(device)
+                                if roi_valid is not None
+                                else None,
+                            )
+                            action_scores.append(score.cpu().numpy())
+                        action_scores = np.concatenate(
+                            action_scores, axis=0
+                        )
+                        action_best = (
+                            action_scores[:, 1:]
+                            - action_scores[:, 0:1]
+                        ).max(axis=1)
+                        action_gain_jf = (
+                            jf[action_inner, 1:].max(axis=1)
+                            - jf[action_inner, 0]
+                        )
+                        action_target = (
+                            action_gain_jf > 0.5
+                        ).astype(np.float32)
+                        action_weight = np.where(
+                            action_target > 0.5,
+                            1.0,
+                            args.action_negative_weight,
+                        ).astype(np.float32)
+                        action_each = F.binary_cross_entropy_with_logits(
+                            torch.from_numpy(action_best).to(device),
+                            torch.from_numpy(action_target).to(device),
+                            reduction="none",
+                        )
+                        action_inner_loss = float(
+                            (
+                                action_each
+                                * torch.from_numpy(
+                                    action_weight
+                                ).to(device)
+                            ).mean().item()
+                        )
+                        inner_loss += (
+                            args.action_loss_weight
+                            * action_inner_loss
+                        )
             history.append(
                 {
                     "epoch": epoch + 1,
@@ -605,9 +898,10 @@ def main() -> None:
         model.eval()
         with torch.no_grad():
             inner_scores = []
+            inner_presence = []
             for start in range(0, len(inner_rows), 128):
                 batch_rows = inner_rows[start : start + 128]
-                scores, _, _ = model(
+                scores, _, _, presence = model(
                     torch.from_numpy(identity[batch_rows]).to(device),
                     torch.from_numpy(shape[batch_rows]).to(device),
                     torch.from_numpy(scalars[batch_rows]).to(device),
@@ -619,11 +913,13 @@ def main() -> None:
                     else None,
                 )
                 inner_scores.append(scores.cpu().numpy())
+                inner_presence.append(presence.cpu().numpy())
             inner_scores = np.concatenate(inner_scores, axis=0)
             val_scores = []
+            val_presence = []
             for start in range(0, len(val_rows), 128):
                 batch_rows = val_rows[start : start + 128]
-                scores, _, _ = model(
+                scores, _, _, presence = model(
                     torch.from_numpy(identity[batch_rows]).to(device),
                     torch.from_numpy(shape[batch_rows]).to(device),
                     torch.from_numpy(scalars[batch_rows]).to(device),
@@ -635,7 +931,9 @@ def main() -> None:
                     else None,
                 )
                 val_scores.append(scores.cpu().numpy())
+                val_presence.append(presence.cpu().numpy())
             val_scores = np.concatenate(val_scores, axis=0)
+            val_presence = np.concatenate(val_presence, axis=0)
         inner_score_parts.append(inner_scores)
         inner_row_parts.append(inner_rows)
         threshold, inner_domains = _choose_threshold(
@@ -649,6 +947,7 @@ def main() -> None:
         )
         thresholds.append(float(threshold))
         oof_scores[val_rows] = val_scores
+        oof_presence[val_rows] = val_presence
         relative_val = val_scores[:, 1:] - val_scores[:, 0:1]
         best = relative_val.argmax(1)
         best_score = relative_val[np.arange(len(relative_val)), best]
@@ -684,6 +983,14 @@ def main() -> None:
                     "layers": int(args.layers),
                     "heads": int(args.heads),
                     "dropout": float(args.dropout),
+                    "action_loss_weight": float(args.action_loss_weight),
+                    "presence_loss_weight": float(
+                        args.presence_loss_weight
+                    ),
+                    "static_keep_indices": static_keep_indices.astype(
+                        np.int32
+                    ),
+                    "clip_mode": clip_mode,
                 },
                 args.out_dir / f"fold_{held_fold}.pt",
             )
@@ -766,6 +1073,7 @@ def main() -> None:
         args.out_dir / "oof.npz",
         scores=oof_scores[valid_rows],
         choose=oof_choose[valid_rows],
+        presence=oof_presence[valid_rows],
         rows=valid_rows,
     )
     print(json.dumps({k: v for k, v in report.items() if k != "folds"}, indent=2))

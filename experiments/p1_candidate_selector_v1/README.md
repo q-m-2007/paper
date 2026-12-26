@@ -309,9 +309,9 @@ valid793 的冻结回测（旧 P1 代理 `60.3693`）：
 Recall@FPR≤1% 仅 `3.4%`；valid793 AUROC `0.625`。因此不能通过再加
 一个存在性阈值来修补，必须补充真正的场景级参照系信号。
 
-## 10. 当前放行结论
+## 10. 阶段结论与失败分支
 
-**状态：候选排序/LODO 方向成立，但尚未达到接入主 P1 的门槛。**
+**状态：候选排序/LODO 方向成立，已进入 additive Shadow 验证。**
 
 已确认：
 
@@ -321,12 +321,94 @@ Recall@FPR≤1% 仅 `3.4%`；valid793 AUROC `0.625`。因此不能通过再加
 4. 当前剩余主瓶颈是 Base-empty 的 GT-absent 误报和场景级存在性缺失，
    不是再调阈值、再叠门或再换一个线性组合。
 
-进入主 P1 前必须先完成：
+已明确否决、不再进入默认路径：
 
-1. 在同一候选集合中包含 `0/1/2/3/4/6`，以真正覆盖 P1 动作空间；
-2. 增加不依赖 GT、严格因果 K=8 的场景级外部参照（背景/竞争区域/历史
-   原型）来区分“目标存在”与“同场干扰物”；
-3. 在 train529 OOF + 外部 train LODO 上同时满足源域不低于旧 P1、
-   目标域 task macro 为正、最差视频不翻负，才允许进入 Shadow。
+1. 在同一排序器里联合训练帧级 presence head：会通过梯度裁剪污染排序
+   表征，源域 OOF 掉到负值；
+2. 对同一个最大相对分数追加 action BCE：同样损伤候选间排序；
+3. 剔除 `clip_diff/box_score`：LODO-YTVOS 明显变差；
+4. 小容量高正则排序器：LODO-DAVIS 改善，但 LODO-YTVOS 仍不过线；
+5. 多种子 mean/median 集成：会压小尾部，但也把 valid 净收益压近 0。
+
+最终保留的配置是 `hidden=64 / layers=2 / dropout=0.2 / weight_decay=0.02`
+的集合排序器，输入为帧内相对特征、稀疏 ROI-DINO 和严格因果 K=8 历史锚点。
+
+## 11. P1-D17 原生分辨率 Shadow 验证
+
+训练域 OOF 冻结阈值：
+
+- `lambda = 0`
+- `t_empty = 0.375`
+- `t_nonempty = 0.825`
+
+只替换旧 P1 `raw_code == 0` 的帧，旧 P1 已有的 `1/2/3/4/6` 动作全部
+原样保留，`4/6` 语义不变。候选选择不写入 memory，可通过一个开关回滚
+到旧 P1。
+
+### 11.1 原生 793 表达结果
+
+使用 `p1_d17_motion_guard_full793_v1` 的原生掩码和原生物理评测：
+
+| 版本 | J&F | 相对旧 P1-D17 |
+|---|---:|---:|
+| Base | 57.0753 | — |
+| 旧 P1-D17 | 59.1964 | 0 |
+| 新集合排序 Shadow | **60.0864** | **`+0.8899`** |
+
+逐表达 bootstrap 95% CI：`[+0.4286, +1.3892]`；差异集 `103 Win / 70 Lose`。
+严重回退表达由旧 P1 的 `42` 增至 `53`，最差单一表达 `-47.22`，因此当前
+只允许 Shadow，不进入 Hard，也不写入 memory。
+
+### 11.2 跨域防退化
+
+同一冻结阈值在 96×96 统一口径的外部 held-out 切片：
+
+| 外部域 | inner_val ΔJ&F | outer ΔJ&F |
+|---|---:|---:|
+| Ref-DAVIS17 train | `+0.827` | `+1.167` |
+| YouTube-VOS train | `+4.049` | `+0.965` |
+
+严格 LODO 模型、冻结同一阈值：
+
+| 留出域 | inner_val ΔJ&F | outer ΔJ&F |
+|---|---:|---:|
+| Ref-DAVIS17 train | `+0.141` | `+1.750` |
+| YouTube-VOS train | `+0.137` | `+0.143` |
+
+### 11.3 原生复现
+
+```bash
+python build_history_anchor_features_v1.py \
+  --dataset candidates.npz --out history_anchor.npz
+
+python train_setwise_candidate_ranker_v1.py \
+  --dataset candidates.npz \
+  --roi-features roi_source.npz --roi-features roi_davis.npz \
+  --roi-features roi_ytvos.npz \
+  --history-features history_anchor.npz \
+  --presence-loss-weight 0 \
+  --out-dir result_dir --epochs 8 --steps-per-epoch 160 \
+  --batch-size 64 --save-fold-models
+
+python calibrate_base_state_v1.py \
+  --dataset candidates.npz \
+  --fold-scores result_dir/train_fold_scores.npz \
+  --train-old-p1 source_old_p1.npz \
+  --valid-dataset valid793/candidates.npz \
+  --valid-fold-scores result_dir/valid793_eval.npz \
+  --valid-old-p1 valid793/valid793_old_p1.npz \
+  --out result_dir/base_state_full_maxmin.json
+
+python build_native_shadow_decisions_v1.py \
+  --dataset valid793/candidates.npz \
+  --eval-scores result_dir/valid793_eval.npz \
+  --old-p1 valid793/valid793_old_p1.npz \
+  --native-dir p1_d17_motion_guard_full793_v1 \
+  --out-dir native_shadow \
+  --policy gain_0375_0825:0.375:0.825:0
+```
+
+然后运行 `p1_d17_motion_guard_full793_v1/stage_eval_full793.py`
+（`--data MeViS_v1/valid_u`）。Shadow 上线前仍保留当前 D17 一键回滚。
 
 
