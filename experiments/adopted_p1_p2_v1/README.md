@@ -167,7 +167,7 @@ Official Codabench score is pending submission. Do not replace the adopted
 P1 mainline based on this P2 candidate until the official score and a fresh
 regression audit both confirm non-degradation.
 
-Selected bundle:
+Previous 31-feature bundle (kept for audit):
 `p2_cross_domain_train_v3/gate31_asym_m10_v2/p2_gate_v3_bundle.joblib`.
 
 Reproduce the frozen 31-feature gate (setwise and model-quality columns are
@@ -185,3 +185,51 @@ python train_p2_cross_domain_gate_v3.py \
   --weight-mode asym --label-margin 1.0 \
   --out-dir gate31_asym_m10_v2
 ```
+
+## DINO union-only candidate
+
+The previous 31-feature gate was superseded during the next optimization
+round. The source-domain DINO probe showed strong transfer signal
+(`cross_m` AUROC `0.314/0.292/0.497` on valid793/DAVIS/YTVOS), so DINOv2
+identity evidence was extracted for DAVIS/YTVOS train using the exact
+adopted-P1 and K8-always masks.
+
+After retaining only DINO features whose direction is consistent across all
+three training domains, the selected union-only gate is
+`hgb_clf_bal` with threshold `0.80` and 65 features (31 geometry/consensus +
+34 same-sign DINO identity features).
+
+Training-domain LODO/OOF:
+
+| Domain | LODO Delta J&F | OOF Delta J&F |
+|---|---:|---:|
+| MeViS train529 | `+0.0333` | `+0.0856` |
+| Ref-DAVIS17 train | `+0.1573` | `+0.1380` |
+| YouTube-VOS train | `+0.0376` | `+0.0965` |
+
+Frozen held-out regression:
+
+| Dataset | Adopted P1 exact96 | DINO gate Delta | Gated exact96 | Selected frames |
+|---|---:|---:|---:|---:|
+| MeViS valid793 | `62.29475` | `+0.04833` | `62.34308` | 1,226 |
+| Ref-DAVIS17 valid | `77.20461` | `+0.09231` | `77.29692` | 93 |
+| Ref-YTVOS 1fps valid | `72.39219` | `+0.03355` | `72.42574` | 183 |
+
+This is more stable than the previous gate on the worst held-out domain and
+the three-domain OOF, but the absolute gain is still small. Do not submit a
+new official-valid package until the gain is judged large enough; the
+previous `official_valid_p2_v3` zip is a frozen development artifact and is
+not the recommended submission after this candidate.
+
+Executable DINO candidate bundle:
+`p2_cross_domain_train_v3/gate_dino_same_sign_v1/p2_gate_v3_bundle.joblib`.
+
+Negative controls from the same round:
+
+- multi-action `union + replace(always)` reached training LODO mean `+0.045`
+  but failed held-out valid793 (`-0.0492`), driven by replacement actions;
+- component-level union probe had high train529 component AUROC (`0.889`)
+  but the three-domain component gate selected no generalizable threshold
+  and was rejected;
+- K=8 rolling-relative geometry features did not exceed the 31-feature
+  union gate and were rejected.

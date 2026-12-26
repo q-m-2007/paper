@@ -59,11 +59,23 @@ def _domain_metrics(
     return out
 
 
-def _effective(X: np.ndarray, names: list[str]) -> np.ndarray:
+def _effective(
+    X: np.ndarray,
+    names: list[str],
+    action: str,
+) -> np.ndarray:
     idx = {n: i for i, n in enumerate(names)}
     al = X[:, idx["always_area_frac"]]
     inter = X[:, idx["inter_area_frac"]]
-    return (al > 0.0) & (inter < al - 1e-7)
+    if action == "union":
+        return (al > 0.0) & (inter < al - 1e-7)
+    if action == "always":
+        iou = X[:, idx["p1_always_iou"]]
+        return iou < 1.0 - 1e-7
+    if action == "inter":
+        p1 = X[:, idx["p1_area_frac"]]
+        return inter < p1 - 1e-7
+    raise ValueError(("unknown action", action))
 
 
 def _target_values(delta: np.ndarray, mode: str) -> np.ndarray:
@@ -188,6 +200,14 @@ def _make_specs(monotonic_cst: np.ndarray):
             "raw",
             lambda: hgb_clf(class_weight="balanced"),
         ),
+        "hgb_clf_bal_mono": (
+            "clf",
+            "raw",
+            lambda: hgb_clf(
+                class_weight="balanced",
+                monotonic_cst=monotonic_cst,
+            ),
+        ),
         "hgb_reg": (
             "reg",
             "raw",
@@ -215,6 +235,11 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--features", type=Path, action="append", required=True)
     parser.add_argument("--domain-name", action="append", required=True)
+    parser.add_argument(
+        "--action",
+        choices=("union", "always", "inter"),
+        default="union",
+    )
     parser.add_argument("--drop-feature", action="append", default=[])
     parser.add_argument(
         "--keep-feature",
@@ -272,9 +297,12 @@ def main() -> None:
     )
     if not np.isfinite(X_all).all():
         raise RuntimeError("non-finite features")
-    base_effective = _effective(X_all, names_all)
+    base_effective = _effective(X_all, names_all, args.action)
     X = X_all[:, keep_idx]
-    delta = np.concatenate([p["delta_union"].astype(np.float64) for p in parts])
+    delta_key = "delta_" + args.action
+    delta = np.concatenate(
+        [p[delta_key].astype(np.float64) for p in parts]
+    )
     task_id = np.concatenate([p["task_id"] for p in parts])
     frame_pos = np.concatenate([p["frame_pos"].astype(np.int64) for p in parts])
     domain = np.concatenate([p["domain"] for p in parts])
@@ -362,6 +390,7 @@ def main() -> None:
         json.dumps(
             {
                 "domains": domain_names,
+        "action": args.action,
                 "frames": int(len(delta)),
                 "effective_frames": int(effective.sum()),
                 "positive_effective_rate": float(y_bin[train_rows].mean()),
@@ -562,6 +591,7 @@ def main() -> None:
             "feature_names": names,
             "fold_models": best_selected["fold_models"],
             "domains": domain_names,
+            "action": args.action,
             "selected": report["selected"],
         },
         args.out_dir / "p2_gate_v3_bundle.joblib",

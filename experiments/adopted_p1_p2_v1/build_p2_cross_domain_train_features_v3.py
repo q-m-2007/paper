@@ -206,6 +206,11 @@ def _eval(task: dict) -> dict:
     gap = task["margin_top2"].astype(np.float32)
     features = np.zeros((n, len(FEATURE_NAMES)), dtype=np.float32)
     delta = np.zeros(n, dtype=np.float32)
+    delta_always = np.zeros(n, dtype=np.float32)
+    delta_inter = np.zeros(n, dtype=np.float32)
+    delta_union_ge2 = np.zeros(n, dtype=np.float32)
+    delta_union_ge3 = np.zeros(n, dtype=np.float32)
+    delta_union_ge4 = np.zeros(n, dtype=np.float32)
     prev_p1 = None
     prev_al = None
     prev_added = None
@@ -218,6 +223,9 @@ def _eval(task: dict) -> dict:
         al = always[pos]
         added = al & ~p1
         support = br.sum(axis=0)
+        union_ge2 = p1 | (al & (support >= 2))
+        union_ge3 = p1 | (al & (support >= 3))
+        union_ge4 = p1 | (al & (support >= 4))
         p1_n = int(p1.sum())
         al_n = int(al.sum())
         added_n = int(added.sum())
@@ -352,11 +360,34 @@ def _eval(task: dict) -> dict:
                 / f"{task['frames'][pos]}.png",
                 task["ids"],
             )
-        _, _, jf = score_masks_fast(gt, np.stack([p1, union]))
+        _, _, jf = score_masks_fast(
+            gt,
+            np.stack(
+                [
+                    p1,
+                    union,
+                    al,
+                    inter,
+                    union_ge2,
+                    union_ge3,
+                    union_ge4,
+                ]
+            ),
+        )
         delta[pos] = float(jf[1] - jf[0])
+        delta_always[pos] = float(jf[2] - jf[0])
+        delta_inter[pos] = float(jf[3] - jf[0])
+        delta_union_ge2[pos] = float(jf[4] - jf[0])
+        delta_union_ge3[pos] = float(jf[5] - jf[0])
+        delta_union_ge4[pos] = float(jf[6] - jf[0])
     return {
         "features": features,
         "delta_union": delta,
+        "delta_always": delta_always,
+        "delta_inter": delta_inter,
+        "delta_union_ge2": delta_union_ge2,
+        "delta_union_ge3": delta_union_ge3,
+        "delta_union_ge4": delta_union_ge4,
         "task_id": np.full(n, int(task["out_task_id"]), dtype=np.int32),
         "frame_pos": np.arange(n, dtype=np.int32),
         "task_fold": np.full(n, int(task["task_fold"]), dtype=np.int16),
@@ -629,6 +660,21 @@ def main() -> None:
         "features": np.concatenate([r["features"] for r in results], axis=0),
         "feature_names": np.asarray(FEATURE_NAMES),
         "delta_union": np.concatenate([r["delta_union"] for r in results]),
+        "delta_always": np.concatenate(
+            [r["delta_always"] for r in results]
+        ),
+        "delta_inter": np.concatenate(
+            [r["delta_inter"] for r in results]
+        ),
+        "delta_union_ge2": np.concatenate(
+            [r["delta_union_ge2"] for r in results]
+        ),
+        "delta_union_ge3": np.concatenate(
+            [r["delta_union_ge3"] for r in results]
+        ),
+        "delta_union_ge4": np.concatenate(
+            [r["delta_union_ge4"] for r in results]
+        ),
         "task_id": np.concatenate([r["task_id"] for r in results]),
         "frame_pos": np.concatenate([r["frame_pos"] for r in results]),
         "task_fold": np.concatenate([r["task_fold"] for r in results]),
