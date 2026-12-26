@@ -1,0 +1,37 @@
+{
+  "version": "adopted_p1_p2_external_validation_v1",
+  "protocol": "exact96 proxy using frozen DAVIS/YTVOS validation annotations; YTVOS skips first frame",
+  "davis": {
+    "old_p1": 77.05738168101803,
+    "adopted_p1": 77.2046081168821,
+    "old_p1_p2": 77.1740552302938,
+    "adopted_p1_conservative_p2": 77.23045653521794,
+    "adopted_p1_union_all_changed": 77.20087664707374,
+    "changed_frames": 106,
+    "group_contributions": {
+      "new_a_always": 0.06938530580687698,
+      "old_b_kept_union": -0.043536887471040335,
+      "old_b_changed_union": -0.002585778872186592,
+      "old_a_filled_union": -0.03174567508543625,
+      "changed_other_union": 0.0021657869412424484,
+      "all_changed_union": -0.029579888144193794
+    }
+  },
+  "ytvos": {
+    "old_p1": 71.99868370934347,
+    "adopted_p1": 72.39219242362346,
+    "old_p1_p2": 71.66006390037124,
+    "adopted_p1_conservative_p2": 71.95815928186265,
+    "adopted_p1_union_all_changed": 71.78442092982289,
+    "changed_frames": 360,
+    "group_contributions": {
+      "new_a_always": -0.3224093977938794,
+      "old_b_kept_union": -0.11162374396693046,
+      "old_b_changed_union": -0.03635693795484266,
+      "old_a_filled_union": -0.047579015839656014,
+      "changed_other_union": -0.12615933620010572,
+      "all_changed_union": -0.17373835203976176
+    }
+  },
+  "decision": "keep adopted P1; freeze/reject current P2 replay for release; do not submit P2 official valid"
+}

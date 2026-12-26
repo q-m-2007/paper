@@ -43,9 +43,28 @@ Against adopted P1 alone, the same P2 union adds `+0.8877`
 At exact96, the same union-on-all-changed policy is `63.0617`, above
 old P1+P2 `62.8249` and adopted P1 `62.2948`.
 
+## External validation
+
+Exact96 proxy on frozen Ref-DAVIS17 and Ref-YTVOS validation views:
+
+| Dataset | Old P1 | Adopted P1 | Old P1+P2 | Adopted P1+conservative P2 | Adopted P1+union-all-changed |
+|---|---:|---:|---:|---:|---:|
+| Ref-DAVIS17 valid | 77.0574 | 77.2046 | 77.1741 | **77.2305** | 77.2009 |
+| Ref-YTVOS 1fps valid | 71.9987 | **72.3922** | 71.6601 | 71.9582 | 71.7844 |
+
+Key findings:
+
+- Adopted P1 transfers positively on both external domains
+  (`+0.1472` DAVIS, `+0.3935` YTVOS).
+- Every P2 group is negative on YTVOS: `new_A_always -0.3224`,
+  `old_B_kept -0.1116`, `old_A_filled union -0.0476`,
+  `changed_other union -0.1262`.
+- The union-all-changed rule that helped valid793 is therefore
+  **rejected for release**: it hurts YTVOS by `-0.6078` relative to
+  adopted P1 alone and adds no gain on DAVIS.
+
 ## Status
 
-Valid793 native gate is passed for this P2 candidate, but the gain over old
-P1+P2 is not yet decisive (CI crosses zero). Before any official-valid
-package is generated, the same rule must be checked on an external domain
-(DAVIS/YTVOS) using frozen thresholds and no target-domain tuning.
+**P1 adopted; P2 frozen.** Do not generate a P2 official-valid submission
+from this replay. The next P2 attempt must be retrained/re-derived on
+cross-domain training data with LODO gates, or P2 must be disabled.
