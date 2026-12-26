@@ -1,0 +1,36 @@
+{
+  "version": "p2_valid793_adopted_p1_result_v1",
+  "scope": "native valid793 expression macro, exact causal K8 replay",
+  "changed_frames": 2229,
+  "native": {
+    "old_p1": 59.19644397141084,
+    "old_p1_p2": 60.70586860813474,
+    "adopted_p1": 59.97775204591184,
+    "adopted_p1_conservative_p2": 60.65938278271275,
+    "adopted_p1_union_old_a_changed": 60.816410543219035,
+    "adopted_p1_union_all_changed": 60.86541916922687
+  },
+  "exact96": {
+    "old_p1": 61.42081020965377,
+    "old_p1_p2": 62.82485084314721,
+    "adopted_p1": 62.29475012937395,
+    "adopted_p1_conservative_p2": 62.9066,
+    "adopted_p1_union_all_changed": 63.0617
+  },
+  "union_all_changed_vs_old_p1_p2": {
+    "mean_delta": 0.15955056109212531,
+    "bootstrap_ci95": [-0.043315494528524186, 0.37931803639632944],
+    "win_gt_0p5": 58,
+    "lose_lt_minus_0p5": 55,
+    "win_positive": 91,
+    "lose_negative": 83,
+    "worst_expression": -16.66666666666667
+  },
+  "union_all_changed_vs_adopted_p1": {
+    "mean_delta": 0.88766712331503,
+    "bootstrap_ci95": [0.46394909162566916, 1.3072068403789812],
+    "win_positive": 269,
+    "lose_negative": 205
+  },
+  "status": "valid793 native passed; external DAVIS/YTVOS check still required before official submission"
+}
