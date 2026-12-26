@@ -182,3 +182,43 @@ Interpretation:
 - Dataset-specific P1 Box1-only remains stronger on YTVOS at 69.55, so the
   current A+B gate improves the original full policy but does not surpass the
   best conservative cross-dataset policy.
+
+## 8. Official-valid P2-B-off ablation package
+
+For the next official test, P2-B was removed while preserving P1, the frozen
+P2-A gate, and Zero-Empty-Rescue. Only the 21,149 frames retained by the B gate
+were reverted to the guarded P1 mask; the previous A+B-gated package was not
+modified.
+
+```text
+reports/mevis_generalization_v1/official_valid_a_rescue_b_off/
+  main_mevis_valid_p2_a_rescue_b_off.zip
+```
+
+Action counts:
+
+- P2-A kept: 4,795 frames
+- P2-B removed: 21,149 retained frames (23,068 original; 1,919 had already
+  been rejected by the B gate)
+- final P2 actions: 4,795 frames
+- A/B overlap: 0
+
+Exact rewrite audit:
+
+- 21,149 expected B frames changed
+- 117,570 other frames remained hardlinked and unchanged
+- 0 missing frames
+
+ZIP validation:
+
+- 140 videos
+- 2,236 expressions
+- 138,719 PNG masks
+- 141,095 zip entries
+- 2,775 sampled images checked, all valid
+
+SHA-256:
+
+```text
+490af6d58046b7a2b99c317758d6a0772532cabe4513269aa0ba14c572157fd6
+```

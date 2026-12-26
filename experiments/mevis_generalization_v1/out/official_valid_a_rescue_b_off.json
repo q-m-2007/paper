@@ -1,0 +1,40 @@
+{
+  "remote_zip": "/mnt/data0/qiaomai/Documents/reports/mevis_generalization_v1/official_valid_a_rescue_b_off/main_mevis_valid_p2_a_rescue_b_off.zip",
+  "sha256": "490af6d58046b7a2b99c317758d6a0772532cabe4513269aa0ba14c572157fd6",
+  "bytes": 610885796,
+  "entries": 141095,
+  "files": 138719,
+  "directories": 2376,
+  "action_policy": {
+    "p1_retained": true,
+    "p2_a_gate_retained": true,
+    "zero_empty_rescue_retained": true,
+    "p2_b_removed": true,
+    "p2_a_kept_frames": 4795,
+    "p2_b_removed_retained_frames": 21149,
+    "p2_b_original_frames": 23068,
+    "p2_b_already_rejected_before_off": 1919,
+    "a_b_overlap": 0,
+    "final_p2_action_frames": 4795
+  },
+  "png_build": {
+    "b_frames_reverted_to_p1": 21149,
+    "a_rescue_frames_rewritten": 0
+  },
+  "exact_b_only_rewrite_audit": {
+    "expected_total_frames": 138719,
+    "expected_changed_b_frames": 21149,
+    "observed_inode_changed_frames": 21149,
+    "unchanged_hardlinked_frames": 117570,
+    "missing_frames": 0,
+    "exact_b_only_rewrite": true
+  },
+  "submission_validation": {
+    "videos": 140,
+    "expressions": 2236,
+    "files": 138719,
+    "checked_images": 2775,
+    "sample_every": 50,
+    "valid": true
+  }
+}

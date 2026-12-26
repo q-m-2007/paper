@@ -108,8 +108,20 @@ def main() -> None:
     b_original = actions["b_selected_original"].astype(bool)
     b_gated = actions["b_selected"].astype(bool)
     rejected_b = b_original & ~b_gated
-    task_id = fd["task_id"].astype(np.int64)
-    frame_pos = fd["frame_pos"].astype(np.int64)
+    # Current action archives are expanded to expression-frame rows
+    # (e.g. 138,719), while frame_deltas keeps only original P2 rows
+    # (49,836). Prefer the aligned coordinates already stored in actions.
+    if (
+        "task_id" in actions.files
+        and "frame_pos" in actions.files
+        and len(actions["task_id"]) == len(original)
+        and len(actions["frame_pos"]) == len(original)
+    ):
+        task_id = actions["task_id"].astype(np.int64)
+        frame_pos = actions["frame_pos"].astype(np.int64)
+    else:
+        task_id = fd["task_id"].astype(np.int64)
+        frame_pos = fd["frame_pos"].astype(np.int64)
     rejected_set = {
         (int(task_id[i]), int(frame_pos[i]))
         for i in np.flatnonzero(rejected)
