@@ -91,3 +91,20 @@ seed/source 全部逐数组一致，`future_clip_violations=0`。
 但由于每个 clip 重跑 AMG/session，计算量高于静态池，必须作为高成本臂
 单独披露，不能称为同计算预算。
 
+## 跨 clip 因果身份连接 pilot
+
+在 48 任务上，用相邻 clip 的末/首 frame mask IoU、面积比、质心距离和
+`obj_ptr` cosine 做只读历史的一对一 Hungarian 连接，不使用 GT 或未来 clip：
+
+- 16,640 个 clip-local tracklet 合并为 11,734 个 persistent tracks；
+- 14,550 个边界匹配机会中匹配 4,906 对（33.72%）；
+- `noncausal_violations=0`；
+- 350 条 GT 匹配 persistent track 的 weighted purity `98.90%`；
+- 4,906 个连接对中 145 对在连接两端均有 GT 匹配，其中 144 对落在同一
+  GT instance slot，连接精度 `99.31%`；
+- 84 条匹配 persistent track 跨越多个 clip，14 次 GT slot switch，
+  164 次匹配间断。
+
+这表明因果 tracklet linking 足够精确，可在全 409 包完成后用于恢复跨 clip
+身份，再计算真实固定轨迹/集合和 ID persistence 指标。
+
