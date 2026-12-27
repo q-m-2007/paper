@@ -174,9 +174,10 @@ file first when continuing this project. It documents the current best
 status, failed/negative branches, remote artifact paths, known evaluation
 pitfalls, and the recommended next experiments.
 
-The subsequent decision to stop P1-selector patching and pivot to the
-language-free SAM3 point-track gate is recorded in
-`POINT_TRACK_GATE0_2026-12-27.md`. The 12-task pilot reaches 90.02%
-track-union frame coverage with 100% identity-token availability; full
-folds 1-4 extraction is resumable through
-`extract_sam3_point_track_gate0_v1.py`.
+The subsequent decision to stop P1-selector patching and pivot to the SAM3
+point-track gate is recorded in `POINT_TRACK_GATE0_2026-12-27.md`. The
+12-task mixed-seed pilot reaches 90.02% track-union frame coverage, but it
+is preliminary rather than a formal Gate 0 pass. Read
+`DOT_TRACK_REID_HANDOFF_2026-12-27.md` before using the extraction:
+language independence, fixed-track metrics, instance-level matching, and
+causal prefix parity still require audit.
