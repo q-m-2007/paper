@@ -183,6 +183,8 @@ class CausalClipDataset(Dataset):
         if not target["valid"].any():
             # Training objective needs at least one visible frame. Replace with
             # the first valid sample from this fixed corpus.
+            if getattr(self, "allow_empty_clips", False):
+                return images, target
             return self.__getitem__((index + 1) % len(self))
         return images, target
 
@@ -305,6 +307,8 @@ class ExternalClipDataset(Dataset):
             target["masks"].flatten(1).any(1).to(torch.int64)
         )
         if not target["valid"].any():
+            if getattr(self, "allow_empty_clips", False):
+                return images, target
             return self.__getitem__((index + 1) % len(self))
         return images, target
 

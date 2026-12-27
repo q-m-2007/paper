@@ -165,3 +165,11 @@ The next architecture is a **P1-aware causal query tracker**:
    Hungarian matching across train529 folds + DAVIS/YTVOS train-only views;
 4. require full video-grouped 5-fold OOF macro gain at least +1.8 with
    positive worst fold before any valid793 or official submission.
+
+## 2026-12-27 continuation snapshot
+
+The later joint utility-head, window-trajectory, DIS optical-flow, and
+clip-set selector work is recorded in `HANDOFF_2026-12-27.md`. Read that
+file first when continuing this project. It documents the current best
+status, failed/negative branches, remote artifact paths, known evaluation
+pitfalls, and the recommended next experiments.
