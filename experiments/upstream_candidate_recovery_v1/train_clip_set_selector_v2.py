@@ -22,6 +22,7 @@ ROOT = Path(
 DATA = ROOT / "clip_set_selector_v2/data_folds1to4_v2"
 TEXT_CACHE = ROOT / "text_tokens_roberta_v1.npz"
 MOTION_CACHE = DATA / "node_motion_features_v1.npz"
+JF_CACHE = DATA / "node_jf_exact_v1.npz"
 TASKS = (
     ROOT.parent / "p1_rgle_v11/out/d17_baseline/tasks.json"
 )
@@ -192,6 +193,7 @@ def load_clips(
     max_clips: int = 0,
     use_track_features: bool = True,
     source_mode: str = "all",
+    use_motion_features: bool = False,
 ) -> list[dict]:
     rows = [
         json.loads(line)
@@ -210,6 +212,9 @@ def load_clips(
     with np.load(MOTION_CACHE, allow_pickle=False) as motion:
         motion_offsets = motion["offsets"].astype(np.int64)
         motion_values = motion["node_motion"].astype(np.float32)
+    with np.load(JF_CACHE, allow_pickle=False) as jf:
+        jf_offsets = jf["offsets"].astype(np.int64)
+        jf_values = jf["node_jf"].astype(np.float32)
     clips = []
     for row_index, row in enumerate(rows):
         path = ROOT / row["clip_path"]
@@ -238,6 +243,9 @@ def load_clips(
         )
         node_data["node_motion"] = motion_values[
             motion_offsets[row_index] : motion_offsets[row_index + 1]
+        ][keep]
+        node_data["node_jf"] = jf_values[
+            jf_offsets[row_index] : jf_offsets[row_index + 1]
         ][keep]
         clips.append(
             {
@@ -292,6 +300,9 @@ def collate(
     node_iou = np.zeros(
         (batch_size, max_nodes), dtype=np.float32
     )
+    node_jf = np.zeros(
+        (batch_size, max_nodes), dtype=np.float32
+    )
     node_id = np.full(
         (batch_size, max_nodes), -1, dtype=np.int64
     )
@@ -322,6 +333,7 @@ def collate(
         node_source[index, :count] = clip["node_source"]
         node_valid[index, :count] = True
         node_iou[index, :count] = clip["node_iou"]
+        node_jf[index, :count] = clip["node_jf"]
         node_id[index, :count] = clip["node_id"]
         node_record_idx[index, :count] = clip["node_record_idx"]
         frame_present[index, :frame_count] = (
@@ -334,8 +346,16 @@ def collate(
         text_tokens[index] = text_cache["tokens"][task]
         text_mask[index] = text_cache["attention_mask"][task]
         motion_mask[index] = text_cache["motion_mask"][task]
-    node_geom_all = np.concatenate(
-        [node_geom, node_traj, node_motion], axis=-1
+    use_motion = any(
+        clip.get("use_motion_features", False)
+        for clip in clips
+    )
+    node_geom_all = (
+        np.concatenate(
+            [node_geom, node_traj, node_motion], axis=-1
+        )
+        if use_motion
+        else np.concatenate([node_geom, node_traj], axis=-1)
     )
     return {
         "node_token": torch.from_numpy(node_token).to(device),
@@ -347,6 +367,7 @@ def collate(
         "node_p1": torch.from_numpy(node_p1).to(device),
         "node_valid": torch.from_numpy(node_valid).to(device),
         "node_iou": torch.from_numpy(node_iou).to(device),
+        "node_jf": torch.from_numpy(node_jf).to(device),
         "node_id": torch.from_numpy(node_id).to(device),
         "node_record_idx": torch.from_numpy(
             node_record_idx
@@ -366,6 +387,7 @@ def compute_loss(
     batch: dict[str, torch.Tensor],
     task_frame_weight: torch.Tensor,
     keep_ranking_weight: float,
+    target_mode: str,
 ) -> tuple[torch.Tensor, dict[str, float]]:
     logits = output["node_logits"]
     null_logits = output["null_logits"]
@@ -401,10 +423,15 @@ def compute_loss(
                 continue
             frame_logits = logits[clip_index][mask]
             frame_iou = batch["node_iou"][clip_index][mask]
+            target = (
+                batch["node_jf"][clip_index][mask] / 100.0
+                if target_mode == "jf"
+                else frame_iou
+            )
             frame_source = batch["node_source"][clip_index][mask]
             bce = F.binary_cross_entropy_with_logits(
                 frame_logits,
-                (frame_iou >= 0.5).float(),
+                (target >= 0.5).float(),
             )
             keep_local = torch.nonzero(
                 frame_source == 3, as_tuple=False
@@ -418,11 +445,11 @@ def compute_loss(
                     frame_logits[keep_local].argmax()
                 ]
                 candidate_index = candidate_local[
-                    frame_iou[candidate_local].argmax()
+                    target[candidate_local].argmax()
                 ]
                 iou_margin = (
-                    frame_iou[candidate_index]
-                    - frame_iou[keep_index]
+                    target[candidate_index]
+                    - target[keep_index]
                 )
                 candidate_wins = torch.sigmoid(
                     20.0 * (iou_margin - 0.05)
@@ -437,11 +464,11 @@ def compute_loss(
                     + 0.5
                 )
             if present:
-                best_iou = float(frame_iou.max().detach())
+                best_iou = float(target.max().detach())
                 if best_iou >= 0.5:
                     temperature = 0.10
                     target = torch.softmax(
-                        (frame_iou - frame_iou.max())
+                        (target - target.max())
                         / temperature,
                         dim=0,
                     )
@@ -616,6 +643,14 @@ def main() -> None:
         "--use-p1-features", action="store_true"
     )
     parser.add_argument(
+        "--use-motion-features", action="store_true"
+    )
+    parser.add_argument(
+        "--target-mode",
+        choices=["iou", "jf"],
+        default="iou",
+    )
+    parser.add_argument(
         "--text-cache", type=Path, default=TEXT_CACHE
     )
     parser.add_argument(
@@ -645,7 +680,10 @@ def main() -> None:
         args.max_clips,
         use_track_features=not args.disable_track_features,
         source_mode=args.source_mode,
+        use_motion_features=args.use_motion_features,
     )
+    for clip in clips:
+        clip["use_motion_features"] = args.use_motion_features
     train_clips = [
         clip for clip in clips if clip["fold"] != args.held_fold
     ]
@@ -663,7 +701,7 @@ def main() -> None:
         text_dim=int(text_cache["tokens"].shape[-1]),
         input_dim=256,
         aux_dim=64,
-            geom_dim=36,
+        geom_dim=36 if args.use_motion_features else 18,
         num_sources=4,
         num_layers=2,
         heads=4,
@@ -727,6 +765,7 @@ def main() -> None:
                 batch,
                 frame_weight,
                 args.keep_ranking_weight,
+                args.target_mode,
             )
             optimizer.zero_grad(set_to_none=True)
             loss.backward()
@@ -834,7 +873,8 @@ def main() -> None:
             "use_p1_features": args.use_p1_features,
             "source_mode": args.source_mode,
             "text_cache": str(args.text_cache),
-            "geom_dim": 36,
+            "geom_dim": 36 if args.use_motion_features else 18,
+            "target_mode": args.target_mode,
         },
         str(output.with_suffix(".pt")),
     )

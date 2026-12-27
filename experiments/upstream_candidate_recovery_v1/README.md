@@ -173,3 +173,10 @@ clip-set selector work is recorded in `HANDOFF_2026-12-27.md`. Read that
 file first when continuing this project. It documents the current best
 status, failed/negative branches, remote artifact paths, known evaluation
 pitfalls, and the recommended next experiments.
+
+The subsequent decision to stop P1-selector patching and pivot to the
+language-free SAM3 point-track gate is recorded in
+`POINT_TRACK_GATE0_2026-12-27.md`. The 12-task pilot reaches 90.02%
+track-union frame coverage with 100% identity-token availability; full
+folds 1-4 extraction is resumable through
+`extract_sam3_point_track_gate0_v1.py`.
