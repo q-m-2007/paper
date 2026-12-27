@@ -1,0 +1,1629 @@
+{
+  "protocol": {
+    "name": "diagnose_point_track_gate0_failures_v1",
+    "fixed_task_manifest_count": 409,
+    "folds": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "match_iou_threshold": 0.5,
+    "small_gt_area_fraction_threshold": 0.01,
+    "area_definition": "nonempty GT instance pixels divided by 96*96 after nearest-neighbor resize",
+    "unit": "GT instance-frame",
+    "matching": "maximum-cardinality one-to-one matching via scipy.optimize.linear_sum_assignment at IoU>=0.5; tiny IoU tie-break",
+    "generation_bucket_priority": [
+      {
+        "priority": 1,
+        "name": "late_birth_small",
+        "definition": "first_present_frame > 0 and gt_area_fraction < 0.01"
+      },
+      {
+        "priority": 2,
+        "name": "late_birth_normal",
+        "definition": "first_present_frame > 0 and gt_area_fraction >= 0.01"
+      },
+      {
+        "priority": 3,
+        "name": "frame0_seed_miss_small",
+        "definition": "first_present_frame == 0, previously one-to-one matched == False, and gt_area_fraction < 0.01"
+      },
+      {
+        "priority": 4,
+        "name": "frame0_seed_miss_normal",
+        "definition": "first_present_frame == 0, previously one-to-one matched == False, and gt_area_fraction >= 0.01"
+      },
+      {
+        "priority": 5,
+        "name": "post_match_drift_small",
+        "definition": "first_present_frame == 0, previously one-to-one matched == True, and gt_area_fraction < 0.01"
+      },
+      {
+        "priority": 6,
+        "name": "post_match_drift_normal",
+        "definition": "first_present_frame == 0, previously one-to-one matched == True, and gt_area_fraction >= 0.01"
+      }
+    ],
+    "audit_gap_is_separate_from_generation_quality": true,
+    "matched_complete_is_separate": true,
+    "gt_empty_is_separate": true,
+    "frame_primary_headroom_aggregation": "Each GT-present frame is assigned to the highest-priority unmatched instance bucket (audit gap before generation), or matched_complete when every instance is matched. Positive headroom is max(0, new_pool_oracle_abs_no_empty - p1_jf_gt_present)."
+  },
+  "artifacts": {
+    "track_dir": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/point_track_gate0_k8_pure_amg_grid_folds1to4_v1",
+    "audit_dir": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/point_track_gate0_k8_pure_full_audit_v2",
+    "old_pool_csv": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/clip_set_selector_v2/dot_cpu_audit_20261227_1921/per_frame.csv",
+    "output_dir": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/point_track_gate0_k8_pure_failure_diagnosis_v1",
+    "tasks_sha256": "1a102b93eb140b6ea19f577f5f19af8e4b72f7bbdc7bb61c3f6a4aa6c059dc2d",
+    "meta_sha256": "6d3e1a86efdb611184ab5509c371c3bb2059ddc86c552edf860d211c8b68ffeb",
+    "mask_dict_sha256": "f9d9b01a2a6d7a004e2e7a664ce2b9b1576218e975030f8e4df4f66111fb253f",
+    "audit_per_frame_sha256": "24f479fe0d3ad1550fcde17240835cf40840bb619c76b37ccfe7fa3e38991941",
+    "audit_per_task_sha256": "3f8c9ace86d790ecf7b98b5859e74bffae3d37d77d7397ce35d09cf890148508",
+    "old_pool_csv_sha256": "dba62257458f1a352e1973d25fcb69352aa1d601d6b465b003ddf298e2abf5a2",
+    "npz_sorted_hash_manifest_sha256": "4bd2c3a8c560772ab871b0c63c88b5aa81f92ace709c2f2c7c71d46ae94adedb",
+    "script_sha256": "65677c2d0e19bacd486622a8b07e5312dcfb21f6a9bf96f1e5e26dc9b376dde2",
+    "bucket_rows_jsonl": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/point_track_gate0_k8_pure_failure_diagnosis_v1/bucket_rows.jsonl",
+    "bucket_summary_csv": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/point_track_gate0_k8_pure_failure_diagnosis_v1/bucket_summary.csv",
+    "bucket_by_fold_csv": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/point_track_gate0_k8_pure_failure_diagnosis_v1/bucket_by_fold.csv"
+  },
+  "input_validation": {
+    "tasks": 409,
+    "unique_videos": 409,
+    "frames": 22165,
+    "gt_present_frames": 17950,
+    "gt_empty_frames": 4215,
+    "old_pool_rows": 22165,
+    "old_pool_key_missing": 0,
+    "old_pool_present_mismatch": 0,
+    "old_pool_present_unknown_minus1": 142,
+    "old_pool_max_abs_reconstructed_oracle_delta": 3.8134464546146774e-06,
+    "old_pool_delta_gt_1e_4_rows": 0,
+    "audit_v2_per_frame_rows": 22165,
+    "audit_v2_set_tp_reconciled_all_frames": true
+  },
+  "coverage_accounting": {
+    "total_gt_instance_frames": 21754,
+    "matched_instance_frames": 14429,
+    "matched_share": 0.6632803162636757,
+    "generation_unmatched_instance_frames": 7325,
+    "generation_unmatched_share": 0.3367196837363243,
+    "audit_gap_unmatched_instance_frames": 0,
+    "audit_gap_unmatched_share": 0.0,
+    "all_unmatched_instance_frames": 7325,
+    "all_unmatched_share": 0.3367196837363243
+  },
+  "bucket_summary": {
+    "late_birth_small": {
+      "bucket": "late_birth_small",
+      "priority": 1,
+      "is_generation_quality_bucket": true,
+      "is_audit_coverage_gap_bucket": false,
+      "is_matched_complete_bucket": false,
+      "total_gt_instance_frames_denominator": 21754,
+      "unmatched_instance_frames": 1754,
+      "share_of_total_gt_instance_frames": 0.08062884986669118,
+      "share_of_unmatched_instance_frames": 0.23945392491467576,
+      "gt_instances_involved": 119,
+      "tasks_involved": 92,
+      "videos_involved": 92,
+      "affected_task_rate": 0.22493887530562348,
+      "gt_area_fraction_p10": 0.0003255208333333333,
+      "gt_area_fraction_p50": 0.002007378472222222,
+      "gt_area_fraction_p90": 0.0068359375,
+      "gt_area_fraction_mean": 0.0029582061438933236,
+      "best_iou_p10": 0.0,
+      "best_iou_p50": 0.0,
+      "best_iou_p90": 0.032441646997115145,
+      "best_iou_mean": 0.013247734875272863,
+      "first_present_frame_min": 1,
+      "first_present_frame_p50": 12.0,
+      "first_present_frame_max": 155,
+      "unmatched_frame_position_min": 1,
+      "unmatched_frame_position_p50": 33.0,
+      "unmatched_frame_position_max": 157,
+      "representative_failure": {
+        "task": 92,
+        "video": "9ab60f1edef4",
+        "expression": "man in red jogging on track",
+        "fold": 3,
+        "frame_position": 22,
+        "slot": 0,
+        "anno_id": "5478",
+        "bucket": "late_birth_small",
+        "first_present_frame": 21,
+        "last_present_frame": 54,
+        "instance_first_unmatched_frame": 21,
+        "instance_last_unmatched_frame": 54,
+        "gt_area_pixels": 92,
+        "gt_area_fraction": 0.009982638888888888,
+        "best_iou": 0.0,
+        "previously_matched_before_frame": false,
+        "candidate_record_count": 10,
+        "candidate_nonempty_count": 8
+      },
+      "primary_frame_count": 1554,
+      "primary_frame_share_of_gt_present_frames": 0.08657381615598886,
+      "primary_positive_headroom_frame_count": 726,
+      "primary_positive_headroom_frame_share": 0.4671814671814672,
+      "primary_positive_headroom_delta_sum": 10910.818951147052,
+      "primary_positive_headroom_micro_contribution_over_all_gt_present_frames": 0.6078450669162703,
+      "share_of_total_positive_headroom": 0.03656901954715667,
+      "video_bootstrap_ci95": {
+        "unmatched_instance_frames_sum": [
+          1229.95,
+          2317.05
+        ],
+        "unmatched_share_total_gt_instance_frames": [
+          0.056959449721196515,
+          0.10730463246250335
+        ],
+        "affected_task_rate": [
+          0.1882640586797066,
+          0.26405867970660146
+        ],
+        "unique_instances_per_task": [
+          0.23465770171149145,
+          0.3594132029339853
+        ],
+        "primary_frame_share": [
+          0.06119242357209242,
+          0.11430560894448834
+        ],
+        "primary_positive_headroom_frame_rate": [
+          0.3485303585578447,
+          0.6042619350790751
+        ],
+        "primary_positive_headroom_sum": [
+          6614.753311746166,
+          15857.043528022701
+        ],
+        "primary_positive_headroom_share": [
+          0.022114464552022935,
+          0.05547654502443122
+        ]
+      }
+    },
+    "late_birth_normal": {
+      "bucket": "late_birth_normal",
+      "priority": 2,
+      "is_generation_quality_bucket": true,
+      "is_audit_coverage_gap_bucket": false,
+      "is_matched_complete_bucket": false,
+      "total_gt_instance_frames_denominator": 21754,
+      "unmatched_instance_frames": 1749,
+      "share_of_total_gt_instance_frames": 0.08039900707915786,
+      "share_of_unmatched_instance_frames": 0.23877133105802048,
+      "gt_instances_involved": 106,
+      "tasks_involved": 87,
+      "videos_involved": 87,
+      "affected_task_rate": 0.21271393643031786,
+      "gt_area_fraction_p10": 0.012803819444444444,
+      "gt_area_fraction_p50": 0.034830729166666664,
+      "gt_area_fraction_p90": 0.14346788194444451,
+      "gt_area_fraction_mean": 0.0635064034607077,
+      "best_iou_p10": 0.0,
+      "best_iou_p50": 0.0007719027402547279,
+      "best_iou_p90": 0.04395522388059706,
+      "best_iou_mean": 0.023747438256067354,
+      "first_present_frame_min": 1,
+      "first_present_frame_p50": 11.0,
+      "first_present_frame_max": 155,
+      "unmatched_frame_position_min": 2,
+      "unmatched_frame_position_p50": 31.0,
+      "unmatched_frame_position_max": 159,
+      "representative_failure": {
+        "task": 266,
+        "video": "de450477b228",
+        "expression": "man pulled by a lady and laughing",
+        "fold": 2,
+        "frame_position": 14,
+        "slot": 0,
+        "anno_id": "4613",
+        "bucket": "late_birth_normal",
+        "first_present_frame": 11,
+        "last_present_frame": 39,
+        "instance_first_unmatched_frame": 11,
+        "instance_last_unmatched_frame": 39,
+        "gt_area_pixels": 3792,
+        "gt_area_fraction": 0.4114583333333333,
+        "best_iou": 0.0,
+        "previously_matched_before_frame": false,
+        "candidate_record_count": 11,
+        "candidate_nonempty_count": 4
+      },
+      "primary_frame_count": 1661,
+      "primary_frame_share_of_gt_present_frames": 0.09253481894150418,
+      "primary_positive_headroom_frame_count": 643,
+      "primary_positive_headroom_frame_share": 0.38711619506321493,
+      "primary_positive_headroom_delta_sum": 11520.229357158427,
+      "primary_positive_headroom_micro_contribution_over_all_gt_present_frames": 0.6417955073625865,
+      "share_of_total_positive_headroom": 0.03861153726736206,
+      "video_bootstrap_ci95": {
+        "unmatched_instance_frames_sum": [
+          1281.95,
+          2268.025
+        ],
+        "unmatched_share_total_gt_instance_frames": [
+          0.05912028101174818,
+          0.10435477707334932
+        ],
+        "affected_task_rate": [
+          0.17353300733496332,
+          0.25183374083129584
+        ],
+        "unique_instances_per_task": [
+          0.20537897310513448,
+          0.32273838630806845
+        ],
+        "primary_frame_share": [
+          0.06785495296025225,
+          0.11974606199877923
+        ],
+        "primary_positive_headroom_frame_rate": [
+          0.2802783321789184,
+          0.49859339033407146
+        ],
+        "primary_positive_headroom_sum": [
+          5648.867888215243,
+          19567.635300519556
+        ],
+        "primary_positive_headroom_share": [
+          0.018512857167143654,
+          0.06625927266838524
+        ]
+      }
+    },
+    "frame0_seed_miss_small": {
+      "bucket": "frame0_seed_miss_small",
+      "priority": 3,
+      "is_generation_quality_bucket": true,
+      "is_audit_coverage_gap_bucket": false,
+      "is_matched_complete_bucket": false,
+      "total_gt_instance_frames_denominator": 21754,
+      "unmatched_instance_frames": 1555,
+      "share_of_total_gt_instance_frames": 0.07148110692286476,
+      "share_of_unmatched_instance_frames": 0.21228668941979523,
+      "gt_instances_involved": 65,
+      "tasks_involved": 47,
+      "videos_involved": 47,
+      "affected_task_rate": 0.11491442542787286,
+      "gt_area_fraction_p10": 0.00043402777777777775,
+      "gt_area_fraction_p50": 0.0022786458333333335,
+      "gt_area_fraction_p90": 0.006293402777777778,
+      "gt_area_fraction_mean": 0.002815947101643444,
+      "best_iou_p10": 0.0,
+      "best_iou_p50": 0.0,
+      "best_iou_p90": 0.11905882352941208,
+      "best_iou_mean": 0.03165945574529384,
+      "first_present_frame_min": 0,
+      "first_present_frame_p50": 0.0,
+      "first_present_frame_max": 0,
+      "unmatched_frame_position_min": 0,
+      "unmatched_frame_position_p50": 20.0,
+      "unmatched_frame_position_max": 128,
+      "representative_failure": {
+        "task": 455,
+        "video": "e90191c95052",
+        "expression": "drinking water then lift up the head and ready to run",
+        "fold": 1,
+        "frame_position": 13,
+        "slot": 3,
+        "anno_id": "558",
+        "bucket": "frame0_seed_miss_small",
+        "first_present_frame": 0,
+        "last_present_frame": 24,
+        "instance_first_unmatched_frame": 0,
+        "instance_last_unmatched_frame": 24,
+        "gt_area_pixels": 92,
+        "gt_area_fraction": 0.009982638888888888,
+        "best_iou": 0.0,
+        "previously_matched_before_frame": false,
+        "candidate_record_count": 40,
+        "candidate_nonempty_count": 24
+      },
+      "primary_frame_count": 1171,
+      "primary_frame_share_of_gt_present_frames": 0.06523676880222841,
+      "primary_positive_headroom_frame_count": 394,
+      "primary_positive_headroom_frame_share": 0.336464560204953,
+      "primary_positive_headroom_delta_sum": 7847.201734591081,
+      "primary_positive_headroom_micro_contribution_over_all_gt_present_frames": 0.437170013069141,
+      "share_of_total_positive_headroom": 0.026300910583121208,
+      "video_bootstrap_ci95": {
+        "unmatched_instance_frames_sum": [
+          1028.9,
+          2155.2
+        ],
+        "unmatched_share_total_gt_instance_frames": [
+          0.048145224084253875,
+          0.0975313644000957
+        ],
+        "affected_task_rate": [
+          0.08557457212713937,
+          0.1466992665036675
+        ],
+        "unique_instances_per_task": [
+          0.11246943765281174,
+          0.2103300733496332
+        ],
+        "primary_frame_share": [
+          0.041430343846655796,
+          0.09194830792330848
+        ],
+        "primary_positive_headroom_frame_rate": [
+          0.21954346887423135,
+          0.4912909610449478
+        ],
+        "primary_positive_headroom_sum": [
+          4112.910516828488,
+          12556.301033387896
+        ],
+        "primary_positive_headroom_share": [
+          0.013633507651957312,
+          0.04299818342144865
+        ]
+      }
+    },
+    "frame0_seed_miss_normal": {
+      "bucket": "frame0_seed_miss_normal",
+      "priority": 4,
+      "is_generation_quality_bucket": true,
+      "is_audit_coverage_gap_bucket": false,
+      "is_matched_complete_bucket": false,
+      "total_gt_instance_frames_denominator": 21754,
+      "unmatched_instance_frames": 1196,
+      "share_of_total_gt_instance_frames": 0.05497839477797187,
+      "share_of_unmatched_instance_frames": 0.1632764505119454,
+      "gt_instances_involved": 39,
+      "tasks_involved": 33,
+      "videos_involved": 33,
+      "affected_task_rate": 0.08068459657701711,
+      "gt_area_fraction_p10": 0.0126953125,
+      "gt_area_fraction_p50": 0.03396267361111111,
+      "gt_area_fraction_p90": 0.1384548611111111,
+      "gt_area_fraction_mean": 0.07616216743891677,
+      "best_iou_p10": 0.0,
+      "best_iou_p50": 0.038569986339306986,
+      "best_iou_p90": 0.2787929878229835,
+      "best_iou_mean": 0.09874229937113313,
+      "first_present_frame_min": 0,
+      "first_present_frame_p50": 0.0,
+      "first_present_frame_max": 0,
+      "unmatched_frame_position_min": 0,
+      "unmatched_frame_position_p50": 28.0,
+      "unmatched_frame_position_max": 224,
+      "representative_failure": {
+        "task": 248,
+        "video": "74d19b8d1c82",
+        "expression": "walk around",
+        "fold": 1,
+        "frame_position": 17,
+        "slot": 0,
+        "anno_id": "3649",
+        "bucket": "frame0_seed_miss_normal",
+        "first_present_frame": 0,
+        "last_present_frame": 34,
+        "instance_first_unmatched_frame": 0,
+        "instance_last_unmatched_frame": 34,
+        "gt_area_pixels": 1651,
+        "gt_area_fraction": 0.1791449652777778,
+        "best_iou": 0.0,
+        "previously_matched_before_frame": false,
+        "candidate_record_count": 15,
+        "candidate_nonempty_count": 10
+      },
+      "primary_frame_count": 975,
+      "primary_frame_share_of_gt_present_frames": 0.054317548746518104,
+      "primary_positive_headroom_frame_count": 216,
+      "primary_positive_headroom_frame_share": 0.22153846153846155,
+      "primary_positive_headroom_delta_sum": 3025.8611597519575,
+      "primary_positive_headroom_micro_contribution_over_all_gt_present_frames": 0.1685716523538695,
+      "share_of_total_positive_headroom": 0.01014156466103936,
+      "video_bootstrap_ci95": {
+        "unmatched_instance_frames_sum": [
+          600.95,
+          1903.025
+        ],
+        "unmatched_share_total_gt_instance_frames": [
+          0.02817812101739887,
+          0.08557994211363502
+        ],
+        "affected_task_rate": [
+          0.05623471882640587,
+          0.10757946210268948
+        ],
+        "unique_instances_per_task": [
+          0.06356968215158924,
+          0.13202933985330073
+        ],
+        "primary_frame_share": [
+          0.02582988778028083,
+          0.08719662171628059
+        ],
+        "primary_positive_headroom_frame_rate": [
+          0.0529709622364847,
+          0.4586753129436055
+        ],
+        "primary_positive_headroom_sum": [
+          985.0563147798183,
+          5563.482750369622
+        ],
+        "primary_positive_headroom_share": [
+          0.0032608719480658006,
+          0.018782868246803485
+        ]
+      }
+    },
+    "post_match_drift_small": {
+      "bucket": "post_match_drift_small",
+      "priority": 5,
+      "is_generation_quality_bucket": true,
+      "is_audit_coverage_gap_bucket": false,
+      "is_matched_complete_bucket": false,
+      "total_gt_instance_frames_denominator": 21754,
+      "unmatched_instance_frames": 582,
+      "share_of_total_gt_instance_frames": 0.026753700468879288,
+      "share_of_unmatched_instance_frames": 0.07945392491467577,
+      "gt_instances_involved": 75,
+      "tasks_involved": 64,
+      "videos_involved": 64,
+      "affected_task_rate": 0.15647921760391198,
+      "gt_area_fraction_p10": 0.0006510416666666666,
+      "gt_area_fraction_p50": 0.004123263888888889,
+      "gt_area_fraction_p90": 0.008018663194444442,
+      "gt_area_fraction_mean": 0.004143212760118366,
+      "best_iou_p10": 0.0,
+      "best_iou_p50": 0.011112006879501236,
+      "best_iou_p90": 0.40842196033342915,
+      "best_iou_mean": 0.11152732441127283,
+      "first_present_frame_min": 0,
+      "first_present_frame_p50": 0.0,
+      "first_present_frame_max": 0,
+      "unmatched_frame_position_min": 1,
+      "unmatched_frame_position_p50": 33.0,
+      "unmatched_frame_position_max": 151,
+      "representative_failure": {
+        "task": 20,
+        "video": "275aa4337be6",
+        "expression": "The goose at the forefront, proceeding towards the left",
+        "fold": 4,
+        "frame_position": 68,
+        "slot": 0,
+        "anno_id": "2104",
+        "bucket": "post_match_drift_small",
+        "first_present_frame": 0,
+        "last_present_frame": 87,
+        "instance_first_unmatched_frame": 1,
+        "instance_last_unmatched_frame": 87,
+        "gt_area_pixels": 90,
+        "gt_area_fraction": 0.009765625,
+        "best_iou": 0.0,
+        "previously_matched_before_frame": true,
+        "candidate_record_count": 37,
+        "candidate_nonempty_count": 33
+      },
+      "primary_frame_count": 420,
+      "primary_frame_share_of_gt_present_frames": 0.0233983286908078,
+      "primary_positive_headroom_frame_count": 315,
+      "primary_positive_headroom_frame_share": 0.75,
+      "primary_positive_headroom_delta_sum": 7809.671238105705,
+      "primary_positive_headroom_micro_contribution_over_all_gt_present_frames": 0.4350791776103457,
+      "share_of_total_positive_headroom": 0.026175122274678612,
+      "video_bootstrap_ci95": {
+        "unmatched_instance_frames_sum": [
+          315.975,
+          885.05
+        ],
+        "unmatched_share_total_gt_instance_frames": [
+          0.01516514751764691,
+          0.039659492825045925
+        ],
+        "affected_task_rate": [
+          0.12469437652811736,
+          0.19559902200489
+        ],
+        "unique_instances_per_task": [
+          0.1393643031784841,
+          0.2298899755501222
+        ],
+        "primary_frame_share": [
+          0.011792158936314606,
+          0.03839485244065059
+        ],
+        "primary_positive_headroom_frame_rate": [
+          0.6202268717781892,
+          0.8672388572893841
+        ],
+        "primary_positive_headroom_sum": [
+          4158.5008917934065,
+          12234.563936733315
+        ],
+        "primary_positive_headroom_share": [
+          0.013854884816992305,
+          0.04227917602198384
+        ]
+      }
+    },
+    "post_match_drift_normal": {
+      "bucket": "post_match_drift_normal",
+      "priority": 6,
+      "is_generation_quality_bucket": true,
+      "is_audit_coverage_gap_bucket": false,
+      "is_matched_complete_bucket": false,
+      "total_gt_instance_frames_denominator": 21754,
+      "unmatched_instance_frames": 489,
+      "share_of_total_gt_instance_frames": 0.0224786246207594,
+      "share_of_unmatched_instance_frames": 0.06675767918088737,
+      "gt_instances_involved": 62,
+      "tasks_involved": 57,
+      "videos_involved": 57,
+      "affected_task_rate": 0.1393643031784841,
+      "gt_area_fraction_p10": 0.011805555555555555,
+      "gt_area_fraction_p50": 0.033528645833333336,
+      "gt_area_fraction_p90": 0.11840277777777777,
+      "gt_area_fraction_mean": 0.06067047084469439,
+      "best_iou_p10": 0.00038834087523140253,
+      "best_iou_p50": 0.1893491124260355,
+      "best_iou_p90": 0.4528500209467951,
+      "best_iou_mean": 0.2131000948356092,
+      "first_present_frame_min": 0,
+      "first_present_frame_p50": 0.0,
+      "first_present_frame_max": 0,
+      "unmatched_frame_position_min": 1,
+      "unmatched_frame_position_p50": 25.0,
+      "unmatched_frame_position_max": 130,
+      "representative_failure": {
+        "task": 157,
+        "video": "4a5fb4905685",
+        "expression": "a white trunk is shifting forward",
+        "fold": 4,
+        "frame_position": 18,
+        "slot": 0,
+        "anno_id": "3886",
+        "bucket": "post_match_drift_normal",
+        "first_present_frame": 0,
+        "last_present_frame": 39,
+        "instance_first_unmatched_frame": 18,
+        "instance_last_unmatched_frame": 18,
+        "gt_area_pixels": 1136,
+        "gt_area_fraction": 0.1232638888888889,
+        "best_iou": 0.0,
+        "previously_matched_before_frame": true,
+        "candidate_record_count": 23,
+        "candidate_nonempty_count": 17
+      },
+      "primary_frame_count": 459,
+      "primary_frame_share_of_gt_present_frames": 0.025571030640668523,
+      "primary_positive_headroom_frame_count": 181,
+      "primary_positive_headroom_frame_share": 0.39433551198257083,
+      "primary_positive_headroom_delta_sum": 3967.836556840849,
+      "primary_positive_headroom_micro_contribution_over_all_gt_present_frames": 0.22104939035325064,
+      "share_of_total_positive_headroom": 0.013298716920949503,
+      "video_bootstrap_ci95": {
+        "unmatched_instance_frames_sum": [
+          277.0,
+          748.1499999999999
+        ],
+        "unmatched_share_total_gt_instance_frames": [
+          0.013092403962013313,
+          0.03418108238187008
+        ],
+        "affected_task_rate": [
+          0.10513447432762836,
+          0.17359413202933985
+        ],
+        "unique_instances_per_task": [
+          0.11491442542787286,
+          0.19077017114914419
+        ],
+        "primary_frame_share": [
+          0.01416735098841359,
+          0.040003633331347904
+        ],
+        "primary_positive_headroom_frame_rate": [
+          0.24185963218857956,
+          0.6086681727253914
+        ],
+        "primary_positive_headroom_sum": [
+          1990.933921918597,
+          6260.307414571278
+        ],
+        "primary_positive_headroom_share": [
+          0.006892465672699653,
+          0.02096063585737819
+        ]
+      }
+    },
+    "audit_missing_mask_frame_gap": {
+      "bucket": "audit_missing_mask_frame_gap",
+      "priority": null,
+      "is_generation_quality_bucket": false,
+      "is_audit_coverage_gap_bucket": true,
+      "is_matched_complete_bucket": false,
+      "total_gt_instance_frames_denominator": 21754,
+      "unmatched_instance_frames": 0,
+      "share_of_total_gt_instance_frames": 0.0,
+      "share_of_unmatched_instance_frames": 0.0,
+      "gt_instances_involved": 0,
+      "tasks_involved": 0,
+      "videos_involved": 0,
+      "affected_task_rate": 0.0,
+      "gt_area_fraction_p10": null,
+      "gt_area_fraction_p50": null,
+      "gt_area_fraction_p90": null,
+      "gt_area_fraction_mean": null,
+      "best_iou_p10": null,
+      "best_iou_p50": null,
+      "best_iou_p90": null,
+      "best_iou_mean": null,
+      "first_present_frame_min": null,
+      "first_present_frame_p50": null,
+      "first_present_frame_max": null,
+      "unmatched_frame_position_min": null,
+      "unmatched_frame_position_p50": null,
+      "unmatched_frame_position_max": null,
+      "representative_failure": null,
+      "primary_frame_count": 0,
+      "primary_frame_share_of_gt_present_frames": 0.0,
+      "primary_positive_headroom_frame_count": 0,
+      "primary_positive_headroom_frame_share": null,
+      "primary_positive_headroom_delta_sum": 0.0,
+      "primary_positive_headroom_micro_contribution_over_all_gt_present_frames": 0.0,
+      "share_of_total_positive_headroom": 0.0,
+      "video_bootstrap_ci95": {
+        "unmatched_instance_frames_sum": [
+          0.0,
+          0.0
+        ],
+        "unmatched_share_total_gt_instance_frames": [
+          0.0,
+          0.0
+        ],
+        "affected_task_rate": [
+          0.0,
+          0.0
+        ],
+        "unique_instances_per_task": [
+          0.0,
+          0.0
+        ],
+        "primary_frame_share": [
+          0.0,
+          0.0
+        ],
+        "primary_positive_headroom_frame_rate": [
+          0.0,
+          0.0
+        ],
+        "primary_positive_headroom_sum": [
+          0.0,
+          0.0
+        ],
+        "primary_positive_headroom_share": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "matched_complete": {
+      "bucket": "matched_complete",
+      "priority": null,
+      "is_generation_quality_bucket": false,
+      "is_audit_coverage_gap_bucket": false,
+      "is_matched_complete_bucket": true,
+      "total_gt_instance_frames_denominator": 21754,
+      "unmatched_instance_frames": 0,
+      "share_of_total_gt_instance_frames": 0.0,
+      "share_of_unmatched_instance_frames": 0.0,
+      "gt_instances_involved": 0,
+      "tasks_involved": 0,
+      "videos_involved": 0,
+      "affected_task_rate": null,
+      "gt_area_fraction_p10": null,
+      "gt_area_fraction_p50": null,
+      "gt_area_fraction_p90": null,
+      "gt_area_fraction_mean": null,
+      "best_iou_p10": null,
+      "best_iou_p50": null,
+      "best_iou_p90": null,
+      "best_iou_mean": null,
+      "first_present_frame_min": null,
+      "first_present_frame_p50": null,
+      "first_present_frame_max": null,
+      "unmatched_frame_position_min": null,
+      "unmatched_frame_position_p50": null,
+      "unmatched_frame_position_max": null,
+      "representative_failure": null,
+      "primary_frame_count": 11710,
+      "primary_frame_share_of_gt_present_frames": 0.6523676880222842,
+      "primary_positive_headroom_frame_count": 7899,
+      "primary_positive_headroom_frame_share": 0.6745516652433817,
+      "primary_positive_headroom_delta_sum": 253280.7403507959,
+      "primary_positive_headroom_micro_contribution_over_all_gt_present_frames": 14.110347651854925,
+      "share_of_total_positive_headroom": 0.8489031287456962,
+      "video_bootstrap_ci95": {
+        "unmatched_instance_frames_sum": [
+          0.0,
+          0.0
+        ],
+        "unmatched_share_total_gt_instance_frames": [
+          0.0,
+          0.0
+        ],
+        "affected_task_rate": [
+          0.0,
+          0.0
+        ],
+        "unique_instances_per_task": [
+          0.0,
+          0.0
+        ],
+        "primary_frame_share": [
+          0.6006827949950627,
+          0.7024986670094712
+        ],
+        "primary_positive_headroom_frame_rate": [
+          0.6311133598173865,
+          0.7161925962908504
+        ],
+        "primary_positive_headroom_sum": [
+          204699.217403957,
+          304497.982421701
+        ],
+        "primary_positive_headroom_share": [
+          0.8040646735714195,
+          0.8863065677822907
+        ]
+      }
+    }
+  },
+  "frame_primary_headroom": {
+    "total_gt_present_frames": 17950,
+    "total_positive_headroom_delta_sum_frames": 298362.3593483899,
+    "frame_micro_positive_headroom_jf": 16.62185845952033,
+    "audit_v2_expression_macro_new_pool_delta_context": 17.323882985954345,
+    "by_bucket": {
+      "late_birth_small": {
+        "primary_frame_count": 1554,
+        "primary_frame_share": 0.08657381615598886,
+        "positive_headroom_frames": 726,
+        "positive_headroom_delta_sum": 10910.818951147052,
+        "share_of_total_positive_headroom": 0.03656901954715667
+      },
+      "late_birth_normal": {
+        "primary_frame_count": 1661,
+        "primary_frame_share": 0.09253481894150418,
+        "positive_headroom_frames": 643,
+        "positive_headroom_delta_sum": 11520.229357158427,
+        "share_of_total_positive_headroom": 0.03861153726736206
+      },
+      "frame0_seed_miss_small": {
+        "primary_frame_count": 1171,
+        "primary_frame_share": 0.06523676880222841,
+        "positive_headroom_frames": 394,
+        "positive_headroom_delta_sum": 7847.201734591081,
+        "share_of_total_positive_headroom": 0.026300910583121208
+      },
+      "frame0_seed_miss_normal": {
+        "primary_frame_count": 975,
+        "primary_frame_share": 0.054317548746518104,
+        "positive_headroom_frames": 216,
+        "positive_headroom_delta_sum": 3025.8611597519575,
+        "share_of_total_positive_headroom": 0.01014156466103936
+      },
+      "post_match_drift_small": {
+        "primary_frame_count": 420,
+        "primary_frame_share": 0.0233983286908078,
+        "positive_headroom_frames": 315,
+        "positive_headroom_delta_sum": 7809.671238105705,
+        "share_of_total_positive_headroom": 0.026175122274678612
+      },
+      "post_match_drift_normal": {
+        "primary_frame_count": 459,
+        "primary_frame_share": 0.025571030640668523,
+        "positive_headroom_frames": 181,
+        "positive_headroom_delta_sum": 3967.836556840849,
+        "share_of_total_positive_headroom": 0.013298716920949503
+      },
+      "audit_missing_mask_frame_gap": {
+        "primary_frame_count": 0,
+        "primary_frame_share": 0.0,
+        "positive_headroom_frames": 0,
+        "positive_headroom_delta_sum": 0.0,
+        "share_of_total_positive_headroom": 0.0
+      },
+      "matched_complete": {
+        "primary_frame_count": 11710,
+        "primary_frame_share": 0.6523676880222842,
+        "positive_headroom_frames": 7899,
+        "positive_headroom_delta_sum": 253280.7403507959,
+        "share_of_total_positive_headroom": 0.8489031287456962
+      }
+    },
+    "complete_coverage_but_positive_headroom": {
+      "matched_complete_frames": 11710,
+      "matched_complete_positive_headroom_frames": 7899,
+      "matched_complete_positive_headroom_delta_sum": 253280.7403507959,
+      "matched_complete_share_of_total_positive_headroom": 0.8489031287456962,
+      "matched_complete_positive_headroom_frame_share": 0.6745516652433817,
+      "definition": "Every GT instance in the frame is one-to-one matched at IoU>=0.5, but frame-level new_pool_oracle_abs_no_empty exceeds P1 exact96 J&F."
+    }
+  },
+  "by_fold": [
+    {
+      "fold": 1,
+      "tasks": 113,
+      "gt_present_frames": 5076,
+      "total_gt_instance_frames": 6197,
+      "matched_instance_frames": 3976,
+      "unmatched_instance_frames": 2221,
+      "audit_gap_unmatched_instance_frames": 0,
+      "total_positive_headroom_delta_sum": 86667.18092775189,
+      "buckets": {
+        "late_birth_small": {
+          "unmatched_instance_frames": 505,
+          "share_of_total_gt_instance_frames": 0.08149104405357431,
+          "share_of_unmatched_instance_frames": 0.22737505628095453,
+          "gt_instances_involved": 28,
+          "tasks_involved": 26,
+          "primary_frame_count": 505,
+          "primary_positive_headroom_frame_count": 228,
+          "primary_positive_headroom_delta_sum": 2949.7125780048673,
+          "share_of_total_positive_headroom": 0.03403494317490063
+        },
+        "late_birth_normal": {
+          "unmatched_instance_frames": 748,
+          "share_of_total_gt_instance_frames": 0.12070356624172987,
+          "share_of_unmatched_instance_frames": 0.3367852318775326,
+          "gt_instances_involved": 31,
+          "tasks_involved": 26,
+          "primary_frame_count": 733,
+          "primary_positive_headroom_frame_count": 308,
+          "primary_positive_headroom_delta_sum": 6701.448105229004,
+          "share_of_total_positive_headroom": 0.07732394239078241
+        },
+        "frame0_seed_miss_small": {
+          "unmatched_instance_frames": 456,
+          "share_of_total_gt_instance_frames": 0.07358399225431661,
+          "share_of_unmatched_instance_frames": 0.20531292210715893,
+          "gt_instances_involved": 16,
+          "tasks_involved": 10,
+          "primary_frame_count": 319,
+          "primary_positive_headroom_frame_count": 83,
+          "primary_positive_headroom_delta_sum": 1488.8503112141752,
+          "share_of_total_positive_headroom": 0.01717894011638986
+        },
+        "frame0_seed_miss_normal": {
+          "unmatched_instance_frames": 240,
+          "share_of_total_gt_instance_frames": 0.03872841697595611,
+          "share_of_unmatched_instance_frames": 0.1080594326879784,
+          "gt_instances_involved": 9,
+          "tasks_involved": 4,
+          "primary_frame_count": 101,
+          "primary_positive_headroom_frame_count": 24,
+          "primary_positive_headroom_delta_sum": 608.9165797387609,
+          "share_of_total_positive_headroom": 0.0070259188451782025
+        },
+        "post_match_drift_small": {
+          "unmatched_instance_frames": 177,
+          "share_of_total_gt_instance_frames": 0.02856220751976763,
+          "share_of_unmatched_instance_frames": 0.07969383160738407,
+          "gt_instances_involved": 20,
+          "tasks_involved": 16,
+          "primary_frame_count": 87,
+          "primary_positive_headroom_frame_count": 59,
+          "primary_positive_headroom_delta_sum": 2146.5048392942176,
+          "share_of_total_positive_headroom": 0.024767216567060168
+        },
+        "post_match_drift_normal": {
+          "unmatched_instance_frames": 95,
+          "share_of_total_gt_instance_frames": 0.01532999838631596,
+          "share_of_unmatched_instance_frames": 0.04277352543899145,
+          "gt_instances_involved": 13,
+          "tasks_involved": 12,
+          "primary_frame_count": 94,
+          "primary_positive_headroom_frame_count": 41,
+          "primary_positive_headroom_delta_sum": 1028.5784653971675,
+          "share_of_total_positive_headroom": 0.01186814263930678
+        },
+        "audit_missing_mask_frame_gap": {
+          "unmatched_instance_frames": 0,
+          "share_of_total_gt_instance_frames": 0.0,
+          "share_of_unmatched_instance_frames": 0.0,
+          "gt_instances_involved": 0,
+          "tasks_involved": 0,
+          "primary_frame_count": 0,
+          "primary_positive_headroom_frame_count": 0,
+          "primary_positive_headroom_delta_sum": 0.0,
+          "share_of_total_positive_headroom": 0.0
+        },
+        "matched_complete": {
+          "unmatched_instance_frames": 0,
+          "share_of_total_gt_instance_frames": 0.0,
+          "share_of_unmatched_instance_frames": 0.0,
+          "gt_instances_involved": 0,
+          "tasks_involved": 0,
+          "primary_frame_count": 3237,
+          "primary_positive_headroom_frame_count": 2240,
+          "primary_positive_headroom_delta_sum": 71743.17004887374,
+          "share_of_total_positive_headroom": 0.8278008962663824
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "tasks": 92,
+      "gt_present_frames": 4025,
+      "total_gt_instance_frames": 4715,
+      "matched_instance_frames": 3137,
+      "unmatched_instance_frames": 1578,
+      "audit_gap_unmatched_instance_frames": 0,
+      "total_positive_headroom_delta_sum": 75541.40574319994,
+      "buckets": {
+        "late_birth_small": {
+          "unmatched_instance_frames": 350,
+          "share_of_total_gt_instance_frames": 0.07423117709437964,
+          "share_of_unmatched_instance_frames": 0.2217997465145754,
+          "gt_instances_involved": 25,
+          "tasks_involved": 20,
+          "primary_frame_count": 308,
+          "primary_positive_headroom_frame_count": 195,
+          "primary_positive_headroom_delta_sum": 2702.3282014308065,
+          "share_of_total_positive_headroom": 0.0357728079699399
+        },
+        "late_birth_normal": {
+          "unmatched_instance_frames": 310,
+          "share_of_total_gt_instance_frames": 0.06574761399787911,
+          "share_of_unmatched_instance_frames": 0.1964512040557668,
+          "gt_instances_involved": 19,
+          "tasks_involved": 18,
+          "primary_frame_count": 296,
+          "primary_positive_headroom_frame_count": 121,
+          "primary_positive_headroom_delta_sum": 2215.9956099763613,
+          "share_of_total_positive_headroom": 0.02933484740156348
+        },
+        "frame0_seed_miss_small": {
+          "unmatched_instance_frames": 229,
+          "share_of_total_gt_instance_frames": 0.04856839872746554,
+          "share_of_unmatched_instance_frames": 0.14512040557667935,
+          "gt_instances_involved": 12,
+          "tasks_involved": 9,
+          "primary_frame_count": 157,
+          "primary_positive_headroom_frame_count": 67,
+          "primary_positive_headroom_delta_sum": 1264.4530542175378,
+          "share_of_total_positive_headroom": 0.01673854281340748
+        },
+        "frame0_seed_miss_normal": {
+          "unmatched_instance_frames": 500,
+          "share_of_total_gt_instance_frames": 0.10604453870625663,
+          "share_of_unmatched_instance_frames": 0.31685678073510776,
+          "gt_instances_involved": 12,
+          "tasks_involved": 12,
+          "primary_frame_count": 451,
+          "primary_positive_headroom_frame_count": 28,
+          "primary_positive_headroom_delta_sum": 668.2916450209417,
+          "share_of_total_positive_headroom": 0.00884669325975708
+        },
+        "post_match_drift_small": {
+          "unmatched_instance_frames": 79,
+          "share_of_total_gt_instance_frames": 0.016755037115588546,
+          "share_of_unmatched_instance_frames": 0.050063371356147024,
+          "gt_instances_involved": 19,
+          "tasks_involved": 16,
+          "primary_frame_count": 69,
+          "primary_positive_headroom_frame_count": 62,
+          "primary_positive_headroom_delta_sum": 1563.5366253067605,
+          "share_of_total_positive_headroom": 0.02069774330943671
+        },
+        "post_match_drift_normal": {
+          "unmatched_instance_frames": 110,
+          "share_of_total_gt_instance_frames": 0.02332979851537646,
+          "share_of_unmatched_instance_frames": 0.0697084917617237,
+          "gt_instances_involved": 16,
+          "tasks_involved": 15,
+          "primary_frame_count": 108,
+          "primary_positive_headroom_frame_count": 48,
+          "primary_positive_headroom_delta_sum": 632.7081561511559,
+          "share_of_total_positive_headroom": 0.008375647102756104
+        },
+        "audit_missing_mask_frame_gap": {
+          "unmatched_instance_frames": 0,
+          "share_of_total_gt_instance_frames": 0.0,
+          "share_of_unmatched_instance_frames": 0.0,
+          "gt_instances_involved": 0,
+          "tasks_involved": 0,
+          "primary_frame_count": 0,
+          "primary_positive_headroom_frame_count": 0,
+          "primary_positive_headroom_delta_sum": 0.0,
+          "share_of_total_positive_headroom": 0.0
+        },
+        "matched_complete": {
+          "unmatched_instance_frames": 0,
+          "share_of_total_gt_instance_frames": 0.0,
+          "share_of_unmatched_instance_frames": 0.0,
+          "gt_instances_involved": 0,
+          "tasks_involved": 0,
+          "primary_frame_count": 2636,
+          "primary_positive_headroom_frame_count": 1868,
+          "primary_positive_headroom_delta_sum": 66494.09245109632,
+          "share_of_total_positive_headroom": 0.8802337181431386
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "tasks": 100,
+      "gt_present_frames": 4391,
+      "total_gt_instance_frames": 5252,
+      "matched_instance_frames": 3697,
+      "unmatched_instance_frames": 1555,
+      "audit_gap_unmatched_instance_frames": 0,
+      "total_positive_headroom_delta_sum": 76196.12593575242,
+      "buckets": {
+        "late_birth_small": {
+          "unmatched_instance_frames": 357,
+          "share_of_total_gt_instance_frames": 0.06797410510281797,
+          "share_of_unmatched_instance_frames": 0.22958199356913184,
+          "gt_instances_involved": 32,
+          "tasks_involved": 22,
+          "primary_frame_count": 304,
+          "primary_positive_headroom_frame_count": 174,
+          "primary_positive_headroom_delta_sum": 3240.0737394749226,
+          "share_of_total_positive_headroom": 0.04252281464029956
+        },
+        "late_birth_normal": {
+          "unmatched_instance_frames": 412,
+          "share_of_total_gt_instance_frames": 0.07844630616907845,
+          "share_of_unmatched_instance_frames": 0.26495176848874596,
+          "gt_instances_involved": 31,
+          "tasks_involved": 24,
+          "primary_frame_count": 399,
+          "primary_positive_headroom_frame_count": 124,
+          "primary_positive_headroom_delta_sum": 1460.174520446437,
+          "share_of_total_positive_headroom": 0.019163369561303382
+        },
+        "frame0_seed_miss_small": {
+          "unmatched_instance_frames": 287,
+          "share_of_total_gt_instance_frames": 0.054645849200304644,
+          "share_of_unmatched_instance_frames": 0.18456591639871384,
+          "gt_instances_involved": 15,
+          "tasks_involved": 13,
+          "primary_frame_count": 267,
+          "primary_positive_headroom_frame_count": 140,
+          "primary_positive_headroom_delta_sum": 3405.8090072639407,
+          "share_of_total_positive_headroom": 0.04469792873899749
+        },
+        "frame0_seed_miss_normal": {
+          "unmatched_instance_frames": 288,
+          "share_of_total_gt_instance_frames": 0.05483625285605483,
+          "share_of_unmatched_instance_frames": 0.18520900321543407,
+          "gt_instances_involved": 11,
+          "tasks_involved": 11,
+          "primary_frame_count": 288,
+          "primary_positive_headroom_frame_count": 160,
+          "primary_positive_headroom_delta_sum": 1690.227981923871,
+          "share_of_total_positive_headroom": 0.022182597358677385
+        },
+        "post_match_drift_small": {
+          "unmatched_instance_frames": 44,
+          "share_of_total_gt_instance_frames": 0.008377760853008377,
+          "share_of_unmatched_instance_frames": 0.02829581993569132,
+          "gt_instances_involved": 15,
+          "tasks_involved": 13,
+          "primary_frame_count": 35,
+          "primary_positive_headroom_frame_count": 23,
+          "primary_positive_headroom_delta_sum": 651.020893627579,
+          "share_of_total_positive_headroom": 0.008544015665265072
+        },
+        "post_match_drift_normal": {
+          "unmatched_instance_frames": 167,
+          "share_of_total_gt_instance_frames": 0.031797410510281794,
+          "share_of_unmatched_instance_frames": 0.10739549839228296,
+          "gt_instances_involved": 14,
+          "tasks_involved": 12,
+          "primary_frame_count": 153,
+          "primary_positive_headroom_frame_count": 27,
+          "primary_positive_headroom_delta_sum": 886.9274468810414,
+          "share_of_total_positive_headroom": 0.011640059596059871
+        },
+        "audit_missing_mask_frame_gap": {
+          "unmatched_instance_frames": 0,
+          "share_of_total_gt_instance_frames": 0.0,
+          "share_of_unmatched_instance_frames": 0.0,
+          "gt_instances_involved": 0,
+          "tasks_involved": 0,
+          "primary_frame_count": 0,
+          "primary_positive_headroom_frame_count": 0,
+          "primary_positive_headroom_delta_sum": 0.0,
+          "share_of_total_positive_headroom": 0.0
+        },
+        "matched_complete": {
+          "unmatched_instance_frames": 0,
+          "share_of_total_gt_instance_frames": 0.0,
+          "share_of_unmatched_instance_frames": 0.0,
+          "gt_instances_involved": 0,
+          "tasks_involved": 0,
+          "primary_frame_count": 2945,
+          "primary_positive_headroom_frame_count": 1862,
+          "primary_positive_headroom_delta_sum": 64861.892346134606,
+          "share_of_total_positive_headroom": 0.8512492144393968
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "tasks": 104,
+      "gt_present_frames": 4458,
+      "total_gt_instance_frames": 5590,
+      "matched_instance_frames": 3619,
+      "unmatched_instance_frames": 1971,
+      "audit_gap_unmatched_instance_frames": 0,
+      "total_positive_headroom_delta_sum": 59957.64674168742,
+      "buckets": {
+        "late_birth_small": {
+          "unmatched_instance_frames": 542,
+          "share_of_total_gt_instance_frames": 0.09695885509838999,
+          "share_of_unmatched_instance_frames": 0.2749873160832065,
+          "gt_instances_involved": 34,
+          "tasks_involved": 24,
+          "primary_frame_count": 437,
+          "primary_positive_headroom_frame_count": 129,
+          "primary_positive_headroom_delta_sum": 2018.7044322364488,
+          "share_of_total_positive_headroom": 0.0336688402887714
+        },
+        "late_birth_normal": {
+          "unmatched_instance_frames": 279,
+          "share_of_total_gt_instance_frames": 0.04991055456171735,
+          "share_of_unmatched_instance_frames": 0.1415525114155251,
+          "gt_instances_involved": 25,
+          "tasks_involved": 19,
+          "primary_frame_count": 233,
+          "primary_positive_headroom_frame_count": 90,
+          "primary_positive_headroom_delta_sum": 1142.6111215066283,
+          "share_of_total_positive_headroom": 0.01905697077187308
+        },
+        "frame0_seed_miss_small": {
+          "unmatched_instance_frames": 583,
+          "share_of_total_gt_instance_frames": 0.10429338103756708,
+          "share_of_unmatched_instance_frames": 0.29578893962455605,
+          "gt_instances_involved": 22,
+          "tasks_involved": 15,
+          "primary_frame_count": 428,
+          "primary_positive_headroom_frame_count": 104,
+          "primary_positive_headroom_delta_sum": 1688.0893618954242,
+          "share_of_total_positive_headroom": 0.028154696750660287
+        },
+        "frame0_seed_miss_normal": {
+          "unmatched_instance_frames": 168,
+          "share_of_total_gt_instance_frames": 0.03005366726296959,
+          "share_of_unmatched_instance_frames": 0.0852359208523592,
+          "gt_instances_involved": 7,
+          "tasks_involved": 6,
+          "primary_frame_count": 135,
+          "primary_positive_headroom_frame_count": 4,
+          "primary_positive_headroom_delta_sum": 58.42495306838475,
+          "share_of_total_positive_headroom": 0.0009744370608822274
+        },
+        "post_match_drift_small": {
+          "unmatched_instance_frames": 282,
+          "share_of_total_gt_instance_frames": 0.05044722719141324,
+          "share_of_unmatched_instance_frames": 0.1430745814307458,
+          "gt_instances_involved": 21,
+          "tasks_involved": 19,
+          "primary_frame_count": 229,
+          "primary_positive_headroom_frame_count": 171,
+          "primary_positive_headroom_delta_sum": 3448.608879877149,
+          "share_of_total_positive_headroom": 0.05751741549721957
+        },
+        "post_match_drift_normal": {
+          "unmatched_instance_frames": 117,
+          "share_of_total_gt_instance_frames": 0.020930232558139535,
+          "share_of_unmatched_instance_frames": 0.0593607305936073,
+          "gt_instances_involved": 19,
+          "tasks_involved": 18,
+          "primary_frame_count": 104,
+          "primary_positive_headroom_frame_count": 65,
+          "primary_positive_headroom_delta_sum": 1419.6224884114852,
+          "share_of_total_positive_headroom": 0.023677088170714487
+        },
+        "audit_missing_mask_frame_gap": {
+          "unmatched_instance_frames": 0,
+          "share_of_total_gt_instance_frames": 0.0,
+          "share_of_unmatched_instance_frames": 0.0,
+          "gt_instances_involved": 0,
+          "tasks_involved": 0,
+          "primary_frame_count": 0,
+          "primary_positive_headroom_frame_count": 0,
+          "primary_positive_headroom_delta_sum": 0.0,
+          "share_of_total_positive_headroom": 0.0
+        },
+        "matched_complete": {
+          "unmatched_instance_frames": 0,
+          "share_of_total_gt_instance_frames": 0.0,
+          "share_of_unmatched_instance_frames": 0.0,
+          "gt_instances_involved": 0,
+          "tasks_involved": 0,
+          "primary_frame_count": 2892,
+          "primary_positive_headroom_frame_count": 1929,
+          "primary_positive_headroom_delta_sum": 50181.58550469193,
+          "share_of_total_positive_headroom": 0.8369505514598794
+        }
+      }
+    }
+  ],
+  "video_cluster_bootstrap": {
+    "video_clusters": 409,
+    "draws": 1000,
+    "seed": 0,
+    "overall": {
+      "total_unmatched_share_of_gt_instance_frames_ci95": [
+        0.2887856725158929,
+        0.38563696278432885
+      ],
+      "total_positive_headroom_delta_sum_ci95": [
+        248490.80206384356,
+        351897.3707875302
+      ]
+    },
+    "by_bucket": {
+      "late_birth_small": {
+        "unmatched_instance_frames_sum": [
+          1229.95,
+          2317.05
+        ],
+        "unmatched_share_total_gt_instance_frames": [
+          0.056959449721196515,
+          0.10730463246250335
+        ],
+        "affected_task_rate": [
+          0.1882640586797066,
+          0.26405867970660146
+        ],
+        "unique_instances_per_task": [
+          0.23465770171149145,
+          0.3594132029339853
+        ],
+        "primary_frame_share": [
+          0.06119242357209242,
+          0.11430560894448834
+        ],
+        "primary_positive_headroom_frame_rate": [
+          0.3485303585578447,
+          0.6042619350790751
+        ],
+        "primary_positive_headroom_sum": [
+          6614.753311746166,
+          15857.043528022701
+        ],
+        "primary_positive_headroom_share": [
+          0.022114464552022935,
+          0.05547654502443122
+        ]
+      },
+      "late_birth_normal": {
+        "unmatched_instance_frames_sum": [
+          1281.95,
+          2268.025
+        ],
+        "unmatched_share_total_gt_instance_frames": [
+          0.05912028101174818,
+          0.10435477707334932
+        ],
+        "affected_task_rate": [
+          0.17353300733496332,
+          0.25183374083129584
+        ],
+        "unique_instances_per_task": [
+          0.20537897310513448,
+          0.32273838630806845
+        ],
+        "primary_frame_share": [
+          0.06785495296025225,
+          0.11974606199877923
+        ],
+        "primary_positive_headroom_frame_rate": [
+          0.2802783321789184,
+          0.49859339033407146
+        ],
+        "primary_positive_headroom_sum": [
+          5648.867888215243,
+          19567.635300519556
+        ],
+        "primary_positive_headroom_share": [
+          0.018512857167143654,
+          0.06625927266838524
+        ]
+      },
+      "frame0_seed_miss_small": {
+        "unmatched_instance_frames_sum": [
+          1028.9,
+          2155.2
+        ],
+        "unmatched_share_total_gt_instance_frames": [
+          0.048145224084253875,
+          0.0975313644000957
+        ],
+        "affected_task_rate": [
+          0.08557457212713937,
+          0.1466992665036675
+        ],
+        "unique_instances_per_task": [
+          0.11246943765281174,
+          0.2103300733496332
+        ],
+        "primary_frame_share": [
+          0.041430343846655796,
+          0.09194830792330848
+        ],
+        "primary_positive_headroom_frame_rate": [
+          0.21954346887423135,
+          0.4912909610449478
+        ],
+        "primary_positive_headroom_sum": [
+          4112.910516828488,
+          12556.301033387896
+        ],
+        "primary_positive_headroom_share": [
+          0.013633507651957312,
+          0.04299818342144865
+        ]
+      },
+      "frame0_seed_miss_normal": {
+        "unmatched_instance_frames_sum": [
+          600.95,
+          1903.025
+        ],
+        "unmatched_share_total_gt_instance_frames": [
+          0.02817812101739887,
+          0.08557994211363502
+        ],
+        "affected_task_rate": [
+          0.05623471882640587,
+          0.10757946210268948
+        ],
+        "unique_instances_per_task": [
+          0.06356968215158924,
+          0.13202933985330073
+        ],
+        "primary_frame_share": [
+          0.02582988778028083,
+          0.08719662171628059
+        ],
+        "primary_positive_headroom_frame_rate": [
+          0.0529709622364847,
+          0.4586753129436055
+        ],
+        "primary_positive_headroom_sum": [
+          985.0563147798183,
+          5563.482750369622
+        ],
+        "primary_positive_headroom_share": [
+          0.0032608719480658006,
+          0.018782868246803485
+        ]
+      },
+      "post_match_drift_small": {
+        "unmatched_instance_frames_sum": [
+          315.975,
+          885.05
+        ],
+        "unmatched_share_total_gt_instance_frames": [
+          0.01516514751764691,
+          0.039659492825045925
+        ],
+        "affected_task_rate": [
+          0.12469437652811736,
+          0.19559902200489
+        ],
+        "unique_instances_per_task": [
+          0.1393643031784841,
+          0.2298899755501222
+        ],
+        "primary_frame_share": [
+          0.011792158936314606,
+          0.03839485244065059
+        ],
+        "primary_positive_headroom_frame_rate": [
+          0.6202268717781892,
+          0.8672388572893841
+        ],
+        "primary_positive_headroom_sum": [
+          4158.5008917934065,
+          12234.563936733315
+        ],
+        "primary_positive_headroom_share": [
+          0.013854884816992305,
+          0.04227917602198384
+        ]
+      },
+      "post_match_drift_normal": {
+        "unmatched_instance_frames_sum": [
+          277.0,
+          748.1499999999999
+        ],
+        "unmatched_share_total_gt_instance_frames": [
+          0.013092403962013313,
+          0.03418108238187008
+        ],
+        "affected_task_rate": [
+          0.10513447432762836,
+          0.17359413202933985
+        ],
+        "unique_instances_per_task": [
+          0.11491442542787286,
+          0.19077017114914419
+        ],
+        "primary_frame_share": [
+          0.01416735098841359,
+          0.040003633331347904
+        ],
+        "primary_positive_headroom_frame_rate": [
+          0.24185963218857956,
+          0.6086681727253914
+        ],
+        "primary_positive_headroom_sum": [
+          1990.933921918597,
+          6260.307414571278
+        ],
+        "primary_positive_headroom_share": [
+          0.006892465672699653,
+          0.02096063585737819
+        ]
+      },
+      "audit_missing_mask_frame_gap": {
+        "unmatched_instance_frames_sum": [
+          0.0,
+          0.0
+        ],
+        "unmatched_share_total_gt_instance_frames": [
+          0.0,
+          0.0
+        ],
+        "affected_task_rate": [
+          0.0,
+          0.0
+        ],
+        "unique_instances_per_task": [
+          0.0,
+          0.0
+        ],
+        "primary_frame_share": [
+          0.0,
+          0.0
+        ],
+        "primary_positive_headroom_frame_rate": [
+          0.0,
+          0.0
+        ],
+        "primary_positive_headroom_sum": [
+          0.0,
+          0.0
+        ],
+        "primary_positive_headroom_share": [
+          0.0,
+          0.0
+        ]
+      },
+      "matched_complete": {
+        "unmatched_instance_frames_sum": [
+          0.0,
+          0.0
+        ],
+        "unmatched_share_total_gt_instance_frames": [
+          0.0,
+          0.0
+        ],
+        "affected_task_rate": [
+          0.0,
+          0.0
+        ],
+        "unique_instances_per_task": [
+          0.0,
+          0.0
+        ],
+        "primary_frame_share": [
+          0.6006827949950627,
+          0.7024986670094712
+        ],
+        "primary_positive_headroom_frame_rate": [
+          0.6311133598173865,
+          0.7161925962908504
+        ],
+        "primary_positive_headroom_sum": [
+          204699.217403957,
+          304497.982421701
+        ],
+        "primary_positive_headroom_share": [
+          0.8040646735714195,
+          0.8863065677822907
+        ]
+      }
+    }
+  },
+  "audit_missing_mask_frame_gap": {
+    "tasks_with_reported_missing_mask_frame_events": 1,
+    "reported_missing_mask_frame_events_total": 39,
+    "tasks_with_exact_zero_record_frame_mapping": 1,
+    "tasks_with_reported_events_but_mapping_mismatch": [],
+    "inferred_missing_event_gt_present_frames": 0,
+    "inferred_missing_event_gt_empty_frames": 39,
+    "inferred_missing_event_gt_instance_frames": 0,
+    "inferred_missing_event_unmatched_instance_frames": 0,
+    "audit_gap_unmatched_instance_frames": 0,
+    "audit_gap_excluded_from_generation_quality_buckets": true,
+    "frame_mapping_method": "Inferred as zero-record frames only when the per-task reported missing-mask-frame event count exactly equals the number of frames with zero saved track records; otherwise no frame is promoted to audit_gap."
+  },
+  "task219_missing_mask_frame_audit": {
+    "task": 219,
+    "video": "5af9d957a003",
+    "expression": "The woman in purple standing and applauding in the first frame",
+    "fold": 4,
+    "frames": 90,
+    "reported_missing_mask_frame_events": 39,
+    "zero_record_frame_count": 39,
+    "exact_missing_event_frame_mapping": true,
+    "inferred_missing_event_frames": [
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89
+    ],
+    "gt_present_frames_among_inferred_events": 0,
+    "gt_empty_frames_among_inferred_events": 39,
+    "gt_instance_frames_among_inferred_events": 0,
+    "unmatched_gt_instance_frames_among_inferred_events": 0,
+    "task_total_gt_instance_frames": 28,
+    "task_matched_instance_frames": 28,
+    "task_unmatched_instance_frames_generation": 0,
+    "task_unmatched_instance_frames_audit_gap": 0,
+    "task_matched_complete_frames": 28,
+    "task_matched_complete_positive_headroom_frames": 14,
+    "task_matched_complete_positive_headroom_delta_sum": 58.622179742681936,
+    "coverage_bucket_effect_of_missing_mask_frames": 0
+  },
+  "limitations": [
+    "The extraction audit stores only the count of missing-mask-frame events, not their frame indices. Frames are identified as inferred events only when the reported event count exactly equals the zero-record frame count; task219 satisfies this exact mapping.",
+    "Area uses the 96x96 nearest-resampled GT mask; the 1% threshold is fraction < 0.01, which includes 92 pixels because 92/9216 < 0.01.",
+    "Post-match-drift buckets apply only to frame-0-origin instances because late-birth buckets have higher pre-registered priority.",
+    "Frame-level headroom is the sum of per-frame J&F point deltas, not the expression-macro score difference; the latter is included only as context.",
+    "Frame headroom is assigned to the highest-priority unmatched bucket, so multi-instance attribution is descriptive and not causal. matched_complete frames contain most positive headroom; missing-candidate buckets explain the coverage gap, not total J&F gap.",
+    "Representative failures are deterministically the lowest best-IoU row, then largest GT area, then earliest task/frame; they are not selected randomly.",
+    "Candidate masks are full per-frame pure AMG+grid outputs, not a deployable selector; this is a diagnostic accounting of Gate 0 failure buckets.",
+    "Overlapping or duplicate GT instance masks can create matching tie ambiguity; the maximum-cardinality assignment uses IoU only as a tiny tie-breaker."
+  ]
+}
