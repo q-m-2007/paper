@@ -1,0 +1,800 @@
+{
+  "protocol": {
+    "name": "point_track_gate0_full_audit_v2",
+    "strict_causal_k": 8,
+    "task_manifest_count_fixed": 409,
+    "metric": "exact96_jf_from_score_masks_fast",
+    "main_jf_denominator": "complete GT-present frames per task; expression-macro over tasks with GT-present frames; missing NPZ candidate scores are 0",
+    "gt_empty_policy": "excluded from main J&F and reported separately with false-positive rates and an explicit EMPTY oracle",
+    "old_pool_policy": "pool_oracle is gain relative to P1; absolute old-pool score is P1 exact96 J&F + raw gain",
+    "instance_matching": "per-frame one-to-one matching via scipy.optimize.linear_sum_assignment at IoU>=0.5; GT slots retain stable anno_id identity",
+    "union_policy": "all-track union and its action/joint pools are reported separately and never silently inserted into new or joint action spaces",
+    "fixed_oracle_policy": "fixed single-track and fixed-set results are full-video GT-oracle diagnostics, not deployable selectors",
+    "bootstrap_unit": "video cluster; all expressions from sampled videos are retained",
+    "bootstrap_draws": 1000,
+    "seed": 0
+  },
+  "artifacts": {
+    "track_dir": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/point_track_gate0_k8_folds1to4_v1",
+    "output_dir": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/point_track_gate0_k8_hybrid_full_audit_v2",
+    "tasks_json": "/mnt/data0/qiaomai/Documents/reports/p1_rgle_v11/out/d17_baseline/tasks.json",
+    "tasks_sha256": "1a102b93eb140b6ea19f577f5f19af8e4b72f7bbdc7bb61c3f6a4aa6c059dc2d",
+    "meta_sha256": "6d3e1a86efdb611184ab5509c371c3bb2059ddc86c552edf860d211c8b68ffeb",
+    "mask_dict_sha256": "f9d9b01a2a6d7a004e2e7a664ce2b9b1576218e975030f8e4df4f66111fb253f",
+    "old_audit_per_frame": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/clip_set_selector_v2/dot_cpu_audit_20261227_1921/per_frame.csv",
+    "old_audit_per_frame_sha256": "dba62257458f1a352e1973d25fcb69352aa1d601d6b465b003ddf298e2abf5a2",
+    "script_path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/audit_point_track_gate0_full_v2.py",
+    "script_sha256": "0db835b03b9f25322fdb422a9baa88fca7ad372fd0ccb85de551e0af2a14c2ca"
+  },
+  "fold_distribution": {
+    "1": 113,
+    "2": 92,
+    "3": 100,
+    "4": 104
+  },
+  "full_gt_present_summary": {
+    "tasks": 409,
+    "videos": 409,
+    "missing_npz_tasks": 0,
+    "gt_present_frames": 17950,
+    "gt_empty_frames": 4215,
+    "frame_oracle_coverage": 0.6906118708310636,
+    "instance_oracle_coverage": 0.667114038115563,
+    "jf_gt_present": {
+      "primary_aggregation": "exact96 expression-macro over GT-present frames; every present frame is in each task denominator and missing NPZ candidate scores are zero",
+      "task_macro": {
+        "p1_exact96_jf": 58.45723733808356,
+        "old_pool_oracle_abs": 79.33699793862212,
+        "best_track_oracle_jf": 66.5309536802161,
+        "all_track_union_jf": 17.49031923508779,
+        "new_pool_oracle_abs_no_empty": 76.34722452463268,
+        "joint_pool_oracle_abs_no_empty": 85.68673405656936,
+        "all_track_union_action_oracle_abs": 60.7681094659642,
+        "all_track_union_joint_pool_oracle_abs": 79.80504178431909,
+        "best_fixed_track_gt_oracle_jf": 47.12767458885647,
+        "fixed_track_set_gt_oracle_jf": 66.82927624156423
+      },
+      "task_macro_task_denominator": {
+        "p1_exact96_jf": 409,
+        "old_pool_oracle_abs": 409,
+        "best_track_oracle_jf": 409,
+        "all_track_union_jf": 409,
+        "new_pool_oracle_abs_no_empty": 409,
+        "joint_pool_oracle_abs_no_empty": 409,
+        "all_track_union_action_oracle_abs": 409,
+        "all_track_union_joint_pool_oracle_abs": 409,
+        "best_fixed_track_gt_oracle_jf": 409,
+        "fixed_track_set_gt_oracle_jf": 409
+      },
+      "delta_vs_p1_task_macro": {
+        "old_pool_oracle_abs": 20.87976060053856,
+        "best_track_oracle_jf": 8.073716342132542,
+        "all_track_union_jf": -40.96691810299577,
+        "new_pool_oracle_abs_no_empty": 17.88998718654912,
+        "joint_pool_oracle_abs_no_empty": 27.229496718485805,
+        "all_track_union_action_oracle_abs": 2.310872127880643,
+        "all_track_union_joint_pool_oracle_abs": 21.34780444623553,
+        "best_fixed_track_gt_oracle_jf": -11.329562749227087,
+        "fixed_track_set_gt_oracle_jf": 8.372038903480671
+      },
+      "frame_micro": {
+        "p1_jf_gt_present": 62.58788178817871,
+        "old_pool_oracle_abs_gt_present": 80.4385884564974,
+        "best_track_oracle_jf": 70.64067619438079,
+        "all_track_union_jf": 18.229790767279834,
+        "new_pool_oracle_abs_no_empty": 79.87243170251845,
+        "joint_pool_oracle_abs_no_empty": 86.40842637675824,
+        "all_track_union_action_oracle_abs": 64.69998124876592,
+        "all_track_union_joint_pool_oracle_abs": 80.85451549210927,
+        "fixed_track_set_gt_oracle_jf": 71.04138213212362
+      }
+    },
+    "bootstrap_ci_delta_vs_p1": {
+      "old_pool_oracle_abs": [
+        18.398406353358045,
+        23.380334392668722
+      ],
+      "best_track_oracle_jf": [
+        4.339545532537851,
+        11.683003819772345
+      ],
+      "all_track_union_jf": [
+        -43.99716667027663,
+        -37.74944507388785
+      ],
+      "new_pool_oracle_abs_no_empty": [
+        15.478593670784392,
+        20.474092503652052
+      ],
+      "joint_pool_oracle_abs_no_empty": [
+        24.382961579487777,
+        30.14013724737605
+      ],
+      "all_track_union_action_oracle_abs": [
+        1.7807010876510054,
+        2.8934923997210977
+      ],
+      "all_track_union_joint_pool_oracle_abs": [
+        18.809002093391335,
+        23.86176457535027
+      ],
+      "best_fixed_track_gt_oracle_jf": [
+        -15.249576626105565,
+        -7.38649219463547
+      ],
+      "fixed_track_set_gt_oracle_jf": [
+        4.8292481760984165,
+        11.862835375558891
+      ]
+    }
+  },
+  "by_fold": {
+    "1": {
+      "tasks": 113,
+      "videos": 113,
+      "missing_npz_tasks": 0,
+      "gt_present_frames": 5076,
+      "gt_empty_frames": 1127,
+      "frame_oracle_coverage": 0.6861455481416566,
+      "instance_oracle_coverage": 0.6590597608581231,
+      "jf_gt_present": {
+        "primary_aggregation": "exact96 expression-macro over GT-present frames; every present frame is in each task denominator and missing NPZ candidate scores are zero",
+        "task_macro": {
+          "p1_exact96_jf": 59.12860068030915,
+          "old_pool_oracle_abs": 80.41891654919567,
+          "best_track_oracle_jf": 65.62281643747448,
+          "all_track_union_jf": 15.899221339865807,
+          "new_pool_oracle_abs_no_empty": 77.13779073694859,
+          "joint_pool_oracle_abs_no_empty": 85.2614608768917,
+          "all_track_union_action_oracle_abs": 61.813610869965615,
+          "all_track_union_joint_pool_oracle_abs": 81.10502148764799,
+          "best_fixed_track_gt_oracle_jf": 47.50873230696659,
+          "fixed_track_set_gt_oracle_jf": 65.86096385831168
+        },
+        "task_macro_task_denominator": {
+          "p1_exact96_jf": 113,
+          "old_pool_oracle_abs": 113,
+          "best_track_oracle_jf": 113,
+          "all_track_union_jf": 113,
+          "new_pool_oracle_abs_no_empty": 113,
+          "joint_pool_oracle_abs_no_empty": 113,
+          "all_track_union_action_oracle_abs": 113,
+          "all_track_union_joint_pool_oracle_abs": 113,
+          "best_fixed_track_gt_oracle_jf": 113,
+          "fixed_track_set_gt_oracle_jf": 113
+        },
+        "delta_vs_p1_task_macro": {
+          "old_pool_oracle_abs": 21.290315868886523,
+          "best_track_oracle_jf": 6.494215757165335,
+          "all_track_union_jf": -43.229379340443344,
+          "new_pool_oracle_abs_no_empty": 18.00919005663944,
+          "joint_pool_oracle_abs_no_empty": 26.132860196582556,
+          "all_track_union_action_oracle_abs": 2.6850101896564667,
+          "all_track_union_joint_pool_oracle_abs": 21.97642080733884,
+          "best_fixed_track_gt_oracle_jf": -11.619868373342555,
+          "fixed_track_set_gt_oracle_jf": 6.7323631780025295
+        },
+        "frame_micro": {
+          "p1_jf_gt_present": 61.48713601328694,
+          "old_pool_oracle_abs_gt_present": 81.68720464233796,
+          "best_track_oracle_jf": 70.25342285615152,
+          "all_track_union_jf": 15.674063751104496,
+          "new_pool_oracle_abs_no_empty": 79.65219636689518,
+          "joint_pool_oracle_abs_no_empty": 86.22796466058576,
+          "all_track_union_action_oracle_abs": 64.19648965349815,
+          "all_track_union_joint_pool_oracle_abs": 82.29372317192637,
+          "fixed_track_set_gt_oracle_jf": 70.52129862523888
+        }
+      },
+      "bootstrap_ci_delta_vs_p1": {
+        "old_pool_oracle_abs": [
+          16.76634699195306,
+          26.376984176016432
+        ],
+        "best_track_oracle_jf": [
+          -0.7770057480505673,
+          13.590367819869808
+        ],
+        "all_track_union_jf": [
+          -49.789117652413026,
+          -36.6212846600974
+        ],
+        "new_pool_oracle_abs_no_empty": [
+          13.27930875837319,
+          23.27567804096671
+        ],
+        "joint_pool_oracle_abs_no_empty": [
+          20.69926395636213,
+          31.963778227421837
+        ],
+        "all_track_union_action_oracle_abs": [
+          1.5561053003269072,
+          4.11641931101617
+        ],
+        "all_track_union_joint_pool_oracle_abs": [
+          17.43220522951679,
+          26.96544700023063
+        ],
+        "best_fixed_track_gt_oracle_jf": [
+          -19.547079839630076,
+          -4.333667019121238
+        ],
+        "fixed_track_set_gt_oracle_jf": [
+          -0.5570894653483801,
+          13.774809649717842
+        ]
+      }
+    },
+    "2": {
+      "tasks": 92,
+      "videos": 92,
+      "missing_npz_tasks": 0,
+      "gt_present_frames": 4025,
+      "gt_empty_frames": 891,
+      "frame_oracle_coverage": 0.7094918313105246,
+      "instance_oracle_coverage": 0.6912940619364302,
+      "jf_gt_present": {
+        "primary_aggregation": "exact96 expression-macro over GT-present frames; every present frame is in each task denominator and missing NPZ candidate scores are zero",
+        "task_macro": {
+          "p1_exact96_jf": 55.6178625091822,
+          "old_pool_oracle_abs": 78.94594825740596,
+          "best_track_oracle_jf": 69.46280001652576,
+          "all_track_union_jf": 18.35268527361394,
+          "new_pool_oracle_abs_no_empty": 76.70785330038937,
+          "joint_pool_oracle_abs_no_empty": 87.08106884152973,
+          "all_track_union_action_oracle_abs": 58.03247235736345,
+          "all_track_union_joint_pool_oracle_abs": 79.3518996743688,
+          "best_fixed_track_gt_oracle_jf": 46.387748009550556,
+          "fixed_track_set_gt_oracle_jf": 68.8680824895596
+        },
+        "task_macro_task_denominator": {
+          "p1_exact96_jf": 92,
+          "old_pool_oracle_abs": 92,
+          "best_track_oracle_jf": 92,
+          "all_track_union_jf": 92,
+          "new_pool_oracle_abs_no_empty": 92,
+          "joint_pool_oracle_abs_no_empty": 92,
+          "all_track_union_action_oracle_abs": 92,
+          "all_track_union_joint_pool_oracle_abs": 92,
+          "best_fixed_track_gt_oracle_jf": 92,
+          "fixed_track_set_gt_oracle_jf": 92
+        },
+        "delta_vs_p1_task_macro": {
+          "old_pool_oracle_abs": 23.328085748223756,
+          "best_track_oracle_jf": 13.844937507343559,
+          "all_track_union_jf": -37.26517723556826,
+          "new_pool_oracle_abs_no_empty": 21.08999079120717,
+          "joint_pool_oracle_abs_no_empty": 31.463206332347525,
+          "all_track_union_action_oracle_abs": 2.41460984818125,
+          "all_track_union_joint_pool_oracle_abs": 23.734037165186592,
+          "best_fixed_track_gt_oracle_jf": -9.230114499631647,
+          "fixed_track_set_gt_oracle_jf": 13.250219980377395
+        },
+        "frame_micro": {
+          "p1_jf_gt_present": 59.67450342723519,
+          "old_pool_oracle_abs_gt_present": 79.7045341770678,
+          "best_track_oracle_jf": 70.21930438725695,
+          "all_track_union_jf": 18.43448640899013,
+          "new_pool_oracle_abs_no_empty": 79.42107238966625,
+          "joint_pool_oracle_abs_no_empty": 86.39562740557268,
+          "all_track_union_action_oracle_abs": 61.89955444522214,
+          "all_track_union_joint_pool_oracle_abs": 80.03604678485101,
+          "fixed_track_set_gt_oracle_jf": 69.45027069558384
+        }
+      },
+      "bootstrap_ci_delta_vs_p1": {
+        "old_pool_oracle_abs": [
+          17.844504702973744,
+          28.77064233126026
+        ],
+        "best_track_oracle_jf": [
+          6.914495216764417,
+          20.88266373839675
+        ],
+        "all_track_union_jf": [
+          -43.22273477654881,
+          -30.89955034081365
+        ],
+        "new_pool_oracle_abs_no_empty": [
+          15.924426187840703,
+          26.4097825962034
+        ],
+        "joint_pool_oracle_abs_no_empty": [
+          25.391666286506506,
+          37.972901390876686
+        ],
+        "all_track_union_action_oracle_abs": [
+          1.5323051842667799,
+          3.4225534409940286
+        ],
+        "all_track_union_joint_pool_oracle_abs": [
+          18.268735684597477,
+          29.271165085388684
+        ],
+        "best_fixed_track_gt_oracle_jf": [
+          -16.68657834588198,
+          -1.9086204650910303
+        ],
+        "fixed_track_set_gt_oracle_jf": [
+          6.683232817495277,
+          20.05768114568727
+        ]
+      }
+    },
+    "3": {
+      "tasks": 100,
+      "videos": 100,
+      "missing_npz_tasks": 0,
+      "gt_present_frames": 4391,
+      "gt_empty_frames": 1175,
+      "frame_oracle_coverage": 0.677651123237309,
+      "instance_oracle_coverage": 0.6522905814825748,
+      "jf_gt_present": {
+        "primary_aggregation": "exact96 expression-macro over GT-present frames; every present frame is in each task denominator and missing NPZ candidate scores are zero",
+        "task_macro": {
+          "p1_exact96_jf": 59.22218618013073,
+          "old_pool_oracle_abs": 80.01753261464856,
+          "best_track_oracle_jf": 65.03268326921169,
+          "all_track_union_jf": 18.25720740311453,
+          "new_pool_oracle_abs_no_empty": 76.491323656442,
+          "joint_pool_oracle_abs_no_empty": 86.33411741491642,
+          "all_track_union_action_oracle_abs": 61.190560396152,
+          "all_track_union_joint_pool_oracle_abs": 80.24420923200813,
+          "best_fixed_track_gt_oracle_jf": 46.73323509799399,
+          "fixed_track_set_gt_oracle_jf": 66.18722776539462
+        },
+        "task_macro_task_denominator": {
+          "p1_exact96_jf": 100,
+          "old_pool_oracle_abs": 100,
+          "best_track_oracle_jf": 100,
+          "all_track_union_jf": 100,
+          "new_pool_oracle_abs_no_empty": 100,
+          "joint_pool_oracle_abs_no_empty": 100,
+          "all_track_union_action_oracle_abs": 100,
+          "all_track_union_joint_pool_oracle_abs": 100,
+          "best_fixed_track_gt_oracle_jf": 100,
+          "fixed_track_set_gt_oracle_jf": 100
+        },
+        "delta_vs_p1_task_macro": {
+          "old_pool_oracle_abs": 20.795346434517832,
+          "best_track_oracle_jf": 5.810497089080961,
+          "all_track_union_jf": -40.9649787770162,
+          "new_pool_oracle_abs_no_empty": 17.26913747631128,
+          "joint_pool_oracle_abs_no_empty": 27.111931234785693,
+          "all_track_union_action_oracle_abs": 1.9683742160212745,
+          "all_track_union_joint_pool_oracle_abs": 21.022023051877404,
+          "best_fixed_track_gt_oracle_jf": -12.488951082136737,
+          "fixed_track_set_gt_oracle_jf": 6.965041585263897
+        },
+        "frame_micro": {
+          "p1_jf_gt_present": 63.40468927568792,
+          "old_pool_oracle_abs_gt_present": 79.3283559927445,
+          "best_track_oracle_jf": 71.10562757455509,
+          "all_track_union_jf": 20.446918008716974,
+          "new_pool_oracle_abs_no_empty": 80.93912977181289,
+          "joint_pool_oracle_abs_no_empty": 86.24795840119276,
+          "all_track_union_action_oracle_abs": 65.02315338832871,
+          "all_track_union_joint_pool_oracle_abs": 79.55159217875777,
+          "fixed_track_set_gt_oracle_jf": 72.61936625745561
+        }
+      },
+      "bootstrap_ci_delta_vs_p1": {
+        "old_pool_oracle_abs": [
+          15.416369597574763,
+          26.44332327491997
+        ],
+        "best_track_oracle_jf": [
+          -1.2186725769608695,
+          12.79077019608988
+        ],
+        "all_track_union_jf": [
+          -47.37590923517784,
+          -34.71994697604319
+        ],
+        "new_pool_oracle_abs_no_empty": [
+          12.864426086666802,
+          22.254113160693517
+        ],
+        "joint_pool_oracle_abs_no_empty": [
+          20.888272513787257,
+          33.332327229985346
+        ],
+        "all_track_union_action_oracle_abs": [
+          1.1220983437207903,
+          2.9604066842076926
+        ],
+        "all_track_union_joint_pool_oracle_abs": [
+          15.57858978063366,
+          26.685239412981023
+        ],
+        "best_fixed_track_gt_oracle_jf": [
+          -20.09166481324382,
+          -4.273698038416527
+        ],
+        "fixed_track_set_gt_oracle_jf": [
+          -0.011722998791240868,
+          13.780867543784908
+        ]
+      }
+    },
+    "4": {
+      "tasks": 104,
+      "videos": 104,
+      "missing_npz_tasks": 0,
+      "gt_present_frames": 4458,
+      "gt_empty_frames": 1022,
+      "frame_oracle_coverage": 0.6912254560153717,
+      "instance_oracle_coverage": 0.6687286227489262,
+      "jf_gt_present": {
+        "primary_aggregation": "exact96 expression-macro over GT-present frames; every present frame is in each task denominator and missing NPZ candidate scores are zero",
+        "task_macro": {
+          "p1_exact96_jf": 59.50400216868657,
+          "old_pool_oracle_abs": 77.85302005472239,
+          "best_track_oracle_jf": 66.36476797434835,
+          "all_track_union_jf": 17.71885356021282,
+          "new_pool_oracle_abs_no_empty": 75.03066930788029,
+          "joint_pool_oracle_abs_no_empty": 84.29287572245894,
+          "all_track_union_action_oracle_abs": 61.6459158344289,
+          "all_track_union_joint_pool_oracle_abs": 78.37114392730331,
+          "best_fixed_track_gt_oracle_jf": 47.74745989881754,
+          "fixed_track_set_gt_oracle_jf": 66.69517981953466
+        },
+        "task_macro_task_denominator": {
+          "p1_exact96_jf": 104,
+          "old_pool_oracle_abs": 104,
+          "best_track_oracle_jf": 104,
+          "all_track_union_jf": 104,
+          "new_pool_oracle_abs_no_empty": 104,
+          "joint_pool_oracle_abs_no_empty": 104,
+          "all_track_union_action_oracle_abs": 104,
+          "all_track_union_joint_pool_oracle_abs": 104,
+          "best_fixed_track_gt_oracle_jf": 104,
+          "fixed_track_set_gt_oracle_jf": 104
+        },
+        "delta_vs_p1_task_macro": {
+          "old_pool_oracle_abs": 18.349017886035824,
+          "best_track_oracle_jf": 6.860765805661785,
+          "all_track_union_jf": -41.78514860847375,
+          "new_pool_oracle_abs_no_empty": 15.52666713919372,
+          "joint_pool_oracle_abs_no_empty": 24.788873553772376,
+          "all_track_union_action_oracle_abs": 2.1419136657423294,
+          "all_track_union_joint_pool_oracle_abs": 18.86714175861674,
+          "best_fixed_track_gt_oracle_jf": -11.75654226986903,
+          "fixed_track_set_gt_oracle_jf": 7.19117765084809
+        },
+        "frame_micro": {
+          "p1_jf_gt_present": 65.66709483853657,
+          "old_pool_oracle_abs_gt_present": 80.77318322179941,
+          "best_track_oracle_jf": 71.00409430971953,
+          "all_track_union_jf": 18.77119154320438,
+          "new_pool_oracle_abs_no_empty": 79.48005049470827,
+          "joint_pool_oracle_abs_no_empty": 86.78351709255493,
+          "all_track_union_action_oracle_abs": 67.48338016240946,
+          "all_track_union_joint_pool_oracle_abs": 81.23810782788527,
+          "fixed_track_set_gt_oracle_jf": 71.51586376484836
+        }
+      },
+      "bootstrap_ci_delta_vs_p1": {
+        "old_pool_oracle_abs": [
+          13.659703142898254,
+          22.65632374594871
+        ],
+        "best_track_oracle_jf": [
+          0.9040778940337533,
+          13.088686606860483
+        ],
+        "all_track_union_jf": [
+          -47.846853027517014,
+          -35.562965667910625
+        ],
+        "new_pool_oracle_abs_no_empty": [
+          11.102464934239297,
+          20.14053956475477
+        ],
+        "joint_pool_oracle_abs_no_empty": [
+          19.10159862487169,
+          29.78774847982914
+        ],
+        "all_track_union_action_oracle_abs": [
+          1.1808225866685864,
+          3.2281036715303917
+        ],
+        "all_track_union_joint_pool_oracle_abs": [
+          14.173810386087768,
+          23.32538557851955
+        ],
+        "best_fixed_track_gt_oracle_jf": [
+          -18.53022769221294,
+          -5.6200619768121225
+        ],
+        "fixed_track_set_gt_oracle_jf": [
+          0.9996123168835143,
+          13.230511822309067
+        ]
+      }
+    }
+  },
+  "config_validation": {
+    "field_presence_tasks": {
+      "config_seed_mode": 0,
+      "config_max_objects": 0,
+      "config_grid_per_side": 0,
+      "config_amg_seeds": 0,
+      "config_max_obj_ptrs": 0,
+      "config_cuda_visible_devices": 0,
+      "config_cpu_connected_components": 0,
+      "config_trim_memory": 0,
+      "config_expandable_segments": 0,
+      "config_script_sha256": 0
+    },
+    "unique_values": {
+      "config_seed_mode": {},
+      "config_max_objects": {},
+      "config_grid_per_side": {},
+      "config_amg_seeds": {},
+      "config_max_obj_ptrs": {},
+      "config_cuda_visible_devices": {},
+      "config_cpu_connected_components": {},
+      "config_trim_memory": {},
+      "config_expandable_segments": {},
+      "config_script_sha256": {}
+    },
+    "observed_seed_modes": [],
+    "expected_seed_mode": "mixed",
+    "seed_mode_mismatch_tasks": [],
+    "tasks_containing_p1_branch_sources": 372,
+    "tasks_with_all_config_fields": 0,
+    "tasks_passing_config_k8_and_seed_mode": 0,
+    "issue_counts": {
+      "missing_config_fields": 409
+    },
+    "exception_task_configs": {
+      "137": {
+        "video": "4e942d2c4b35",
+        "fold": 1,
+        "values": {},
+        "field_presence": {
+          "config_seed_mode": false,
+          "config_max_objects": false,
+          "config_grid_per_side": false,
+          "config_amg_seeds": false,
+          "config_max_obj_ptrs": false,
+          "config_cuda_visible_devices": false,
+          "config_cpu_connected_components": false,
+          "config_trim_memory": false,
+          "config_expandable_segments": false,
+          "config_script_sha256": false
+        },
+        "issues": [
+          "missing_config_fields"
+        ],
+        "seed_count": 32,
+        "seed_sources": {
+          "p1_branch_0": 1,
+          "sam2_amg": 31
+        }
+      },
+      "187": {
+        "video": "740e04063e4f",
+        "fold": 4,
+        "values": {},
+        "field_presence": {
+          "config_seed_mode": false,
+          "config_max_objects": false,
+          "config_grid_per_side": false,
+          "config_amg_seeds": false,
+          "config_max_obj_ptrs": false,
+          "config_cuda_visible_devices": false,
+          "config_cpu_connected_components": false,
+          "config_trim_memory": false,
+          "config_expandable_segments": false,
+          "config_script_sha256": false
+        },
+        "issues": [
+          "missing_config_fields"
+        ],
+        "seed_count": 16,
+        "seed_sources": {
+          "grid": 3,
+          "p1_branch_0": 1,
+          "sam2_amg": 12
+        }
+      },
+      "217": {
+        "video": "33b40640903b",
+        "fold": 2,
+        "values": {},
+        "field_presence": {
+          "config_seed_mode": false,
+          "config_max_objects": false,
+          "config_grid_per_side": false,
+          "config_amg_seeds": false,
+          "config_max_obj_ptrs": false,
+          "config_cuda_visible_devices": false,
+          "config_cpu_connected_components": false,
+          "config_trim_memory": false,
+          "config_expandable_segments": false,
+          "config_script_sha256": false
+        },
+        "issues": [
+          "missing_config_fields"
+        ],
+        "seed_count": 25,
+        "seed_sources": {
+          "grid": 8,
+          "p1_branch_0": 1,
+          "sam2_amg": 16
+        }
+      },
+      "412": {
+        "video": "daa882aa3dbd",
+        "fold": 2,
+        "values": {},
+        "field_presence": {
+          "config_seed_mode": false,
+          "config_max_objects": false,
+          "config_grid_per_side": false,
+          "config_amg_seeds": false,
+          "config_max_obj_ptrs": false,
+          "config_cuda_visible_devices": false,
+          "config_cpu_connected_components": false,
+          "config_trim_memory": false,
+          "config_expandable_segments": false,
+          "config_script_sha256": false
+        },
+        "issues": [
+          "missing_config_fields"
+        ],
+        "seed_count": 28,
+        "seed_sources": {
+          "p1_branch_0": 1,
+          "sam2_amg": 27
+        }
+      }
+    }
+  },
+  "track_quota_audit": {
+    "tasks_available": 409,
+    "tasks_with_all_audit_fields": 0,
+    "audit_field_presence_tasks": {
+      "audit_emitted_records": 0,
+      "audit_saved_records": 0,
+      "audit_missing_mask_frame_events": 0,
+      "audit_missing_token_events": 0
+    },
+    "tasks_with_consistent_audit_triangle": 0,
+    "expected_seed_frame_slots": 881185,
+    "saved_records": 739448,
+    "positive_mask_records": 498865,
+    "zero_mask_records": 240583,
+    "zero_mask_rate": 0.32535485930045116,
+    "missing_seed_frame_slots": 141737,
+    "missing_seed_frame_slot_rate": 0.16084817603567922,
+    "audit_covered_tasks": 0,
+    "audit_emitted_records": null,
+    "audit_saved_records": null,
+    "audit_emitted_minus_saved": null,
+    "audit_missing_mask_frame_events": null,
+    "audit_missing_token_events": null,
+    "audit_triangle_formula": "emitted_records - saved_records == missing_token_events; audit_saved_records == NPZ record_count"
+  },
+  "integrity_and_set_matching": {
+    "tasks": 409,
+    "tasks_available": 409,
+    "missing_npz_tasks": 0,
+    "missing_npz_task_indices": [],
+    "shape_ok_all_available": true,
+    "frame_range_ok_all_available": true,
+    "frame_order_ok_all_available": true,
+    "per_object_frame_order_ok_all_available": true,
+    "object_id_range_ok_all_available": true,
+    "stored_task_matches_all_available": true,
+    "seed_point_finite_in_bounds_all_available": true,
+    "duplicate_keys": 0,
+    "records": 739448,
+    "ptr_finite_nonzero_rate": 1.0,
+    "maskmem_finite_nonzero_rate": 1.0,
+    "object_logit_finite_all_available": true,
+    "score_observed_values": [
+      1.0
+    ],
+    "score_constant_one": true,
+    "seed_source_totals": {
+      "grid": 3408,
+      "p1_branch_0": 368,
+      "p1_branch_2": 36,
+      "p1_branch_3": 44,
+      "sam2_amg": 12455
+    },
+    "sorted_file_hash_manifest_sha256": "f289e73da65f7647c42d009882e78196eeb370b350e528856f25a4c799b7e4fb",
+    "manifest_formula": "sha256 of sorted task_index:file_sha256 pairs",
+    "set_matching_gt_present": {
+      "gt_instance_count": 21754,
+      "one_to_one_tp": 15203,
+      "candidate_nonempty_count": 415584,
+      "instance_recall_micro": 0.6988599797738347,
+      "set_precision_micro": 0.036582255332255335,
+      "set_recall_frame_macro": 0.7148723968696113,
+      "set_precision_frame_macro": 0.04115237920304378,
+      "frames_with_any_one_to_one_match": 13246,
+      "frames_with_full_instance_match": 12317
+    },
+    "gt_empty_separate": {
+      "gt_empty_frames": 4215,
+      "p1_empty_false_positive_frames": 2199,
+      "p1_empty_false_positive_rate": 0.5217081850533808,
+      "new_track_empty_false_positive_frames": 4176,
+      "new_track_empty_false_positive_rate": 0.9907473309608541,
+      "p1_exact96_jf_on_empty_frames_separate": 47.829181494661924,
+      "explicit_empty_action_oracle_jf_on_empty_frames": 100.0,
+      "main_gt_present_jf_excludes_these_frames": true
+    }
+  },
+  "id_tracking_and_birth": {
+    "seeded_tracks": 16311,
+    "observed_tracks": 16307,
+    "gt_instance_tracks_attributed": 1094,
+    "matched_fragmentation_mean": 2.6179159049360146,
+    "matched_fragmentation_p50": 2.0,
+    "matched_fragmentation_p90": 6.0,
+    "matched_segments_mean": 3.6179159049360146,
+    "gt_instance_switch_mean": 0.02376599634369287,
+    "gt_instance_switch_p90": 0.0,
+    "attributed_tracks_with_zero_switch_rate": 0.9908592321755028,
+    "track_birth_delay_mean": 8.187385740402194,
+    "gt_instances": 548,
+    "gt_instances_never_one_to_one_matched": 160,
+    "gt_instance_birth_delay_mean_matched": 1.7164948453608246,
+    "gt_instance_birth_delay_p90_matched": 2.0
+  },
+  "fixed_track_oracle_diagnostics": {
+    "gt_oracle_diagnostic": true,
+    "deployable": false,
+    "mean_best_fixed_track_jf_gt_present": 47.12767458885647,
+    "mean_fixed_track_set_jf_gt_present": 66.82927624156423,
+    "mean_selected_track_count": 2.924205378973105,
+    "tasks_selecting_at_least_one_track": 408,
+    "fixed_track_set_empty_fp_frames": 2580,
+    "fixed_track_set_empty_fp_rate": 0.6120996441281139,
+    "selection_objective": "exact96_jf_gt_present",
+    "report_objective": "exact96_jf_gt_present",
+    "shortlist_size_limit": 8,
+    "max_set_size": 4,
+    "bootstrap_ci_delta_vs_p1": {
+      "best_fixed_track_gt_oracle_jf": [
+        -15.249576626105565,
+        -7.38649219463547
+      ],
+      "fixed_track_set_gt_oracle_jf": [
+        4.8292481760984165,
+        11.862835375558891
+      ]
+    },
+    "not_deployed_reason": "Both fixed single-track and fixed-set choices use full-video GT J&F to select tracks. They are ceiling diagnostics only.",
+    "fixed_set_limitation": "Greedy forward selection over the top-J&F shortlist, stopping when exact96 GT-present J&F does not improve. It is neither deployed nor a global optimal-set bound."
+  },
+  "full_audit_checks": {
+    "fixed_manifest_409": true,
+    "all_npz_present": true,
+    "all_required_npz_fields_present": true,
+    "shape_ok": true,
+    "frame_range_ok": true,
+    "frame_order_ok": true,
+    "per_object_frame_order_ok": true,
+    "duplicate_keys_zero": true,
+    "object_id_range_ok": true,
+    "all_config_fields_present": false,
+    "all_configs_k8_and_seed_mode_consistent": false,
+    "all_audit_fields_present": false,
+    "audit_triangle_consistent_all": false
+  },
+  "full_audit_checks_all_true": false,
+  "limitations": [
+    "This script audits the extracted packages and does not run prefix-causality parity; prefix parity remains a separate required Gate 0 check.",
+    "Fixed single-track and fixed-set J&F select tracks with GT. They are diagnostic upper references only.",
+    "The fixed-set search is greedy over a top-J&F shortlist and is not a global optimal-set bound.",
+    "GT instance slots are derived from anno_id order for this manifest; overlapping or duplicate GT anno masks can make IoU assignment ambiguous.",
+    "Track fragmentation is measured on the attributed GT instance lifetime using one-to-one matches. Unmatched GT-present intervals split segments; GT-absent intervals do not.",
+    "GT-empty oracle scores are conditional diagnostics on empty frames only and are never added to GT-present J&F."
+  ]
+}
