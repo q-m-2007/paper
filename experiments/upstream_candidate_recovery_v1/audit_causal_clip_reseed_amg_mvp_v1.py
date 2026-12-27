@@ -42,6 +42,11 @@ TILE_FRACS = (
     (0.0, 0.45, 0.55, 1.0),
     (0.45, 0.45, 1.0, 1.0),
 )
+TILE_FRACS_9 = tuple(
+    (x0, y0, min(1.0, x0 + 0.42), min(1.0, y0 + 0.42))
+    for y0 in (0.0, 0.29, 0.58)
+    for x0 in (0.0, 0.29, 0.58)
+)
 
 cv2.setNumThreads(1)
 
@@ -213,13 +218,14 @@ def oracle_cap(
 def make_amg_masks(
     generator,
     image: np.ndarray,
+    tile_fracs: tuple[tuple[float, float, float, float], ...],
     score_threshold: float = 0.0,
 ) -> tuple[list[np.ndarray], list[float], list[float]]:
     height, width = image.shape[:2]
     masks: list[np.ndarray] = []
     scores: list[float] = []
     areas: list[float] = []
-    for x0f, y0f, x1f, y1f in TILE_FRACS:
+    for x0f, y0f, x1f, y1f in tile_fracs:
         x0 = int(round(x0f * width))
         y0 = int(round(y0f * height))
         x1 = int(round(x1f * width))
@@ -296,6 +302,11 @@ def main() -> None:
     parser.add_argument("--tasks-per-fold", type=int, default=20)
     parser.add_argument("--top-fraction", type=float, default=0.5)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument(
+        "--tile-layout",
+        choices=("4", "9"),
+        default="4",
+    )
     parser.add_argument("--shard-index", type=int, default=0)
     parser.add_argument("--shard-count", type=int, default=1)
     args = parser.parse_args()
@@ -336,6 +347,7 @@ def main() -> None:
         multimask_output=True,
     )
     started = time.monotonic()
+    tile_fracs = TILE_FRACS if args.tile_layout == "4" else TILE_FRACS_9
     frame_rows = []
     task_rows = []
     for order, (task_index, subset_kind) in enumerate(shard_items, 1):
@@ -390,7 +402,7 @@ def main() -> None:
                 ).convert("RGB")
             )
             reseed_raw, scores, areas = make_amg_masks(
-                generator, image
+                generator, image, tile_fracs
             )
             reseed_cap = dedup_masks(
                 reseed_raw, scores, areas, limit=48
@@ -446,6 +458,7 @@ def main() -> None:
                 "video": video,
                 "fold": int(task["fold"]),
                 "subset_kind": subset_kind,
+                "tile_layout": args.tile_layout,
                 "position": pos,
                 "gt_instance_count": len(targets),
                 "late_birth_instance_count": len(late_targets),

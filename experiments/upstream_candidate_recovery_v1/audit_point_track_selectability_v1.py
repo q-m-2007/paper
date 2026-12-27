@@ -270,6 +270,8 @@ def process_task(task_index: int) -> dict[str, Any]:
     candidate_labels: list[np.ndarray] = []
     candidate_frame_ids: list[np.ndarray] = []
     candidate_frame_flags: list[np.ndarray] = []
+    candidate_gains: list[np.ndarray] = []
+    candidate_jfs: list[np.ndarray] = []
 
     present_positions = [
         pos
@@ -402,6 +404,10 @@ def process_task(task_index: int) -> dict[str, Any]:
         frame_id = task_index * 100000 + pos
         candidate_rows.append(block.astype(np.float32))
         candidate_labels.append(beneficial.astype(np.uint8))
+        candidate_gains.append(
+            (candidate_jf - p1_jf).astype(np.float32)
+        )
+        candidate_jfs.append(candidate_jf.astype(np.float32))
         candidate_frame_ids.append(
             np.full(len(records_array), frame_id, dtype=np.int64)
         )
@@ -507,12 +513,24 @@ def process_task(task_index: int) -> dict[str, Any]:
                 candidate_frame_flags, candidate_rows
             )]
         )
+        candidate_gains_array = np.concatenate(
+            candidate_gains
+        )
+        candidate_jfs_array = np.concatenate(
+            candidate_jfs
+        )
     else:
         candidate_rows_array = np.zeros((0, feature_count), dtype=np.float32)
         candidate_labels_array = np.zeros(0, dtype=np.uint8)
         candidate_frame_ids_array = np.zeros(0, dtype=np.int64)
         candidate_any_match_array = np.zeros(0, dtype=np.uint8)
         candidate_complete_array = np.zeros(0, dtype=np.uint8)
+        candidate_gains_array = np.zeros(
+            0, dtype=np.float32
+        )
+        candidate_jfs_array = np.zeros(
+            0, dtype=np.float32
+        )
 
     return {
         "task": task_index,
@@ -536,6 +554,8 @@ def process_task(task_index: int) -> dict[str, Any]:
         "candidate_frame_ids": candidate_frame_ids_array,
         "candidate_any_match": candidate_any_match_array,
         "candidate_complete": candidate_complete_array,
+        "candidate_gains": candidate_gains_array,
+        "candidate_jfs": candidate_jfs_array,
     }
 
 
@@ -762,11 +782,31 @@ def main() -> None:
     complete = np.concatenate(
         [row["candidate_complete"] for row in task_results], axis=0
     )
+    gains = np.concatenate(
+        [row["candidate_gains"] for row in task_results], axis=0
+    )
+    candidate_jfs = np.concatenate(
+        [row["candidate_jfs"] for row in task_results], axis=0
+    )
     folds_array = np.concatenate(
         [
             np.full(len(row["candidate_rows"]), row["fold"], dtype=np.int64)
             for row in task_results
         ]
+    )
+    task_ids = (frame_ids // 100000).astype(np.int64)
+    np.savez_compressed(
+        args.output_dir / "candidate_features.npz",
+        feature_names=np.asarray(FEATURES),
+        features=features.astype(np.float32),
+        labels=labels.astype(np.uint8),
+        frame_ids=frame_ids.astype(np.int64),
+        task_ids=task_ids,
+        folds=folds_array.astype(np.int64),
+        any_match=any_match.astype(np.uint8),
+        complete=complete.astype(np.uint8),
+        gains=gains.astype(np.float32),
+        candidate_jfs=candidate_jfs.astype(np.float32),
     )
 
     frame_meta_by_id: dict[int, dict[str, Any]] = {}

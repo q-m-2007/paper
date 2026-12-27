@@ -50,6 +50,11 @@ TILE_FRACS = (
     (0.0, 0.45, 0.55, 1.0),
     (0.45, 0.45, 1.0, 1.0),
 )
+TILE_FRACS_9 = tuple(
+    (x0, y0, min(1.0, x0 + 0.42), min(1.0, y0 + 0.42))
+    for y0 in (0.0, 0.29, 0.58)
+    for x0 in (0.0, 0.29, 0.58)
+)
 
 CLIP_SIZE = 8
 MAX_OBJECTS = 48
@@ -184,12 +189,13 @@ def validate_visible_gpu() -> str:
 def select_amg_centers(
     amg_generator,
     image: np.ndarray,
+    tile_fracs: tuple[tuple[float, float, float, float], ...],
     limit: int = AMG_SEEDS,
 ) -> tuple[list[list[float]], int]:
-    """Mirror the existing four-tile, small-target-first AMG selection."""
+    """Select small-target-first AMG centers from the fixed tile layout."""
     height, width = image.shape[:2]
     candidates = []
-    for x0f, y0f, x1f, y1f in TILE_FRACS:
+    for x0f, y0f, x1f, y1f in tile_fracs:
         x0 = int(round(x0f * width))
         y0 = int(round(y0f * height))
         x1 = int(round(x1f * width))
@@ -389,6 +395,11 @@ def main() -> None:
     )
     parser.add_argument("--shard-index", type=int, default=0)
     parser.add_argument("--shard-count", type=int, default=1)
+    parser.add_argument(
+        "--tile-layout",
+        choices=("4", "9"),
+        default="4",
+    )
     args = parser.parse_args()
 
     visible_gpu = validate_visible_gpu()
@@ -453,6 +464,7 @@ def main() -> None:
         os.environ.get("SAM3_TRIM_MEMORY", "0") == "1"
     )
     original_max_objects = getattr(predictor.model, "max_num_objects", None)
+    tile_fracs = TILE_FRACS if args.tile_layout == "4" else TILE_FRACS_9
 
     sam2_model = build_sam2(
         "sam2_hiera_b+.yaml",
@@ -555,7 +567,7 @@ def main() -> None:
                     clip_image_handle.convert("RGB")
                 )
             amg_centers, amg_raw_count = select_amg_centers(
-                amg_generator, clip_image
+                amg_generator, clip_image, tile_fracs
             )
             local_points, local_sources = make_seed_points(amg_centers)
             if not local_points:
@@ -766,7 +778,7 @@ def main() -> None:
                 AMG_POINTS_PER_SIDE, dtype=np.int32
             ),
             config_amg_tiles=np.asarray(
-                len(TILE_FRACS), dtype=np.int32
+                len(tile_fracs), dtype=np.int32
             ),
             config_grid_per_side=np.asarray(
                 GRID_PER_SIDE, dtype=np.int32
