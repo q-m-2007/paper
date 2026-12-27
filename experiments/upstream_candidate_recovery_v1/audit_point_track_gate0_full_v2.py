@@ -728,10 +728,14 @@ def audit_task(task_index: int) -> dict[str, Any]:
             if str(config_values["config_seed_mode"]) not in {
                 "mixed",
                 "pure_amg_grid",
+                "pure_amg_grid_clip_reseed",
+                "pure_amg_grid_clip_reseed_linked",
             }:
                 config_issues.append("invalid_seed_mode")
             if (
-                str(config_values["config_seed_mode"]) == "pure_amg_grid"
+                str(config_values["config_seed_mode"]).startswith(
+                    "pure_amg_grid"
+                )
                 and any(
                     source.startswith("p1_branch_")
                     for source in seed_sources
@@ -2155,7 +2159,13 @@ def main() -> None:
     parser.add_argument("--workers", type=int, default=12)
     parser.add_argument(
         "--expected-seed-mode",
-        choices=("auto", "mixed", "pure_amg_grid"),
+        choices=(
+            "auto",
+            "mixed",
+            "pure_amg_grid",
+            "pure_amg_grid_clip_reseed",
+            "pure_amg_grid_clip_reseed_linked",
+        ),
         default="auto",
     )
     parser.add_argument("--bootstrap-draws", type=int, default=1000)

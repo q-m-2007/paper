@@ -303,6 +303,15 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--track-dir", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument(
+        "--normalized-output-dir",
+        type=Path,
+        default=None,
+        help=(
+            "Optional legacy-audit view with obj_id replaced by "
+            "persistent_id and track-level arrays collapsed."
+        ),
+    )
     parser.add_argument("--task-indices", type=int, nargs="*")
     parser.add_argument("--shard-index", type=int, default=0)
     parser.add_argument("--shard-count", type=int, default=1)
@@ -310,6 +319,10 @@ def main() -> None:
     if not 0 <= args.shard_index < args.shard_count:
         raise ValueError("invalid shard")
     args.output_dir.mkdir(parents=True, exist_ok=True)
+    if args.normalized_output_dir is not None:
+        args.normalized_output_dir.mkdir(
+            parents=True, exist_ok=True
+        )
     task_indices = sorted(
         args.task_indices
         if args.task_indices
@@ -337,6 +350,53 @@ def main() -> None:
             / f"task_{task_index:04d}_linked.npz",
             **arrays,
         )
+        if args.normalized_output_dir is not None:
+            normalized = dict(arrays)
+            track_persistent = arrays[
+                "track_persistent_id"
+            ].astype(np.int64)
+            n_persistent = int(track_persistent.max()) + 1
+            first_track_by_pid = {}
+            for track_index, pid in enumerate(
+                track_persistent.tolist()
+            ):
+                first_track_by_pid.setdefault(
+                    int(pid), track_index
+                )
+            first_tracks = [
+                first_track_by_pid[pid]
+                for pid in range(n_persistent)
+            ]
+            normalized["tracklet_obj_id"] = arrays[
+                "obj_id"
+            ].astype(np.int32)
+            normalized["obj_id"] = arrays[
+                "persistent_id"
+            ].astype(np.int32)
+            for key in (
+                "seed_points",
+                "point_sources",
+                "track_clip_id",
+                "track_seed_frame_global",
+            ):
+                if key in arrays:
+                    normalized[key] = arrays[key][
+                        first_tracks
+                    ]
+            normalized["config_seed_mode"] = np.asarray(
+                "pure_amg_grid_clip_reseed_linked"
+            )
+            normalized[
+                "config_normalized_persistent_ids"
+            ] = np.asarray(True)
+            normalized[
+                "audit_persistent_track_count"
+            ] = np.asarray(n_persistent, dtype=np.int32)
+            np.savez_compressed(
+                args.normalized_output_dir
+                / f"task_{task_index:04d}_linked_normalized.npz",
+                **normalized,
+            )
         reports.append(report)
         print(
             json.dumps(
