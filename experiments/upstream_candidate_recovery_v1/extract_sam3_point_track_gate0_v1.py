@@ -211,10 +211,21 @@ def seed_points(
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--tasks", type=Path, default=DEFAULT_TASKS)
+    parser.add_argument(
+        "--video-root",
+        type=Path,
+        default=DATA_ROOT / "JPEGImages",
+    )
     parser.add_argument("--sam3-repo", type=Path, default=DEFAULT_SAM3_REPO)
     parser.add_argument("--checkpoint", type=Path, default=DEFAULT_CHECKPOINT)
     parser.add_argument("--out-dir", type=Path, required=True)
     parser.add_argument("--task-indices", type=int, nargs="*")
+    parser.add_argument(
+        "--skip-task-indices",
+        type=int,
+        nargs="*",
+        default=[],
+    )
     parser.add_argument("--shard-index", type=int, default=0)
     parser.add_argument("--shard-count", type=int, default=1)
     parser.add_argument("--max-objects", type=int, default=32)
@@ -236,10 +247,17 @@ def main() -> None:
             index
             for index, task in enumerate(tasks)
             if task.get("fold") in {1, 2, 3, 4}
+            and index not in set(args.skip_task_indices)
             and index % args.shard_count == args.shard_index
         ]
     install_legacy_import_shims(args.sam3_repo)
     sys.path.insert(0, str(args.sam3_repo))
+    if os.environ.get("SAM3_CPU_CONNECTED_COMPONENTS", "0") == "1":
+        from sam3.perflib import connected_components as cc_module
+
+        cc_module.connected_components = (
+            cc_module.connected_components_cpu
+        )
     from sam3.model_builder import build_sam3_video_predictor
 
     predictor = build_sam3_video_predictor(
@@ -254,8 +272,14 @@ def main() -> None:
     predictor.offload_video_to_cpu = True
     tracker = getattr(predictor.model, "tracker", None)
     if tracker is not None:
+        max_obj_ptrs = int(
+            os.environ.get("SAM3_MAX_OBJ_PTRS", "16")
+        )
+        tracker.max_obj_ptrs_in_encoder = max_obj_ptrs
         tracker.offload_output_to_cpu_for_eval = True
-        tracker.trim_past_non_cond_mem_for_eval = False
+        tracker.trim_past_non_cond_mem_for_eval = (
+            os.environ.get("SAM3_TRIM_MEMORY", "0") == "1"
+        )
     original_max_objects = getattr(
         predictor.model, "max_num_objects", None
     )
@@ -292,7 +316,7 @@ def main() -> None:
     for order, task_index in enumerate(selected_tasks, 1):
         task = tasks[task_index]
         video = str(task["video"])
-        video_path = DATA_ROOT / "JPEGImages" / video
+        video_path = args.video_root / video
         output_path = args.out_dir / (
             f"task_{task_index:04d}_sam3_points.npz"
         )

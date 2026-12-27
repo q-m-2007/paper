@@ -1,0 +1,35 @@
+{
+  "prefix_frames": 8,
+  "tasks": [
+    {
+      "task": 3,
+      "prefix_frames": 8,
+      "full_records_total": 3173,
+      "full_records_in_prefix": 318,
+      "prefix_records": 318,
+      "common_keys": 318,
+      "missing_in_prefix": 0,
+      "extra_in_prefix": 0,
+      "key_match": true,
+      "mask_exact_records": 318,
+      "mask_exact_rate": 1.0,
+      "mask_pixel_diff": 0,
+      "mask_pixel_union": 61418,
+      "mask_pixel_mismatch_rate": 0.0,
+      "obj_ptr_mae": 0.0,
+      "obj_ptr_max_abs": 0.0,
+      "obj_ptr_min_cosine": 0.9999998807907104,
+      "object_score_logit_mae": 0.0,
+      "seed_points_equal": true,
+      "point_sources_equal": true,
+      "full_sha256": "fa7b94e141fedb046881b7c09580e5a26715bbaed61e8d95bbf7768884fc8415",
+      "prefix_sha256": "b19a3337f3401bac3bb8694e0b9752abf55f96417ae0d96255e711cdece81340"
+    }
+  ],
+  "all_keys_match": true,
+  "all_seeds_equal": true,
+  "all_sources_equal": true,
+  "records_compared": 318,
+  "mask_exact_rate": 1.0,
+  "max_obj_ptr_abs": 0.0
+}

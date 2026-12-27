@@ -1,0 +1,179 @@
+{
+  "tracks": {
+    "tasks": 409,
+    "source_mode": "non_p1",
+    "missing_files": 0,
+    "gt_present_frames": 17950,
+    "gt_empty_frames": 4215,
+    "frame_oracle_coverage_micro": 0.5152089136490251,
+    "frame_oracle_coverage_task_macro": 0.485603775892232,
+    "instance_coverage_macro": 0.5343761772118316,
+    "tasks_any_positive_track": 168,
+    "competitive_tasks": 168,
+    "mean_best_fixed_track_jf_complete_present": 39.8993988898881,
+    "mean_fixed_track_set_jf_full": 55.967803367489914,
+    "gt_empty_fp_frames": 4187,
+    "gt_empty_fp_rate": 0.9933570581257414,
+    "positive_track_fragments_mean": 0.46875,
+    "positive_track_switches_mean": 0.34375,
+    "positive_track_birth_delay_mean": 0.0
+  },
+  "integrity": {
+    "shape_ok": true,
+    "frame_range_ok": true,
+    "frame_order_ok": true,
+    "duplicate_keys": 0,
+    "records": 720692,
+    "ptr_finite_nonzero_rate": 1.0,
+    "maskmem_finite_nonzero_rate": 1.0,
+    "score_unique_values": [
+      1.0
+    ],
+    "manifest_sha256": "10c9cde5a6efc22cca6b3b62e458a116ba7bc6a2f5f5e6cd9d81f508a423262e",
+    "seed_source_totals": {
+      "grid": 3408,
+      "p1_branch_0": 368,
+      "p1_branch_2": 36,
+      "p1_branch_3": 44,
+      "sam2_amg": 12455
+    }
+  },
+  "jf_task_macro": {
+    "p1_jf": 60.09645368473129,
+    "best_track_jf": 48.08080240636559,
+    "union_jf": 14.905791968205314,
+    "old_pool_oracle": 74.23587172999278,
+    "new_pool_oracle_no_empty": 72.67952402653644,
+    "joint_pool_oracle_no_empty": 79.02433197565014,
+    "new_pool_oracle_with_empty": 82.28698263018595,
+    "joint_pool_oracle_with_empty": 88.63179057929963
+  },
+  "jf_delta_vs_p1": {
+    "best_track_jf": -12.015651278365695,
+    "union_jf": -45.19066171652597,
+    "old_pool_oracle": 14.139418045261493,
+    "new_pool_oracle_no_empty": 12.583070341805154,
+    "joint_pool_oracle_no_empty": 18.927878290918855,
+    "new_pool_oracle_with_empty": 22.19052894545466,
+    "joint_pool_oracle_with_empty": 28.535336894568346
+  },
+  "bootstrap_ci": {
+    "frame_oracle_coverage": [
+      0.4437169140401952,
+      0.5274714640798682
+    ],
+    "instance_oracle_coverage": [
+      0.4644431702191642,
+      0.5448488771127508
+    ],
+    "old_pool_oracle": [
+      12.396475811569701,
+      16.056020547693766
+    ],
+    "new_pool_oracle_no_empty": [
+      10.463951070453163,
+      14.646623432925347
+    ],
+    "joint_pool_oracle_no_empty": [
+      16.63434771879819,
+      21.314476854326557
+    ],
+    "new_pool_oracle_with_empty": [
+      19.334927585554304,
+      24.762506521814483
+    ],
+    "joint_pool_oracle_with_empty": [
+      25.491787916077,
+      31.47991998141683
+    ]
+  },
+  "by_fold": {
+    "1": {
+      "tasks": 113,
+      "coverage": 0.46178637723981636,
+      "instance_coverage": 0.4787305538782632,
+      "jf_task_macro": {
+        "p1_jf": 59.78210851863065,
+        "old_pool_oracle": 75.4675739500424,
+        "new_pool_oracle_no_empty": 72.06463470997282,
+        "joint_pool_oracle_no_empty": 79.41392089732726,
+        "new_pool_oracle_with_empty": 80.564546331696,
+        "joint_pool_oracle_with_empty": 87.91383251905042
+      },
+      "jf_delta_vs_p1": {
+        "old_pool_oracle": 15.685465431411743,
+        "new_pool_oracle_no_empty": 12.282526191342171,
+        "joint_pool_oracle_no_empty": 19.63181237869661,
+        "new_pool_oracle_with_empty": 20.782437813065343,
+        "joint_pool_oracle_with_empty": 28.131724000419766
+      }
+    },
+    "2": {
+      "tasks": 92,
+      "coverage": 0.5429221286681285,
+      "instance_coverage": 0.5488660633428497,
+      "jf_task_macro": {
+        "p1_jf": 58.58436382200593,
+        "old_pool_oracle": 73.68171162458628,
+        "new_pool_oracle_no_empty": 73.77516983661044,
+        "joint_pool_oracle_no_empty": 79.98895098180405,
+        "new_pool_oracle_with_empty": 83.37154938684289,
+        "joint_pool_oracle_with_empty": 89.58533053203651
+      },
+      "jf_delta_vs_p1": {
+        "old_pool_oracle": 15.097347802580352,
+        "new_pool_oracle_no_empty": 15.190806014604512,
+        "joint_pool_oracle_no_empty": 21.40458715979812,
+        "new_pool_oracle_with_empty": 24.787185564836953,
+        "joint_pool_oracle_with_empty": 31.000966710030575
+      }
+    },
+    "3": {
+      "tasks": 100,
+      "coverage": 0.4626259488662582,
+      "instance_coverage": 0.4957911406040306,
+      "jf_task_macro": {
+        "p1_jf": 60.72662468340311,
+        "old_pool_oracle": 74.52542266744246,
+        "new_pool_oracle_no_empty": 72.72450809217356,
+        "joint_pool_oracle_no_empty": 78.83798493098445,
+        "new_pool_oracle_with_empty": 83.05730714587547,
+        "joint_pool_oracle_with_empty": 89.17078398468637
+      },
+      "jf_delta_vs_p1": {
+        "old_pool_oracle": 13.798797984039346,
+        "new_pool_oracle_no_empty": 11.997883408770456,
+        "joint_pool_oracle_no_empty": 18.111360247581338,
+        "new_pool_oracle_with_empty": 22.33068246247236,
+        "joint_pool_oracle_with_empty": 28.444159301283257
+      }
+    },
+    "4": {
+      "tasks": 104,
+      "coverage": 0.48287166334355763,
+      "instance_coverage": 0.5082415168863812,
+      "jf_task_macro": {
+        "p1_jf": 61.169686100817074,
+        "old_pool_oracle": 73.10938408659686,
+        "new_pool_oracle_no_empty": 72.33514586962458,
+        "joint_pool_oracle_no_empty": 77.9268916655626,
+        "new_pool_oracle_with_empty": 82.45835482776255,
+        "joint_pool_oracle_with_empty": 88.05010062370057
+      },
+      "jf_delta_vs_p1": {
+        "old_pool_oracle": 11.939697985779787,
+        "new_pool_oracle_no_empty": 11.165459768807509,
+        "joint_pool_oracle_no_empty": 16.75720556474552,
+        "new_pool_oracle_with_empty": 21.288668726945474,
+        "joint_pool_oracle_with_empty": 26.8804145228835
+      }
+    }
+  },
+  "exceptions": {
+    "task137_max_objects": 32,
+    "task187_max_objects": 16,
+    "task217_cpu_connected_components": true,
+    "task412_max_objects": 28
+  },
+  "old_pool_reference": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/clip_set_selector_v2/dot_cpu_audit_20261227_1921/per_frame.csv"
+}
