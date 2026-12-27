@@ -1,0 +1,71 @@
+{
+  "8": {
+    "N": 8,
+    "full_prefix_records": 277,
+    "prefix_records": 277,
+    "order_equal": true,
+    "duplicates_full": 0,
+    "duplicates_prefix": 0,
+    "record_arrays_equal": {
+      "packed_masks": true,
+      "obj_id": true,
+      "clip_id": true,
+      "seed_frame_global": true,
+      "score": true,
+      "obj_ptr": true,
+      "maskmem_mean": true,
+      "object_score_logit": true
+    },
+    "track_arrays_equal": {
+      "seed_points": true,
+      "point_sources": true
+    },
+    "future_violations": 0
+  },
+  "16": {
+    "N": 16,
+    "full_prefix_records": 568,
+    "prefix_records": 568,
+    "order_equal": true,
+    "duplicates_full": 0,
+    "duplicates_prefix": 0,
+    "record_arrays_equal": {
+      "packed_masks": true,
+      "obj_id": true,
+      "clip_id": true,
+      "seed_frame_global": true,
+      "score": true,
+      "obj_ptr": true,
+      "maskmem_mean": true,
+      "object_score_logit": true
+    },
+    "track_arrays_equal": {
+      "seed_points": true,
+      "point_sources": true
+    },
+    "future_violations": 0
+  },
+  "24": {
+    "N": 24,
+    "full_prefix_records": 864,
+    "prefix_records": 864,
+    "order_equal": true,
+    "duplicates_full": 0,
+    "duplicates_prefix": 0,
+    "record_arrays_equal": {
+      "packed_masks": true,
+      "obj_id": true,
+      "clip_id": true,
+      "seed_frame_global": true,
+      "score": true,
+      "obj_ptr": true,
+      "maskmem_mean": true,
+      "object_score_logit": true
+    },
+    "track_arrays_equal": {
+      "seed_points": true,
+      "point_sources": true
+    },
+    "future_violations": 0
+  }
+}

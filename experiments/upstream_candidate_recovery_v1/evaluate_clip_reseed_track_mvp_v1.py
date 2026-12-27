@@ -112,19 +112,28 @@ def decode_gt_instances(
     return slots, masks
 
 
-def naive_union48(
+def static_priority_union(
     static_masks: list[np.ndarray],
     reseed_masks: list[np.ndarray],
+    limit: int | None,
 ) -> list[np.ndarray]:
-    return (static_masks + reseed_masks)[:48]
+    kept = list(static_masks)
+    if limit is not None:
+        kept = kept[:limit]
+    for mask in reseed_masks:
+        if limit is not None and len(kept) >= limit:
+            break
+        if any(iou(mask, old) >= 0.80 for old in kept):
+            continue
+        kept.append(mask)
+    return kept
 
 
 def oracle_cap48(
     targets: list[np.ndarray],
-    static_masks: list[np.ndarray],
-    reseed_masks: list[np.ndarray],
+    union_masks: list[np.ndarray],
 ) -> list[np.ndarray]:
-    masks = static_masks + reseed_masks
+    masks = union_masks
     if len(masks) <= 48:
         return masks
     compat = np.zeros(
@@ -255,13 +264,15 @@ def main() -> None:
             )
             static_frame = static_by_pos.get(pos, [])
             reseed_frame = reseed_by_pos.get(pos, [])
-            naive_frame = naive_union48(
-                static_frame, reseed_frame
+            naive_frame = static_priority_union(
+                static_frame, reseed_frame, 48
+            )
+            uncapped_frame = static_priority_union(
+                static_frame, reseed_frame, None
             )
             oracle_frame = oracle_cap48(
-                targets, static_frame, reseed_frame
+                targets, uncapped_frame
             )
-            uncapped_frame = static_frame + reseed_frame
             arm_masks = {
                 "static": static_frame,
                 "reseed": reseed_frame,
@@ -388,23 +399,23 @@ def main() -> None:
             "recall_p90": quantile(recall_values, 0.90),
         }
     empty_rows = [row for row in rows if not row["gt_present"]]
+    nonempty_keys = {
+        "static": "static_nonempty",
+        "reseed": "reseed_nonempty",
+        "naive_union48": "naive_union_nonempty",
+    }
     empty_cost = {
         arm: float(
             np.mean(
                 [
-                    row[f"{arm}_nonempty"]
-                    if f"{arm}_nonempty" in row
-                    else len(
-                        row["arms"][arm]["matched_slots"]
-                    )
-                    > 0
+                    bool(row[key])
                     for row in empty_rows
                 ]
             )
         )
         if empty_rows
         else None
-        for arm in ("static", "reseed", "naive_union48")
+        for arm, key in nonempty_keys.items()
     }
     bucket_summary = {}
     for bucket in sorted(

@@ -396,16 +396,14 @@ def main() -> None:
                 reseed_raw, scores, areas, limit=48
             )
             static_cap = static_by_pos.get(pos, [])[:48]
-            union_raw = dedup_masks(
-                static_cap + reseed_cap,
-                [1.0] * len(static_cap)
-                + [1.0] * len(reseed_cap),
-                [float(m.mean()) for m in static_cap + reseed_cap],
-                limit=None,
-            )
+            union_raw = list(static_cap)
+            for mask in reseed_cap:
+                if any(iou(mask, old) >= 0.80 for old in union_raw):
+                    continue
+                union_raw.append(mask)
             oracle48 = oracle_cap(union_raw, targets, 48)
             # naive budget-matched candidate order: static first, then reseed
-            naive48 = (static_cap + reseed_cap)[:48]
+            naive48 = union_raw[:48]
             arms = {
                 "static": static_cap,
                 "reseed48": reseed_cap,

@@ -54,7 +54,7 @@ Enriched 子集静态召回从 15.44% 提升到同预算联合 32.41%；随机�
 全量 population estimate，但足以支持继续测试完整的 clip-local 因果补种
 跟踪器，而不是直接训练 G1 选择器。
 
-## 当前执行
+## 48 任务 clip-local tracker 结果
 
 已实现 `extract_sam3_clip_reseed_gate0_v1.py`：每 task 按 `[0:8],[8:16],...`
 切分；每个 clip 首帧重新运行冻结 AMG+grid，创建只含该 clip 帧的独立
@@ -62,7 +62,32 @@ SAM3 session，只向前传播，`max_obj_ptrs=8`，输出跨 clip 唯一 trackl
 ID 和完整 config/audit 字段。单任务 task3 smoke test 成功：11 clips、
 446 seed tracklets、3,290 records、`future_clip_violations=0`。
 
-48 任务完整 clip-local 补种跟踪器 MVP 正在 GPU1–3 运行。完成后将在同一
-48 任务全集逐帧比较静态池、补种 tracklet、同预算联合，并按失败桶统计
-恢复率；显著且非 GT-Oracle 的提升才进入全 409 扩展。
+48/48 任务共 3,205 帧、4,200 个 GT instance-frame，完成逐帧比较：
+
+| Arm | 匹配/4200 | instance recall micro |
+|---|---:|---:|
+| 静态 pure 池 | 1,348 | 32.10% |
+| clip-reseed-only | 2,268 | 54.00% |
+| static-priority union48 | 2,467 | 58.74% |
+| GT-greedy union48 | 2,540 | 60.48% |
+
+static-priority union48 的任务均值提升 `+23.27pp`，95% video bootstrap
+CI `[+16.06,+31.07]pp`，32 胜 / 0 负 / 16 平，四折分别
+`+26.25 / +31.72 / +29.45 / +20.04pp`。失败桶恢复率：
+
+- late-birth normal `78.10%`，late-birth small `31.03%`；
+- frame0 miss normal `42.00%`，small `30.00%`；
+- post-match drift normal `78.83%`，small `31.47%`。
+
+GT-empty 帧中 static、reseed、union 的候选非空率均为 100%；EMPTY 仍需
+独立因果存在性判断，不能把候选存在当作预测非空。
+
+Task5 的 8/16/24 帧前缀因果对齐分别比较 `277/568/864` 条记录，
+mask、ID、clip、seed、score、obj_ptr、maskmem、logit、顺序及 track 级
+seed/source 全部逐数组一致，`future_clip_violations=0`。
+
+全部升级线通过后，**409 集严格 K8 clip-reseed 全量候选提取已启动到
+`clip_reseed_track_full409_v1`**。clip-reseed 保持每帧最多 48 候选，
+但由于每个 clip 重跑 AMG/session，计算量高于静态池，必须作为高成本臂
+单独披露，不能称为同计算预算。
 

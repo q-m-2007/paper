@@ -381,6 +381,12 @@ def main() -> None:
         nargs="*",
         default=[],
     )
+    parser.add_argument(
+        "--max-frames",
+        type=int,
+        default=0,
+        help="Causal prefix audit only: truncate each video to this prefix.",
+    )
     parser.add_argument("--shard-index", type=int, default=0)
     parser.add_argument("--shard-count", type=int, default=1)
     args = parser.parse_args()
@@ -475,6 +481,9 @@ def main() -> None:
                 f"task {task_index}: task frames={n_frames} but "
                 f"meta has {len(frame_names)}"
             )
+        if args.max_frames > 0:
+            n_frames = min(n_frames, int(args.max_frames))
+            frame_names = frame_names[:n_frames]
         if not frame_names:
             raise RuntimeError(f"task {task_index}: no frames")
 
