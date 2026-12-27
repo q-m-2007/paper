@@ -21,8 +21,12 @@ from pycocotools import mask as coco_mask
 cv2.setNumThreads(1)
 DOC = Path("/mnt/data0/qiaomai/Documents")
 ROOT = DOC / "reports/upstream_candidate_recovery_v1"
-DEFAULT_TRACK_DIR = ROOT / "point_track_gate0_folds1to4_v1"
-DEFAULT_OUTPUT = ROOT / "point_track_gate0_full_audit_v1"
+DEFAULT_TRACK_DIR = (
+    ROOT / "point_track_gate0_k8_folds1to4_v1"
+)
+DEFAULT_OUTPUT = (
+    ROOT / "point_track_gate0_k8_full_audit_v1"
+)
 TASKS = DOC / "reports/p1_rgle_v11/out/d17_baseline/tasks.json"
 FROZEN = (
     DOC
@@ -1052,10 +1056,32 @@ def main() -> None:
         },
         "by_fold": by_fold,
         "exceptions": {
-            "task137_max_objects": 32,
-            "task187_max_objects": 16,
-            "task217_cpu_connected_components": True,
-            "task412_max_objects": 28,
+            "task137": {
+                "max_objects": 32,
+                "amg_seeds": 32,
+                "grid_per_side": 3,
+                "trim_memory": True,
+            },
+            "task187": {
+                "max_objects": 16,
+                "amg_seeds": 12,
+                "grid_per_side": 3,
+                "cpu_connected_components": True,
+                "trim_memory": True,
+            },
+            "task217": {
+                "max_objects": 48,
+                "amg_seeds": 32,
+                "grid_per_side": 3,
+                "cpu_connected_components": True,
+            },
+            "task412": {
+                "max_objects": 28,
+                "amg_seeds": 28,
+                "grid_per_side": 3,
+                "trim_memory": True,
+                "expandable_segments": True,
+            },
         },
         "old_pool_reference": str(OLD_AUDIT / "per_frame.csv"),
     }

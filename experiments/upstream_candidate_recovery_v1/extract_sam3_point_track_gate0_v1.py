@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import importlib.util
 import json
 import os
@@ -153,34 +154,36 @@ def seed_points(
     max_objects: int,
     amg_points: list[list[float]] | None = None,
     amg_limit: int = 0,
+    include_p1: bool = True,
 ) -> tuple[list[list[float]], list[str]]:
     points = []
     sources = []
-    full = np.load(task["full_path"], allow_pickle=False)
-    masks = unpack96(full["masks"][0])
-    del full
-    for branch in range(masks.shape[0]):
-        mask = masks[branch]
-        if not mask.any():
-            continue
-        distance = cv2.distanceTransform(
-            mask.astype(np.uint8), cv2.DIST_L2, 5
-        )
-        y, x = np.unravel_index(
-            int(np.argmax(distance)), distance.shape
-        )
-        point = [
-            float((x + 0.5) / 96.0),
-            float((y + 0.5) / 96.0),
-        ]
-        if all(
-            (point[0] - existing[0]) ** 2
-            + (point[1] - existing[1]) ** 2
-            > 0.01 ** 2
-            for existing in points
-        ):
-            points.append(point)
-            sources.append(f"p1_branch_{branch}")
+    if include_p1:
+        full = np.load(task["full_path"], allow_pickle=False)
+        masks = unpack96(full["masks"][0])
+        del full
+        for branch in range(masks.shape[0]):
+            mask = masks[branch]
+            if not mask.any():
+                continue
+            distance = cv2.distanceTransform(
+                mask.astype(np.uint8), cv2.DIST_L2, 5
+            )
+            y, x = np.unravel_index(
+                int(np.argmax(distance)), distance.shape
+            )
+            point = [
+                float((x + 0.5) / 96.0),
+                float((y + 0.5) / 96.0),
+            ]
+            if all(
+                (point[0] - existing[0]) ** 2
+                + (point[1] - existing[1]) ** 2
+                > 0.01 ** 2
+                for existing in points
+            ):
+                points.append(point)
+                sources.append(f"p1_branch_{branch}")
 
     if amg_points:
         for point in amg_points[:amg_limit]:
@@ -232,12 +235,20 @@ def main() -> None:
     parser.add_argument("--grid-per-side", type=int, default=5)
     parser.add_argument("--amg-seeds", type=int, default=0)
     parser.add_argument(
+        "--seed-mode",
+        choices=("mixed", "pure_amg_grid"),
+        default="mixed",
+    )
+    parser.add_argument(
         "--sam2-weights", type=Path, default=DEFAULT_SAM2_WEIGHTS
     )
     args = parser.parse_args()
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA required")
     torch.cuda.set_device(0)
+    script_sha256 = hashlib.sha256(
+        Path(__file__).read_bytes()
+    ).hexdigest()
     args.out_dir.mkdir(parents=True, exist_ok=True)
     tasks = json.loads(args.tasks.read_text())
     if args.task_indices:
@@ -421,6 +432,7 @@ def main() -> None:
             args.max_objects,
             amg_points,
             args.amg_seeds,
+            include_p1=args.seed_mode == "mixed",
         )
         session_id = f"point_gate0_{uuid.uuid4().hex}"
         started_session = False
@@ -431,6 +443,9 @@ def main() -> None:
         obj_ptrs = []
         maskmem_means = []
         object_score_logits = []
+        emitted_records = 0
+        missing_mask_frame_events = 0
+        missing_token_events = 0
         try:
             predictor.handle_request(
                 dict(
@@ -466,6 +481,7 @@ def main() -> None:
                 masks = outputs.get("out_binary_masks")
                 scores = outputs.get("out_probs")
                 if masks is None or len(ids) == 0:
+                    missing_mask_frame_events += 1
                     continue
                 state = predictor._get_session(session_id)["state"]
                 tokens = current_object_tokens(state, frame_idx)
@@ -477,6 +493,7 @@ def main() -> None:
                     int(value)
                     for value in np.asarray(ids).reshape(-1).tolist()
                 ]
+                emitted_records += len(ids)
                 if scores is None:
                     scores = [float("nan")] * len(ids)
                 else:
@@ -487,6 +504,7 @@ def main() -> None:
                 for index, obj_id in enumerate(ids):
                     token = tokens.get(obj_id)
                     if token is None:
+                        missing_token_events += 1
                         continue
                     mask96 = mask_to_96(masks[index])
                     memory = token["maskmem_mean"]
@@ -540,6 +558,54 @@ def main() -> None:
             seed_points=np.asarray(points, dtype=np.float32),
             point_sources=np.asarray(point_sources),
             task=np.asarray(task_index, dtype=np.int32),
+            config_seed_mode=np.asarray(args.seed_mode),
+            config_max_objects=np.asarray(
+                args.max_objects, dtype=np.int32
+            ),
+            config_grid_per_side=np.asarray(
+                args.grid_per_side, dtype=np.int32
+            ),
+            config_amg_seeds=np.asarray(
+                args.amg_seeds, dtype=np.int32
+            ),
+            config_max_obj_ptrs=np.asarray(
+                tracker.max_obj_ptrs_in_encoder
+                if tracker is not None
+                else -1,
+                dtype=np.int32,
+            ),
+            config_cuda_visible_devices=np.asarray(
+                os.environ.get("CUDA_VISIBLE_DEVICES", "")
+            ),
+            config_cpu_connected_components=np.asarray(
+                os.environ.get(
+                    "SAM3_CPU_CONNECTED_COMPONENTS", "0"
+                )
+                == "1"
+            ),
+            config_trim_memory=np.asarray(
+                os.environ.get("SAM3_TRIM_MEMORY", "0")
+                == "1"
+            ),
+            config_expandable_segments=np.asarray(
+                "expandable_segments:True"
+                in os.environ.get(
+                    "PYTORCH_CUDA_ALLOC_CONF", ""
+                )
+            ),
+            config_script_sha256=np.asarray(script_sha256),
+            audit_emitted_records=np.asarray(
+                emitted_records, dtype=np.int64
+            ),
+            audit_saved_records=np.asarray(
+                len(frame_positions), dtype=np.int64
+            ),
+            audit_missing_mask_frame_events=np.asarray(
+                missing_mask_frame_events, dtype=np.int64
+            ),
+            audit_missing_token_events=np.asarray(
+                missing_token_events, dtype=np.int64
+            ),
         )
         os.replace(tmp_path, output_path)
         print(
