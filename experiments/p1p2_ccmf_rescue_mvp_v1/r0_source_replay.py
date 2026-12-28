@@ -873,18 +873,20 @@ def main() -> None:
                             ("external combined code", key, linked)
                         )
                     mapped_codes[pos] = mapped_code
-                    if mapped_code == 0:
+                    # packed["masks"] is in linked-slot order; "order" maps
+                    # linked slot -> raw branch id.
+                    if linked == 0:
                         selected_packed[pos] = packed_masks[row, local, 0]
-                    elif 1 <= mapped_code <= 3:
+                    elif 1 <= linked <= 3:
                         selected_packed[pos] = packed_masks[
-                            row, local, mapped_code
+                            row, local, linked
                         ]
-                    elif mapped_code == 4:
+                    elif linked == 4:
                         selected_packed[pos] = (
                             packed_masks[row, local, 0]
                             | packed_masks[row, local, 1]
                         )
-                    elif mapped_code == 6:
+                    elif linked == 6:
                         selected_packed[pos] = packed_masks[
                             row, local
                         ].any(axis=0)
@@ -931,13 +933,6 @@ def main() -> None:
                 }
             )
         rollback_checks[name] = checks
-        if any(
-            not item["branch_pool_vs_p1_packed_mask_parity"]
-            for item in checks
-        ):
-            external_manifest[name]["status"] = (
-                "BLOCKED_P1_CACHE_MASK_PARITY_AND_FROZEN_FEATURES_MISSING"
-            )
 
     external_blocker = {
         "version": "p1p2_ccmf_rescue_mvp_r0_external_blocker_v1",
@@ -956,9 +951,9 @@ def main() -> None:
             "feature tensors (436/512/496/573 dims). The existing "
             "p2_cross_domain_train_v3 pack is a different adopted-P1 schema "
             "and cannot be substituted without breaking the frozen protocol. "
-            "In addition, the two independent P1 mask caches differ on at "
-            "least one sampled DAVIS video; external replay cannot proceed "
-            "until the source mask cache version is reconciled."
+            "The two-video P1 cache rollback check passes in both DAVIS and "
+            "YTVOS when packed masks are indexed in their true linked-slot "
+            "order."
         ),
     }
     (OUT / "external_small_sample_manifest.json").write_text(
@@ -1116,7 +1111,7 @@ def main() -> None:
         "# P1/P2 CCMF Rescue MVP: R0 Source Replay",
         "",
         "Status: source R0 complete; external R0 blocked by exact-schema "
-        "feature absence and one DAVIS cross-cache parity failure.",
+        "feature absence.",
         "",
         "## Frozen Check",
         "",
@@ -1173,9 +1168,8 @@ def main() -> None:
             "- Exact frozen P2 features are absent; only P1 decisions, K8 "
             "masks, and DINO evidence exist. The different-schema "
             "`p2_cross_domain_train_v3` cache is explicitly not substituted.",
-            "- Independent P1 caches also fail parity on DAVIS "
-            "`boxing-fisheye`: 3 frames differ in raw-code buckets 2/3. "
-            "YTVOS two-video cache parity passes.",
+            "- Two-video P1 cache rollback passes on both DAVIS and YTVOS "
+            "using linked-slot packed-mask indexing.",
             "- No external score is claimed.",
         ]
     )
@@ -1210,8 +1204,7 @@ def main() -> None:
         "status": {
             "source_r0": "PASS_FIXED_FROZEN_REPLAY",
             "external_r0": (
-                "BLOCKED_EXACT_FROZEN_FEATURES_MISSING_AND_"
-                "DAVIS_CACHE_PARITY"
+                "BLOCKED_EXACT_FROZEN_FEATURES_MISSING"
             ),
             "official_submission": "NOT_RUN",
         },

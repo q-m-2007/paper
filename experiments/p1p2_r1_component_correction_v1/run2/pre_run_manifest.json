@@ -1,0 +1,121 @@
+{
+  "experiment_id": "p1p2_r1_pixel_correction_mvp_v1",
+  "scope": "single fixed small-sample OOF validation of the pixel-correction value objective; no threshold or epoch scan",
+  "command": "/mnt/data0/qiaomai/Documents/envs/samwise/bin/python /mnt/data0/qiaomai/Documents/reports/p1p2_r1_component_correction_v1_run2/train_pixel_correction_mvp_v1.py",
+  "script_path": "/mnt/data0/qiaomai/Documents/reports/p1p2_r1_component_correction_v1_run2/train_pixel_correction_mvp_v1.py",
+  "script_sha256": "96ac541603fb7f26d5f3192081271a9c1b5754f342673e061558d1ba051b248c",
+  "feature_dim": 496,
+  "sample": {
+    "r0_excluded_tasks": 56,
+    "r1_train_tasks": 260,
+    "r1_fold_counts": {
+      "0": 52,
+      "1": 52,
+      "2": 52,
+      "3": 52,
+      "4": 52
+    },
+    "fresh32_tasks": 32,
+    "fresh32_fold_counts": {
+      "0": 5,
+      "1": 5,
+      "2": 8,
+      "3": 5,
+      "4": 9
+    },
+    "fresh32_video_overlap_with_train": 0
+  },
+  "frozen_assets": {
+    "manifest": "/mnt/data0/qiaomai/Documents/reports/p1p2_ccmf_rescue_mvp_v1/frozen_assets.json",
+    "sha256": "3f3ba48c8127437c0333bb09339609ce3b44af44c8bee14aa4f30df6bc1bbe03",
+    "thresholds": {
+      "empty_enter_absent_score": 0.4519179178628365,
+      "empty_exit_absent_score": 0.3163425425039853,
+      "a_gate": 0.7496240210807781,
+      "ccmf_pred_jf": 1.0
+    },
+    "models_verified": [
+      "a_et_20261218",
+      "a_et_20261219",
+      "a_et_20261220",
+      "a_u2_clip_hgb",
+      "ccmf_v3",
+      "ccmf_v5",
+      "empty"
+    ]
+  },
+  "inputs": {
+    "candidate_dataset": "/mnt/data0/qiaomai/Documents/reports/p2_identity_metric_v1/ccmf_candidate_dataset_v1/train529.npz",
+    "candidate_reconstruction_audit": "/mnt/data0/qiaomai/Documents/reports/p1p2_r1_component_correction_v1/candidate_reconstruction_audit.json",
+    "feature_records": "/mnt/data0/qiaomai/Documents/reports/p2_identity_metric_v1/k8_always_train529_v1/features_combined/train_combined_records.json",
+    "exact96_labels": "/mnt/data0/qiaomai/Documents/reports/p2_identity_metric_v1/k8_always_train529_v1/exact96_labels/exact96_jf.npz",
+    "frozen_v3_scores": "/mnt/data0/qiaomai/Documents/reports/p2_identity_metric_v1/ccmf_component_quality_oof_v3_clean/train_oof_candidate_scores.npz",
+    "frozen_v5_scores": "/mnt/data0/qiaomai/Documents/reports/p2_identity_metric_v1/ccmf_component_quality_oof_v5_clip/train_oof_candidate_scores.npz"
+  },
+  "model": {
+    "old_matched_targets": [
+      "delta_jf",
+      "delta_j",
+      "delta_f"
+    ],
+    "value_matched_targets": [
+      "tp_plus_ratio",
+      "fp_plus_ratio",
+      "tp_minus_ratio",
+      "fp_minus_ratio"
+    ],
+    "shared_a_targets": [
+      "gt_present",
+      "gt_present_and_candidate_j_ge_0p5"
+    ],
+    "hgb": {
+      "max_iter": 200,
+      "learning_rate": 0.03,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 80,
+      "l2_regularization": 50.0,
+      "max_features": 0.5,
+      "max_bins": 64,
+      "early_stopping": false,
+      "loss": "squared_error"
+    },
+    "hgb_classifier": {
+      "max_iter": 200,
+      "learning_rate": 0.03,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 80,
+      "l2_regularization": 50.0,
+      "max_features": 0.5,
+      "max_bins": 64,
+      "early_stopping": false,
+      "loss": "log_loss"
+    },
+    "fixed_action_threshold": 0.0,
+    "frozen_ccmf_threshold": 1.0,
+    "frozen_ccmf_threshold_inclusive": true,
+    "matched_action_threshold_inclusive": false,
+    "frozen_a_threshold": 0.7496240210807781,
+    "explicit_a_present_threshold": 0.5,
+    "explicit_a_iou_ge_0p5_threshold": 0.5,
+    "frozen_clear_enter": 0.4519179178628365,
+    "frozen_clear_exit": 0.3163425425039853
+  },
+  "resource_policy": {
+    "device": "CPU",
+    "gpu0": "untouched",
+    "thread_environment": {
+      "OMP_NUM_THREADS": "4",
+      "OPENBLAS_NUM_THREADS": "4",
+      "MKL_NUM_THREADS": "4",
+      "NUMEXPR_NUM_THREADS": "4",
+      "VECLIB_MAXIMUM_THREADS": "4",
+      "BLIS_NUM_THREADS": "4"
+    },
+    "one_shot_lock": "/mnt/data0/qiaomai/Documents/reports/p1p2_r1_component_correction_v1_run2/.r1_run.lock"
+  },
+  "visibility": {
+    "fit_gt_tasks": 260,
+    "sealed_splits_read": [],
+    "online_gt_or_future_inputs": false
+  }
+}

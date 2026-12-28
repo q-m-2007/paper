@@ -9,7 +9,7 @@
   },
   "datasets": {
     "davis": {
-      "status": "BLOCKED_P1_CACHE_MASK_PARITY_AND_FROZEN_FEATURES_MISSING",
+      "status": "BLOCKED_EXACT_FROZEN_FEATURES_MISSING",
       "selection_rule": "all train-split tasks for first 30 unique videos by sha256('p1p2-r0-external-v1|dataset|video')",
       "available_train_tasks": 123,
       "available_train_videos": 24,
@@ -1307,12 +1307,9 @@
         },
         "all_frames_covered": true,
         "raw_order_parity": true,
-        "branch_pool_vs_p1_packed_mask_parity": false,
-        "mask_diff_frames": 3,
-        "mask_diff_raw_codes": {
-          "2": 1,
-          "3": 2
-        },
+        "branch_pool_vs_p1_packed_mask_parity": true,
+        "mask_diff_frames": 0,
+        "mask_diff_raw_codes": {},
         "zero_action_equals_base_on_raw0": true,
         "p1_mask_sha256": "0d731c23664693c67ae78702569130770e01c5d5d892f3a6267f6069a4fb18d0",
         "zero_action_mask_sha256": "46f738011db83ca7763efc98d0070dcaac9595c72759d8a457e18dbdb73c7b4e"
@@ -1354,5 +1351,5 @@
       }
     ]
   },
-  "blocker": "Existing DAVIS/YTVOS train caches provide original P1 decisions, K8-always masks, and DINO evidence, but not the exact frozen P2 feature tensors (436/512/496/573 dims). The existing p2_cross_domain_train_v3 pack is a different adopted-P1 schema and cannot be substituted without breaking the frozen protocol. In addition, the two independent P1 mask caches differ on at least one sampled DAVIS video; external replay cannot proceed until the source mask cache version is reconciled."
+  "blocker": "Existing DAVIS/YTVOS train caches provide original P1 decisions, K8-always masks, and DINO evidence, but not the exact frozen P2 feature tensors (436/512/496/573 dims). The existing p2_cross_domain_train_v3 pack is a different adopted-P1 schema and cannot be substituted without breaking the frozen protocol. The two-video P1 cache rollback check passes in both DAVIS and YTVOS when packed masks are indexed in their true linked-slot order."
 }

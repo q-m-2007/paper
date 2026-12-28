@@ -1,0 +1,17 @@
+{
+  "r1_train_all_folds_positive": false,
+  "fresh_natural32_ge_1p8": false,
+  "r0_error24_ge_3p0": false,
+  "value_beats_old_on_r1_train": false,
+  "value_beats_old_on_fresh32": false,
+  "high_p1_not_degraded": false,
+  "high_p1_gt_empty_false_recovery_not_increased": true,
+  "a_gt_present_not_lost_on_r1_train": false,
+  "a_gt_present_not_lost_on_fresh32": true,
+  "a_precision_not_lost_on_r1_train": false,
+  "a_precision_not_lost_on_fresh32": true,
+  "value_auroc_beats_old_on_r1_train": false,
+  "value_auroc_beats_old_on_fresh32": false,
+  "source_r1_gate_pass": false,
+  "decision": "STOP_PIXEL_CORRECTION_OBJECTIVE"
+}

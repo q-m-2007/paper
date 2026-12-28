@@ -51,3 +51,18 @@
 - Candidate-selection diagnosis added no new best: raw SAM3 token
   identity head and single-candidate Qwen both fail; the best verified
   deployable result is unchanged.
+
+## P1/P2 R1 objective audit (not promoted)
+
+- The only new R1 result is a negative result: the pixel-correction
+  objective `value_matched` failed its predeclared gate on the fixed
+  `r1_train260` + `fresh32` sample. After correcting the evaluation
+  unit formula, r1-train OOF was `-0.301762` J&F, fresh32 `-0.777048`,
+  error24 `+2.434112`, and high-P1 `-0.707034`; five folds were not all
+  positive. It does not replace any prior best result.
+- Independent audit verified the corrected replay and preserved run2
+  predictions/models. `eval_audit_v1/` is authoritative; raw
+  `run2/r1_report.json` is invalid for metric claims.
+- Historical R0 full source replay (`+1.827290`) remains source-only
+  and non-promoted because `natural32 +0.492611` and high-P1
+  `-0.596397` fail. No official or external score is available.

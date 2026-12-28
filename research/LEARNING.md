@@ -146,3 +146,25 @@ failure, not proof that role prompts cannot work: the next test needs exact
 K8 clips, the verified 464 moment labels, and a bounded/stabilized decoder
 interface before any full529 claim.
 
+## 2026-12-28: pixel-correction objective lesson
+
+Replacing a single gain regression with four pixel-ratio targets is not
+automatically more general. In the fixed R1 source test the ratio score
+ranked positive candidates worse than the matched old head (AUROC
+`0.5088/0.4815` versus `0.6045/0.5716`), and its fixed `value > 0`
+policy had negative r1-train and fresh deltas. The failure is mechanism
+evidence for this objective, not a reason to scan new thresholds.
+
+Two measurement lessons were also verified:
+
+1. J/F in the candidate cache are fractions `[0,1]`, while J&F is
+   percentage points `[0,100]`; CLEAR must use `J&F = 0.5*(J+F)` after
+   converting J/F to percentage points. The raw run2 report mixed these
+   units and was invalid for metrics; only the independent replay is
+   authoritative.
+2. A high-level oracle or full-slice gain is not a result unless the
+   candidate denominator, fold isolation, action path, and unit
+   assertions all hold. Here the audited corrected gate rejected R1
+   even though an earlier uncorrected report showed misleading large
+   positive numbers.
+

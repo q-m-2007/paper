@@ -1,0 +1,7 @@
+{"feature_dim": 496, "rows": 217036, "semantic_features": 199, "aggregate_features": 183, "extra_frame_features": 15, "dropped": ["correct_prob", "harm", "p1_error_x_always_quality", "stable_prefix:p1_error_x_always_quality:mean", "stable_prefix:p1_error_x_always_quality:ewma", "stable_prefix:p1_error_x_always_quality:roll"]}
+Traceback (most recent call last):
+  File "/mnt/data0/qiaomai/Documents/reports/p1p2_r1_component_correction_v1/train_pixel_correction_mvp_v1.py", line 1913, in <module>
+    main()
+  File "/mnt/data0/qiaomai/Documents/reports/p1p2_r1_component_correction_v1/train_pixel_correction_mvp_v1.py", line 1001, in main
+    task_exp = data["task_exp_id"].astype(str)
+KeyError: 'task_exp_id'

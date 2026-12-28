@@ -243,13 +243,44 @@ Updated: 2026-12-28 15:26 CST
   decisions, K8 masks and DINO evidence, but not the exact 436/512/496/573
   frozen P2 feature tensors. The different-schema adopted-P1
   `p2_cross_domain_train_v3` pack was not substituted.
-- Two-video cache cross-check passed on YTVOS, but DAVIS
-  `boxing-fisheye` differed on 3 frames between `packed.npz` and
-  `external_branch_pool_v1` (raw-code buckets 2/3). No external score was
-  produced.
+- The earlier DAVIS `boxing-fisheye` three-frame mismatch was a
+  parity-checker index bug; true linked-slot indexing gives zero
+  differences on the sampled DAVIS and YTVOS two-video checks. External
+  R0 remains blocked only by missing exact frozen feature tensors, not by
+  the sampled P1 cache rollback.
 - Independent audit: `PASS` for the frozen source replay only; no
   promotion, main-code change or official submission. Current safe action:
   keep P1; do not enable the frozen P2 globally. Next bounded source target
   is the B component, because B-only is weak and the high-P1 slice is the
   observed regression.
+
+## 2026-12-28 P1/P2 R1 pixel-correction objective: completed, gate FAIL
+
+- The single allowed targeted R1 objective test was implemented under
+  `experiments/p1p2_r1_component_correction_v1/` with the exact old
+  217,036-row candidate pool, 496 clean features, fixed 260-task
+  video-grouped OOF sample, video-isolated `fresh32`, and 210-task
+  high-P1 diagnostic. No threshold/epoch scan, new candidate generator,
+  sealed split, external valid split, or official evaluation was used.
+- Run1 was a pre-fit harness failure (`KeyError: task_exp_id` from the
+  wrong metadata object) and is preserved under `run1_harness_failure/`.
+  Run2 trained and saved models/predictions, but its evaluation mixed
+  J/F fractions `[0,1]` with CLEAR percentage units `[0,100]`; raw
+  `run2/r1_report.json` is retained as invalid for metrics.
+- Evaluation-only replay from unchanged run2 predictions corrected the
+  unit formula to `J&F = 0.5*(J+F)` and passed independent audit.
+  Corrected `value_matched` deltas: `r1_train260 -0.301762`,
+  `fresh32 -0.777048`, `error24 +2.434112`, `high-P1 -0.707034`.
+  `old_matched` on the same slices: `+0.178375`, `-0.291802`,
+  `+6.092745`, `-0.454349`. Five r1-train folds were
+  `-1.6288 / +0.2859 / +0.1450 / +0.5914 / -0.9024`.
+- Candidate positive-vs-nonpositive AUROC was worse than old on both
+  natural slices (`r1 0.5088 vs 0.6045`; `fresh 0.4815 vs 0.5716`).
+  Explicit A heads selected only one r1 frame with IoU>=0.5 precision
+  `0/1`, versus frozen A `40/166` (`0.241` precision).
+- Gate decision: `STOP_PIXEL_CORRECTION_OBJECTIVE` (evidence class B).
+  R0 full source replay `+1.827290` remains non-promoted because its
+  fixed `natural32 +0.492611` and high-P1 `-0.596397` slices fail.
+  Current safe deployment remains frozen P1; official and external
+  confirmation remain unrun.
 

@@ -234,8 +234,31 @@
   task is `-27.9177`. The result is not promotable without risk repair.
 - External R0 diagnosed a concrete blocker: exact 436/512/496/573 frozen
   feature tables are absent for DAVIS/YTVOS train; existing
-  `p2_cross_domain_train_v3` has a different adopted-P1 schema. In
-  addition, DAVIS `boxing-fisheye` has 3-frame mask mismatch between
-  `external_train_p1_v1/packed.npz` and `external_branch_pool_v1`.
+  `p2_cross_domain_train_v3` has a different adopted-P1 schema. The
+  earlier three-frame DAVIS mask mismatch was a parity-checker index bug;
+  corrected true linked-slot indexing gives zero differences on sampled
+  DAVIS and YTVOS videos.
 - Artifacts and independent audit: `experiments/p1p2_ccmf_rescue_mvp_v1/`.
+
+## 2026-12-28 R1 pixel-correction value objective | gate FAIL
+
+- Scope: exactly one targeted learning-objective test on the old candidate
+  pool and 496 clean features. No threshold sweep, epoch sweep, feature
+  addition, candidate rewrite, or official/external label read.
+- Fixed sample: 260 r1-train tasks (52 per video fold), video-isolated
+  fresh32, R0 diagnostics excluded from fitting, high-P1 diagnostic 210.
+  The fixed source gate required natural `+1.8`, error24 `+3.0`, all folds
+  positive, value beating old matched, A preservation, high-P1
+  preservation, and AUROC improvement.
+- Run2 predictions were preserved and independently replayed after a
+  J/F-vs-J&F unit bug in the raw report was found. Corrected values:
+  - `value_matched`: r1-train `-0.3018`, fresh32 `-0.7770`,
+    error24 `+2.4341`, high-P1 `-0.7070`;
+  - folds `-1.6288 / +0.2859 / +0.1450 / +0.5914 / -0.9024`;
+  - AUROC worse than old matched on both natural slices;
+  - explicit A head recovered only 0/1 IoU-qualified r1 examples.
+- Independent audit: **PASS for the evaluation replay; gate FAIL**.
+- Decision: `STOP_PIXEL_CORRECTION_OBJECTIVE`. Do not tune this objective
+  or reopen threshold/epoch loops. R0 `full +1.827290` remains historical
+  source-only evidence because natural32 and high-P1 already failed.
 

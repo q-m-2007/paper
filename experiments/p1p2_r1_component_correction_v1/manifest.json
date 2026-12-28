@@ -1,0 +1,130 @@
+{
+  "experiment_id": "p1p2_r1_pixel_correction_mvp_v1",
+  "date": "2026-12-28",
+  "status": "run1_harness_failed_before_fitting; run2_pre_run_audit_pending",
+  "scope": "single fixed small-sample OOF validation of the pixel-correction value objective; no threshold or epoch scan",
+  "taskbook": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/DOT_P1P2_R1_COMPONENT_CORRECTION_2026-12-28.md",
+  "code": {
+    "train_pixel_correction_mvp_v1.py": "96ac541603fb7f26d5f3192081271a9c1b5754f342673e061558d1ba051b248c",
+    "audit_candidate_reconstruction_v1.py": "5e313e970e94f8ff8ef71842d180cf87eaffd28aab18f40d4e59b30d7baae676",
+    "contract.md": "0f5f61225e6e38e853c9301fcef4902b8dfa00272cd7fa47769311e361d3fae1"
+  },
+  "inputs": {
+    "candidate_dataset": {
+      "path": "/mnt/data0/qiaomai/Documents/reports/p2_identity_metric_v1/ccmf_candidate_dataset_v1/train529.npz",
+      "sha256": "e16b11b925646eb56d0980419a395eb15de53a50c0f1c3cec64baf4e4a028a38"
+    },
+    "exact96_labels": {
+      "path": "/mnt/data0/qiaomai/Documents/reports/p2_identity_metric_v1/k8_always_train529_v1/exact96_labels/exact96_jf.npz",
+      "sha256": "8167f9b3b33663997e6b60ebf51463836d63d1fa1d2bf5983ac2bf970df9f41d"
+    },
+    "frozen_v3_scores": {
+      "path": "/mnt/data0/qiaomai/Documents/reports/p2_identity_metric_v1/ccmf_component_quality_oof_v3_clean/train_oof_candidate_scores.npz",
+      "sha256": "393e903a2d3e214ae6ae81aff94edbd576af5c370031fe02990172333e58e3c5"
+    },
+    "frozen_v5_scores": {
+      "path": "/mnt/data0/qiaomai/Documents/reports/p2_identity_metric_v1/ccmf_component_quality_oof_v5_clip/train_oof_candidate_scores.npz",
+      "sha256": "b0651b67ae4f250c3f10b01a9a7b6114ca09231e268ceee9a9e6e87b8f4560dd"
+    },
+    "frozen_assets": {
+      "path": "/mnt/data0/qiaomai/Documents/reports/p1p2_ccmf_rescue_mvp_v1/frozen_assets.json",
+      "sha256": "3f3ba48c8127437c0333bb09339609ce3b44af44c8bee14aa4f30df6bc1bbe03"
+    },
+    "candidate_reconstruction_audit": {
+      "path": "/mnt/data0/qiaomai/Documents/reports/p1p2_r1_component_correction_v1/candidate_reconstruction_audit.json",
+      "sha256": "7b26b78db78a08c8de72d72d91f798212159fc69e7baaaeb2064be0a75ff4058"
+    }
+  },
+  "feature_budget": {
+    "dimension": 496,
+    "source": "frozen CCMF v3 clean feature budget; CLIP_diff and box_score_diff excluded",
+    "online_inputs": "historical K=8 and frozen encoders only"
+  },
+  "sample": {
+    "source_pool_tasks": 529,
+    "r1_train_tasks": 260,
+    "r1_train_per_fold": 52,
+    "fresh_natural_tasks": 32,
+    "r0_diagnostics_excluded_from_fit": 56,
+    "r0_diagnostics_used_for_evaluation_only": true,
+    "high_p1_diagnostic": "all frozen P1 task-macro J&F >= 80 tasks; diagnostic only",
+    "sealed_splits_read": []
+  },
+  "model": {
+    "old_matched_targets": [
+      "delta_jf",
+      "delta_j",
+      "delta_f"
+    ],
+    "value_matched_targets": [
+      "tp_plus_ratio",
+      "fp_plus_ratio",
+      "tp_minus_ratio",
+      "fp_minus_ratio"
+    ],
+    "shared_a_targets": [
+      "gt_present",
+      "gt_present_and_candidate_j_ge_0p5"
+    ],
+    "regressor": "HistGradientBoostingRegressor",
+    "hgb": {
+      "loss": "squared_error",
+      "max_iter": 200,
+      "learning_rate": 0.03,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 80,
+      "l2_regularization": 50.0,
+      "max_features": 0.5,
+      "max_bins": 64,
+      "early_stopping": false
+    },
+    "classifier": "HistGradientBoostingClassifier",
+    "classifier_hgb": {
+      "loss": "log_loss",
+      "max_iter": 200,
+      "learning_rate": 0.03,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 80,
+      "l2_regularization": 50.0,
+      "max_features": 0.5,
+      "max_bins": 64,
+      "early_stopping": false
+    },
+    "fixed_action_threshold": 0.0,
+    "matched_threshold_inclusive": false,
+    "frozen_ccmf_threshold": 1.0,
+    "frozen_ccmf_threshold_inclusive": true,
+    "frozen_a_threshold": 0.7496240210807781,
+    "explicit_a_present_threshold": 0.5,
+    "explicit_a_iou_ge_0p5_threshold": 0.5,
+    "clear_branch": "frozen independent empty_absent score with fixed hysteresis",
+    "frozen_clear_enter": 0.4519179178628365,
+    "frozen_clear_exit": 0.3163425425039853
+  },
+  "execution": {
+    "output_directory": "/mnt/data0/qiaomai/Documents/reports/p1p2_r1_component_correction_v1_run2",
+    "run1_harness_failure": "KeyError task_exp_id before target construction/fitting; preserved in original directory",
+    "device": "CPU",
+    "gpu0": "untouched",
+    "thread_limits": {
+      "OMP_NUM_THREADS": 4,
+      "OPENBLAS_NUM_THREADS": 4,
+      "MKL_NUM_THREADS": 4,
+      "NUMEXPR_NUM_THREADS": 4,
+      "VECLIB_MAXIMUM_THREADS": 4,
+      "BLIS_NUM_THREADS": 4
+    },
+    "command": "/mnt/data0/qiaomai/Documents/envs/samwise/bin/python /mnt/data0/qiaomai/Documents/reports/p1p2_r1_component_correction_v1_run2/train_pixel_correction_mvp_v1.py",
+    "one_shot_lock": "/mnt/data0/qiaomai/Documents/reports/p1p2_r1_component_correction_v1_run2/.r1_run.lock",
+    "run_count_limit": 1,
+    "threshold_scan": false,
+    "epoch_scan": false
+  },
+  "expected_outputs": [
+    "pre_run_manifest.json",
+    "sample_manifest.json",
+    "r1_predictions.npz",
+    "r1_models.joblib",
+    "r1_report.json"
+  ]
+}

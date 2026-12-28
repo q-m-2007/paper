@@ -1,6 +1,6 @@
 # P1/P2 CCMF Rescue MVP: R0 Source Replay
 
-Status: source R0 complete; external R0 blocked by exact-schema feature absence and one DAVIS cross-cache parity failure.
+Status: source R0 complete; external R0 blocked by exact-schema feature absence.
 
 ## Frozen Check
 
@@ -35,5 +35,5 @@ Status: source R0 complete; external R0 blocked by exact-schema feature absence 
 - DAVIS train selection: 24 videos / 123 tasks.
 - YTVOS train selection: 30 videos / 66 tasks.
 - Exact frozen P2 features are absent; only P1 decisions, K8 masks, and DINO evidence exist. The different-schema `p2_cross_domain_train_v3` cache is explicitly not substituted.
-- Independent P1 caches also fail parity on DAVIS `boxing-fisheye`: 3 frames differ in raw-code buckets 2/3. YTVOS two-video cache parity passes.
+- Two-video P1 cache rollback passes on both DAVIS and YTVOS using linked-slot packed-mask indexing.
 - No external score is claimed.

@@ -1,0 +1,25 @@
+{
+  "version": "p1p2_r1_eval_correction_audit_v1",
+  "reason": "run2 evaluation mixed fraction-scale J/F [0,1] with CLEAR percentage values [0,100], inflating cleared-frame J&F to 10000",
+  "run2_training_validity": "model fitting used ratio/A labels unaffected by the evaluation J/F scaling bug; run2 predictions and models are preserved",
+  "action": "recompute only policy metrics/actions from preserved predictions with J and F scaled to percentage points",
+  "checks": {
+    "prediction_rows": 217036,
+    "frame_rows": 28247,
+    "raw_ranges_verified": true,
+    "all529_p1_jf_verified": 61.26771077677067,
+    "clear_jf_exact": true,
+    "selection_unchanged": true,
+    "all_metric_values_in_0_100": true,
+    "thresholds_unchanged": true,
+    "sample_unchanged": true,
+    "models_unchanged": true,
+    "no_retraining": true
+  },
+  "source_hashes": {
+    "run2_report": "96938dc8fbd0f455175da50b395648775f79e1459032b9063faa83430e6381f1",
+    "run2_predictions": "74ee77fa59c263df675534f34daf0279dbd586efa2089050aa06f078f4a26bf0",
+    "run2_models": "9116f729b6cb791ab95b58ae18ae92d76c0f6f0aa0849dd01adb757dc69caf1a",
+    "candidate_dataset": "e16b11b925646eb56d0980419a395eb15de53a50c0f1c3cec64baf4e4a028a38"
+  }
+}

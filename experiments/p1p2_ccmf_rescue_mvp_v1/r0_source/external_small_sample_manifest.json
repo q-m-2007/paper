@@ -1,6 +1,6 @@
 {
   "davis": {
-    "status": "BLOCKED_P1_CACHE_MASK_PARITY_AND_FROZEN_FEATURES_MISSING",
+    "status": "BLOCKED_EXACT_FROZEN_FEATURES_MISSING",
     "selection_rule": "all train-split tasks for first 30 unique videos by sha256('p1p2-r0-external-v1|dataset|video')",
     "available_train_tasks": 123,
     "available_train_videos": 24,

@@ -1,0 +1,51 @@
+{
+  "experiment_id": "p1p2_r1_pixel_correction_mvp_v1",
+  "status": "COMPLETED_GATE_FAIL",
+  "evidence_class": "B",
+  "decision": "STOP_PIXEL_CORRECTION_OBJECTIVE",
+  "source_run": "run2",
+  "raw_report_valid_for_metrics": false,
+  "raw_report_invalid_reason": "J/F fractions [0,1] mixed with CLEAR percentage units [0,100], yielding cleared-frame J&F=10000",
+  "authoritative_evaluation": "eval_audit_v1/r1_report_corrected.json",
+  "independent_audit": "PASS for corrected evaluation; gate FAIL",
+  "corrected_delta_jf": {
+    "value_matched": {
+      "r1_train260_oof": -0.301762299266656,
+      "fresh_natural32": -0.7770484734298009,
+      "r0_error24_diagnostic": 2.4341122799235926,
+      "high_p1_ge80_all529_diagnostic": -0.7070339993251906
+    },
+    "old_matched": {
+      "r1_train260_oof": 0.17837464557187843,
+      "fresh_natural32": -0.2918021417285388,
+      "r0_error24_diagnostic": 6.092744526957651,
+      "high_p1_ge80_all529_diagnostic": -0.4543489532438656
+    },
+    "frozen_v3_v5": {
+      "r1_train260_oof": 0.4890274154311314,
+      "fresh_natural32": -0.9488161192496918,
+      "r0_error24_diagnostic": 28.462270082354195,
+      "high_p1_ge80_all529_diagnostic": -0.5963965064087091
+    }
+  },
+  "value_five_fold_delta_jf": [
+    -1.6287883030130472,
+    0.28594592590619744,
+    0.14498938549365759,
+    0.5914177840911946,
+    -0.9023762888113017
+  ],
+  "gate_pass": false,
+  "sealed_splits_read": [],
+  "official_run": false,
+  "hashes": {
+    "run2_report": "96938dc8fbd0f455175da50b395648775f79e1459032b9063faa83430e6381f1",
+    "run2_predictions": "74ee77fa59c263df675534f34daf0279dbd586efa2089050aa06f078f4a26bf0",
+    "run2_models": "9116f729b6cb791ab95b58ae18ae92d76c0f6f0aa0849dd01adb757dc69caf1a",
+    "run2_sample_manifest": "ebfefb992cd5171b628780796d00486ae4e0d6ebab1a73159c44f7853861cc3d",
+    "corrected_report": "ca0273551befb1c7c71d8ac8b5a541fa3c5d10b4be4804fefd01522dab0500b0",
+    "evaluation_audit": "1767468cf463f2db0fb9543cbe6b9d9251c27f71d32bca4ef68d8474d634ece5",
+    "replay_policy_rows": "39d5bbc415490b8e9ebde0c215851458630c432d32750c08a7a8945731746e64",
+    "replay_script": "a8165cc0aeef8683f40720c0d8dd23584c5e9ed4158689d774cf17608153299f"
+  }
+}

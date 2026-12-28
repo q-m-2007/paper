@@ -10,8 +10,9 @@ execution-script hash.
 ## Verified
 
 - Manifest `script.sha256` is
-  `deb51192460bae7083e496de7a8621e65e7382baf7e5d9130d0ef6c735834605`
-  and matches `r0_source_replay.py`.
+  `5c512f271c79886431f1977c19cc6bfb1721d405e51a71d220cedac86f0915e2`
+  and matches the corrected `r0_source_replay.py`; the source metric
+  recomputation was unchanged by the parity-index correction.
 - The seven model SHA256 values in `frozen_assets.json` match the frozen
   2026-12-18 manifest. The remote replay checked the actual files before
   scoring.
@@ -24,11 +25,13 @@ execution-script hash.
   `155 / 123`, worst fold is fold 2 at `1.160844`.
 - Action counts are `546` CLEAR plus `2,482` CCMF = `3,028` actions. The
   all-529 GT-empty action count is `571`.
-- The external blocker is real. DAVIS `boxing-fisheye` has three frame
-  differences between the two P1 mask caches (`1` at raw code 2 and `2` at
-  raw code 3); both YTVOS two-video checks pass. No external score is
-  reported, and the different-schema `p2_cross_domain_train_v3` table was
-  not substituted.
+- The earlier DAVIS `boxing-fisheye` three-frame cache mismatch was a
+  parity-checker indexing bug (`packed["masks"]` is already in linked-slot
+  order; applying `order` a second time was wrong). Corrected true
+  linked-slot indexing gives zero differences on the sampled DAVIS and
+  YTVOS videos. The remaining external blocker is the absence of exact
+  frozen 436/512/496/573 P2 feature tensors; the different-schema
+  `p2_cross_domain_train_v3` table was not substituted.
 
 ## Evidence Boundary
 
@@ -40,5 +43,5 @@ generalization or promotion.
 - The fixed natural32 subset is `+0.4926` J&F, below the `+1.8` small-sample
   gate. The error24 subset is `+28.4623`.
 - External R0 cannot run until the exact frozen feature tensors are
-  reconstructed and the DAVIS P1 mask-cache mismatch is reconciled.
+  reconstructed; the sampled P1 cache rollback now passes.
 - No official submission or main-code change was made.
