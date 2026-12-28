@@ -48,3 +48,6 @@
   `-0.05655 / -0.19294 / +0.31036 / +0.06098 / +0.24137`; worst fold
   `-0.19294`; 205 Win / 127 Lose / 197 Tie.
 - Status: rejected by the all-folds-positive and `+1.8` gates.
+- Candidate-selection diagnosis added no new best: raw SAM3 token
+  identity head and single-candidate Qwen both fail; the best verified
+  deployable result is unchanged.

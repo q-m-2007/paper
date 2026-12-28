@@ -1,0 +1,938 @@
+[
+  {
+    "clip_index": 1372,
+    "task": 224,
+    "video": "bb74207d59fb",
+    "online_clip": 3,
+    "expression": "a girl is crying ",
+    "selected": {
+      "kind": "candidate",
+      "object_id": 19,
+      "rank": 9
+    },
+    "calls": {
+      "final": [
+        {
+          "object_id": 19,
+          "target_gain": -180.617431640625,
+          "mean_gt_iou": 0.0001923076923076923,
+          "mean_area_fraction": 5.425347222222222e-05,
+          "coverage": 0.25,
+          "rank": 9,
+          "kind": "candidate",
+          "prob": 0.9992274045944214
+        },
+        {
+          "object_id": 4,
+          "target_gain": -353.501953125,
+          "mean_gt_iou": 0.0023397430982057387,
+          "mean_area_fraction": 0.00035264756944444444,
+          "coverage": 0.5,
+          "rank": 13,
+          "kind": "candidate",
+          "prob": 1.6688796677044593e-05
+        },
+        {
+          "object_id": -1,
+          "target_gain": 0.0,
+          "mean_gt_iou": 0.9332128568488001,
+          "mean_area_fraction": 0.0728759765625,
+          "coverage": 1.0,
+          "rank": 0,
+          "kind": "p1_keep",
+          "prob": 4.5364853576757014e-05
+        },
+        {
+          "object_id": 8,
+          "target_gain": -93.99931335449219,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 1.3563368055555555e-05,
+          "coverage": 0.125,
+          "rank": 4,
+          "kind": "candidate",
+          "prob": 9.415174986315833e-07
+        },
+        {
+          "object_id": 11,
+          "target_gain": -152.7747344970703,
+          "mean_gt_iou": 0.015432872503840246,
+          "mean_area_fraction": 0.0011121961805555555,
+          "coverage": 0.25,
+          "rank": 8,
+          "kind": "candidate",
+          "prob": 0.0007096257177181542
+        }
+      ],
+      "group_0": [
+        {
+          "object_id": 128,
+          "target_gain": 13.459476470947266,
+          "mean_gt_iou": 0.9487773461927576,
+          "mean_area_fraction": 0.0700412326388889,
+          "coverage": 1.0,
+          "rank": 1,
+          "kind": "candidate",
+          "prob": 0.036809537559747696
+        },
+        {
+          "object_id": 8,
+          "target_gain": -93.99931335449219,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 1.3563368055555555e-05,
+          "coverage": 0.125,
+          "rank": 4,
+          "kind": "candidate",
+          "prob": 0.9493305087089539
+        },
+        {
+          "object_id": 122,
+          "target_gain": -94.30826568603516,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 2.712673611111111e-05,
+          "coverage": 0.125,
+          "rank": 3,
+          "kind": "candidate",
+          "prob": 0.013541472144424915
+        },
+        {
+          "object_id": 85,
+          "target_gain": -94.30826568603516,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 0.0012342664930555555,
+          "coverage": 0.125,
+          "rank": 2,
+          "kind": "candidate",
+          "prob": 0.00031846491037867963
+        }
+      ],
+      "group_1": [
+        {
+          "object_id": 11,
+          "target_gain": -152.7747344970703,
+          "mean_gt_iou": 0.015432872503840246,
+          "mean_area_fraction": 0.0011121961805555555,
+          "coverage": 0.25,
+          "rank": 8,
+          "kind": "candidate",
+          "prob": 0.9983177185058594
+        },
+        {
+          "object_id": 127,
+          "target_gain": -94.30826568603516,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 0.0018988715277777778,
+          "coverage": 0.125,
+          "rank": 7,
+          "kind": "candidate",
+          "prob": 0.0015009099151939154
+        },
+        {
+          "object_id": 30,
+          "target_gain": -91.68000793457031,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 1.3563368055555555e-05,
+          "coverage": 0.125,
+          "rank": 6,
+          "kind": "candidate",
+          "prob": 0.00012320218957029283
+        },
+        {
+          "object_id": 22,
+          "target_gain": -91.68000793457031,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 1.3563368055555555e-05,
+          "coverage": 0.125,
+          "rank": 5,
+          "kind": "candidate",
+          "prob": 5.8196594181936234e-05
+        }
+      ],
+      "group_2": [
+        {
+          "object_id": 89,
+          "target_gain": -290.76934814453125,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 9.494357638888889e-05,
+          "coverage": 0.375,
+          "rank": 11,
+          "kind": "candidate",
+          "prob": 0.00015842854918446392
+        },
+        {
+          "object_id": 115,
+          "target_gain": -287.18560791015625,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 0.007486979166666667,
+          "coverage": 0.375,
+          "rank": 10,
+          "kind": "candidate",
+          "prob": 1.3004608263145201e-05
+        },
+        {
+          "object_id": 19,
+          "target_gain": -180.617431640625,
+          "mean_gt_iou": 0.0001923076923076923,
+          "mean_area_fraction": 5.425347222222222e-05,
+          "coverage": 0.25,
+          "rank": 9,
+          "kind": "candidate",
+          "prob": 0.9997932314872742
+        },
+        {
+          "object_id": 120,
+          "target_gain": -288.647216796875,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 4.0690104166666664e-05,
+          "coverage": 0.375,
+          "rank": 12,
+          "kind": "candidate",
+          "prob": 3.5350189136806875e-05
+        }
+      ],
+      "group_3": [
+        {
+          "object_id": 83,
+          "target_gain": -353.4483947753906,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 0.04710557725694445,
+          "coverage": 0.5,
+          "rank": 14,
+          "kind": "candidate",
+          "prob": 0.03823523223400116
+        },
+        {
+          "object_id": 4,
+          "target_gain": -353.501953125,
+          "mean_gt_iou": 0.0023397430982057387,
+          "mean_area_fraction": 0.00035264756944444444,
+          "coverage": 0.5,
+          "rank": 13,
+          "kind": "candidate",
+          "prob": 0.5980997085571289
+        },
+        {
+          "object_id": 10,
+          "target_gain": -395.1524658203125,
+          "mean_gt_iou": 0.0015721108145131226,
+          "mean_area_fraction": 0.010810004340277778,
+          "coverage": 0.625,
+          "rank": 16,
+          "kind": "candidate",
+          "prob": 0.3627658188343048
+        },
+        {
+          "object_id": 15,
+          "target_gain": -379.9833984375,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 0.006483289930555556,
+          "coverage": 0.5,
+          "rank": 15,
+          "kind": "candidate",
+          "prob": 0.0008992064977064729
+        }
+      ]
+    }
+  },
+  {
+    "clip_index": 2870,
+    "task": 464,
+    "video": "e5f267671dcf",
+    "online_clip": 4,
+    "expression": "The duck that began the journey from the rearmost position.",
+    "selected": {
+      "kind": "p1_keep",
+      "object_id": -1,
+      "rank": 0
+    },
+    "calls": {
+      "final": [
+        {
+          "object_id": 5,
+          "target_gain": -95.16129302978516,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 0.0048828125,
+          "coverage": 0.875,
+          "rank": 1,
+          "kind": "candidate",
+          "prob": 0.06172657012939453
+        },
+        {
+          "object_id": 41,
+          "target_gain": -108.33129119873047,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 0.0054931640625,
+          "coverage": 1.0,
+          "rank": 6,
+          "kind": "candidate",
+          "prob": 0.21544693410396576
+        },
+        {
+          "object_id": 0,
+          "target_gain": 0.0,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 0.00014919704861111112,
+          "coverage": 0.375,
+          "rank": 11,
+          "kind": "candidate",
+          "prob": 0.13067515194416046
+        },
+        {
+          "object_id": 38,
+          "target_gain": -108.33129119873047,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 0.00014919704861111112,
+          "coverage": 0.75,
+          "rank": 16,
+          "kind": "candidate",
+          "prob": 0.006505933124572039
+        },
+        {
+          "object_id": -1,
+          "target_gain": 0.0,
+          "mean_gt_iou": 0.11777335567658148,
+          "mean_area_fraction": 0.005235460069444444,
+          "coverage": 1.0,
+          "rank": 0,
+          "kind": "p1_keep",
+          "prob": 0.5856454372406006
+        }
+      ],
+      "group_0": [
+        {
+          "object_id": 20,
+          "target_gain": -95.16129302978516,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 1.3563368055555555e-05,
+          "coverage": 0.125,
+          "rank": 3,
+          "kind": "candidate",
+          "prob": 0.04723765328526497
+        },
+        {
+          "object_id": 127,
+          "target_gain": -95.16129302978516,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 0.0027940538194444445,
+          "coverage": 0.125,
+          "rank": 2,
+          "kind": "candidate",
+          "prob": 0.003877502866089344
+        },
+        {
+          "object_id": 5,
+          "target_gain": -95.16129302978516,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 0.0048828125,
+          "coverage": 0.875,
+          "rank": 1,
+          "kind": "candidate",
+          "prob": 0.9487936496734619
+        },
+        {
+          "object_id": 30,
+          "target_gain": 0.0,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 0.0006103515625,
+          "coverage": 0.125,
+          "rank": 4,
+          "kind": "candidate",
+          "prob": 9.119012247538194e-05
+        }
+      ],
+      "group_1": [
+        {
+          "object_id": 41,
+          "target_gain": -108.33129119873047,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 0.0054931640625,
+          "coverage": 1.0,
+          "rank": 6,
+          "kind": "candidate",
+          "prob": 0.9936125874519348
+        },
+        {
+          "object_id": 35,
+          "target_gain": 0.0,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 1.3563368055555555e-05,
+          "coverage": 0.125,
+          "rank": 5,
+          "kind": "candidate",
+          "prob": 0.0011634007096290588
+        },
+        {
+          "object_id": 132,
+          "target_gain": -95.16129302978516,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 0.0012885199652777778,
+          "coverage": 0.25,
+          "rank": 8,
+          "kind": "candidate",
+          "prob": 0.004060667473822832
+        },
+        {
+          "object_id": 19,
+          "target_gain": -108.33129119873047,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 0.0007459852430555555,
+          "coverage": 0.375,
+          "rank": 7,
+          "kind": "candidate",
+          "prob": 0.0011634007096290588
+        }
+      ],
+      "group_2": [
+        {
+          "object_id": 14,
+          "target_gain": -95.16129302978516,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 6.781684027777778e-05,
+          "coverage": 0.25,
+          "rank": 9,
+          "kind": "candidate",
+          "prob": 0.0059386431239545345
+        },
+        {
+          "object_id": 143,
+          "target_gain": -60.10710906982422,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 0.00016276041666666666,
+          "coverage": 0.375,
+          "rank": 10,
+          "kind": "candidate",
+          "prob": 0.056344274431467056
+        },
+        {
+          "object_id": 0,
+          "target_gain": 0.0,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 0.00014919704861111112,
+          "coverage": 0.375,
+          "rank": 11,
+          "kind": "candidate",
+          "prob": 0.8813727498054504
+        },
+        {
+          "object_id": 13,
+          "target_gain": 606.5979614257812,
+          "mean_gt_iou": 0.7873231109168609,
+          "mean_area_fraction": 0.0023193359375,
+          "coverage": 1.0,
+          "rank": 12,
+          "kind": "candidate",
+          "prob": 0.056344274431467056
+        }
+      ],
+      "group_3": [
+        {
+          "object_id": 23,
+          "target_gain": -13.169997215270996,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 0.0001220703125,
+          "coverage": 0.75,
+          "rank": 14,
+          "kind": "candidate",
+          "prob": 0.2866177558898926
+        },
+        {
+          "object_id": 33,
+          "target_gain": -108.33129119873047,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 0.00016276041666666666,
+          "coverage": 0.75,
+          "rank": 15,
+          "kind": "candidate",
+          "prob": 0.13538864254951477
+        },
+        {
+          "object_id": 38,
+          "target_gain": -108.33129119873047,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 0.00014919704861111112,
+          "coverage": 0.75,
+          "rank": 16,
+          "kind": "candidate",
+          "prob": 0.4725528061389923
+        },
+        {
+          "object_id": 142,
+          "target_gain": -47.724510192871094,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 0.00020345052083333334,
+          "coverage": 0.625,
+          "rank": 13,
+          "kind": "candidate",
+          "prob": 0.10544078797101974
+        }
+      ]
+    }
+  },
+  {
+    "clip_index": 1486,
+    "task": 245,
+    "video": "0bf9315df9d5",
+    "online_clip": 1,
+    "expression": "Zebra moving from center to right, then right to left",
+    "selected": {
+      "kind": "candidate",
+      "object_id": 2,
+      "rank": 16
+    },
+    "calls": {
+      "final": [
+        {
+          "object_id": 11,
+          "target_gain": 0.0,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 2.712673611111111e-05,
+          "coverage": 0.25,
+          "rank": 8,
+          "kind": "candidate",
+          "prob": 0.0015332557959482074
+        },
+        {
+          "object_id": 62,
+          "target_gain": -3.7457785606384277,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 0.012763129340277778,
+          "coverage": 0.875,
+          "rank": 11,
+          "kind": "candidate",
+          "prob": 0.3751753270626068
+        },
+        {
+          "object_id": 2,
+          "target_gain": -3.7457785606384277,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 0.016059027777777776,
+          "coverage": 1.0,
+          "rank": 16,
+          "kind": "candidate",
+          "prob": 0.6185595393180847
+        },
+        {
+          "object_id": -1,
+          "target_gain": 0.0,
+          "mean_gt_iou": 0.0007408734876564794,
+          "mean_area_fraction": 0.027994791666666668,
+          "coverage": 1.0,
+          "rank": 0,
+          "kind": "p1_keep",
+          "prob": 0.004167821258306503
+        },
+        {
+          "object_id": 58,
+          "target_gain": 21.62162208557129,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 5.425347222222222e-05,
+          "coverage": 0.125,
+          "rank": 2,
+          "kind": "candidate",
+          "prob": 0.0005640533054247499
+        }
+      ],
+      "group_0": [
+        {
+          "object_id": 65,
+          "target_gain": 0.0,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 1.3563368055555555e-05,
+          "coverage": 0.125,
+          "rank": 3,
+          "kind": "candidate",
+          "prob": 0.006455992814153433
+        },
+        {
+          "object_id": 58,
+          "target_gain": 21.62162208557129,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 5.425347222222222e-05,
+          "coverage": 0.125,
+          "rank": 2,
+          "kind": "candidate",
+          "prob": 0.9581542611122131
+        },
+        {
+          "object_id": 57,
+          "target_gain": 0.0,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 1.3563368055555555e-05,
+          "coverage": 0.125,
+          "rank": 1,
+          "kind": "candidate",
+          "prob": 0.028933752328157425
+        },
+        {
+          "object_id": 13,
+          "target_gain": 0.0,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 1.3563368055555555e-05,
+          "coverage": 0.125,
+          "rank": 4,
+          "kind": "candidate",
+          "prob": 0.006455992814153433
+        }
+      ],
+      "group_1": [
+        {
+          "object_id": 1,
+          "target_gain": 0.0,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 2.712673611111111e-05,
+          "coverage": 0.25,
+          "rank": 6,
+          "kind": "candidate",
+          "prob": 0.002463654149323702
+        },
+        {
+          "object_id": 66,
+          "target_gain": 0.0,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 0.0047607421875,
+          "coverage": 0.125,
+          "rank": 5,
+          "kind": "candidate",
+          "prob": 0.001163747743703425
+        },
+        {
+          "object_id": 11,
+          "target_gain": 0.0,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 2.712673611111111e-05,
+          "coverage": 0.25,
+          "rank": 8,
+          "kind": "candidate",
+          "prob": 0.9939090013504028
+        },
+        {
+          "object_id": 68,
+          "target_gain": -1.9740514755249023,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 6.781684027777778e-05,
+          "coverage": 0.25,
+          "rank": 7,
+          "kind": "candidate",
+          "prob": 0.002463654149323702
+        }
+      ],
+      "group_2": [
+        {
+          "object_id": 75,
+          "target_gain": 0.0,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 0.00016276041666666666,
+          "coverage": 0.25,
+          "rank": 9,
+          "kind": "candidate",
+          "prob": 0.0006930011440999806
+        },
+        {
+          "object_id": 55,
+          "target_gain": 0.0,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 2.712673611111111e-05,
+          "coverage": 0.25,
+          "rank": 10,
+          "kind": "candidate",
+          "prob": 0.0005397098138928413
+        },
+        {
+          "object_id": 62,
+          "target_gain": -3.7457785606384277,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 0.012763129340277778,
+          "coverage": 0.875,
+          "rank": 11,
+          "kind": "candidate",
+          "prob": 0.9758182764053345
+        },
+        {
+          "object_id": 23,
+          "target_gain": 0.0,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 0.005059136284722222,
+          "coverage": 0.375,
+          "rank": 12,
+          "kind": "candidate",
+          "prob": 0.02294904552400112
+        }
+      ],
+      "group_3": [
+        {
+          "object_id": 0,
+          "target_gain": -1.9740514755249023,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 4.0690104166666664e-05,
+          "coverage": 0.375,
+          "rank": 14,
+          "kind": "candidate",
+          "prob": 0.005215941928327084
+        },
+        {
+          "object_id": 21,
+          "target_gain": -1.771727204322815,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 6.781684027777778e-05,
+          "coverage": 0.375,
+          "rank": 15,
+          "kind": "candidate",
+          "prob": 9.553331619827077e-05
+        },
+        {
+          "object_id": 2,
+          "target_gain": -3.7457785606384277,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 0.016059027777777776,
+          "coverage": 1.0,
+          "rank": 16,
+          "kind": "candidate",
+          "prob": 0.9939826130867004
+        },
+        {
+          "object_id": 30,
+          "target_gain": -3.7457785606384277,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 5.425347222222222e-05,
+          "coverage": 0.375,
+          "rank": 13,
+          "kind": "candidate",
+          "prob": 0.0007059010094963014
+        }
+      ]
+    }
+  },
+  {
+    "clip_index": 807,
+    "task": 130,
+    "video": "2cca03847f3e",
+    "online_clip": 7,
+    "expression": "The tiger pacing to and fro on the right side of the enclosure.",
+    "selected": {
+      "kind": "candidate",
+      "object_id": 3,
+      "rank": 4
+    },
+    "calls": {
+      "final": [
+        {
+          "object_id": 40,
+          "target_gain": 575.168701171875,
+          "mean_gt_iou": 0.8954664320515017,
+          "mean_area_fraction": 0.005750868055555556,
+          "coverage": 1.0,
+          "rank": 9,
+          "kind": "candidate",
+          "prob": 0.005885629449039698
+        },
+        {
+          "object_id": 130,
+          "target_gain": -178.35162353515625,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 0.1578369140625,
+          "coverage": 1.0,
+          "rank": 13,
+          "kind": "candidate",
+          "prob": 0.002165202284231782
+        },
+        {
+          "object_id": -1,
+          "target_gain": 0.0,
+          "mean_gt_iou": 0.1332726412236776,
+          "mean_area_fraction": 0.012396918402777778,
+          "coverage": 1.0,
+          "rank": 0,
+          "kind": "p1_keep",
+          "prob": 0.09206673502922058
+        },
+        {
+          "object_id": 3,
+          "target_gain": -181.5473175048828,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 0.015245225694444444,
+          "coverage": 1.0,
+          "rank": 4,
+          "kind": "candidate",
+          "prob": 0.8735048770904541
+        },
+        {
+          "object_id": 4,
+          "target_gain": 562.501220703125,
+          "mean_gt_iou": 0.8649445140218444,
+          "mean_area_fraction": 0.005506727430555556,
+          "coverage": 1.0,
+          "rank": 8,
+          "kind": "candidate",
+          "prob": 0.026377562433481216
+        }
+      ],
+      "group_0": [
+        {
+          "object_id": 39,
+          "target_gain": -150.19296264648438,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 0.011271158854166666,
+          "coverage": 0.75,
+          "rank": 2,
+          "kind": "candidate",
+          "prob": 0.04738666117191315
+        },
+        {
+          "object_id": 11,
+          "target_gain": -34.6783561706543,
+          "mean_gt_iou": 0.006578947368421052,
+          "mean_area_fraction": 5.425347222222222e-05,
+          "coverage": 0.125,
+          "rank": 1,
+          "kind": "candidate",
+          "prob": 0.0006759344250895083
+        },
+        {
+          "object_id": 3,
+          "target_gain": -181.5473175048828,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 0.015245225694444444,
+          "coverage": 1.0,
+          "rank": 4,
+          "kind": "candidate",
+          "prob": 0.9517865777015686
+        },
+        {
+          "object_id": 172,
+          "target_gain": 0.0,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 0.001491970486111111,
+          "coverage": 0.125,
+          "rank": 3,
+          "kind": "candidate",
+          "prob": 0.0001508213608758524
+        }
+      ],
+      "group_1": [
+        {
+          "object_id": 166,
+          "target_gain": -127.83229064941406,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 0.003689236111111111,
+          "coverage": 0.5,
+          "rank": 5,
+          "kind": "candidate",
+          "prob": 0.3152551054954529
+        },
+        {
+          "object_id": 13,
+          "target_gain": -127.83229064941406,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 0.001437717013888889,
+          "coverage": 0.625,
+          "rank": 6,
+          "kind": "candidate",
+          "prob": 0.01569562591612339
+        },
+        {
+          "object_id": 30,
+          "target_gain": -58.82896041870117,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 0.0001220703125,
+          "coverage": 0.5,
+          "rank": 7,
+          "kind": "candidate",
+          "prob": 0.0016543068923056126
+        },
+        {
+          "object_id": 4,
+          "target_gain": 562.501220703125,
+          "mean_gt_iou": 0.8649445140218444,
+          "mean_area_fraction": 0.005506727430555556,
+          "coverage": 1.0,
+          "rank": 8,
+          "kind": "candidate",
+          "prob": 0.6673949956893921
+        }
+      ],
+      "group_2": [
+        {
+          "object_id": 168,
+          "target_gain": -53.71502685546875,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 0.00014919704861111112,
+          "coverage": 0.5,
+          "rank": 10,
+          "kind": "candidate",
+          "prob": 0.00020309763203840703
+        },
+        {
+          "object_id": 38,
+          "target_gain": -163.90005493164062,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 0.1727294921875,
+          "coverage": 1.0,
+          "rank": 11,
+          "kind": "candidate",
+          "prob": 0.0007088803686201572
+        },
+        {
+          "object_id": 180,
+          "target_gain": -181.5473175048828,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 0.0004069010416666667,
+          "coverage": 0.875,
+          "rank": 12,
+          "kind": "candidate",
+          "prob": 0.0009102204348891973
+        },
+        {
+          "object_id": 40,
+          "target_gain": 575.168701171875,
+          "mean_gt_iou": 0.8954664320515017,
+          "mean_area_fraction": 0.005750868055555556,
+          "coverage": 1.0,
+          "rank": 9,
+          "kind": "candidate",
+          "prob": 0.9981778860092163
+        }
+      ],
+      "group_3": [
+        {
+          "object_id": 24,
+          "target_gain": -30.137165069580078,
+          "mean_gt_iou": 0.0015369366656629532,
+          "mean_area_fraction": 0.020887586805555556,
+          "coverage": 1.0,
+          "rank": 15,
+          "kind": "candidate",
+          "prob": 0.0655938982963562
+        },
+        {
+          "object_id": 5,
+          "target_gain": -181.5473175048828,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 0.002129448784722222,
+          "coverage": 1.0,
+          "rank": 16,
+          "kind": "candidate",
+          "prob": 0.051084574311971664
+        },
+        {
+          "object_id": 130,
+          "target_gain": -178.35162353515625,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 0.1578369140625,
+          "coverage": 1.0,
+          "rank": 13,
+          "kind": "candidate",
+          "prob": 0.7990972399711609
+        },
+        {
+          "object_id": 16,
+          "target_gain": -181.5473175048828,
+          "mean_gt_iou": 0.0,
+          "mean_area_fraction": 0.0013020833333333333,
+          "coverage": 1.0,
+          "rank": 14,
+          "kind": "candidate",
+          "prob": 0.08422422409057617
+        }
+      ]
+    }
+  }
+]

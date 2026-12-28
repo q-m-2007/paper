@@ -110,3 +110,23 @@ Updated: 2026-12-28 13:55 CST
   failure point. G1 remains closed.
 - Sealed: valid793, v4, extra223, YTVOS/DAVIS valid, official hidden test.
 
+## 2026-12-28 14:15 candidate-selection diagnosis
+
+- Closed-route logs: `1519` clips have a positive-gain candidate, but
+  only `212` select the oracle-best candidate (`14.0%`); `679` select a
+  negative candidate, `512` keep P1, `116` select a suboptimal positive.
+  `800` lose the best candidate in a group and `507` in the final.
+- Gain labels are contaminated by tolerant boundary F: `9092/63632`
+  hybrid and `6898/23642` pure beneficial rows occur when no candidate has
+  GT IoU>=0.5 on that frame.  One tiny boundary-only mask receives
+  `+21.62` J&F with GT IoU `0.0`.
+- Small pure-SAM3 direct identity probe (`115941` rows, `100` training
+  videos, `9` held-out videos): clip Top-1 chance `3.9%`, track-only
+  `17.9%`, real text `21.4%`, random text `21.4%`.  It learns a visual
+  prior but no text-identity binding.  Single-candidate offline Qwen also
+  fails four typical cases (correct rank `34/37`, `15/36`, `17/39`, `8/18`).
+- No full test is authorized from these results.  The next small probe
+  must test a mask-region phrase-to-track binding head on frozen dense
+  visual features with full text tokens, not another raw-token or
+  multi-candidate VLM variant.
+

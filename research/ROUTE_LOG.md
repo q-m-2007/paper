@@ -118,3 +118,19 @@
   future work must remove numeric IDs and use current-clip content
   hashes before revisiting this direction.
 
+## 2026-12-28 14:15 | Candidate-selection root-cause diagnosis
+
+- Top16 error autopsy: among 1,519 positive clips, only 212 select the
+  oracle-best candidate; 800 lose it in a four-way group and 507 in final.
+- Gain supervision is contaminated by tolerance boundary F: 14.3% of
+  hybrid and 29.2% of pure beneficial rows have no IoU>=0.5 candidate on
+  the frame.  A tiny boundary-only mask can get +21.62 J&F with IoU 0.
+- Small pure-SAM3 direct identity probe: raw `obj_ptr/maskmem` + mean
+  RoBERTa yields real-text Top-1 21.4% = random-text 21.4% (track-only
+  17.9%, random chance 3.9%).  Single-candidate Qwen also misses the
+  typical correct tracks (best ranks 34/37, 15/36, 17/39, 8/18).
+- Route status: no full run.  Only the small mask-region phrase-to-track
+  binding hypothesis remains open, with predeclared AUROC>=0.80,
+  swap-reversal>=80%, shuffled-text drop>=0.10, pixel-vs-mean ablation,
+  and Top1+Oracle-gate>=+1.8 gates.
+

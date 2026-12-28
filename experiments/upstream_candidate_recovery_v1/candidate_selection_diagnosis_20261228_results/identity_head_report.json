@@ -1,0 +1,124 @@
+{
+  "note": "Small mechanism probe only; not a full529 estimate. Labels are GT IoU>=0.5 identity matches, not J&F gains.",
+  "dataset": "pure_identity_probe_v1/identity_probe_dataset.npz",
+  "manifest": "pure_identity_probe_v1/identity_probe_manifest.json",
+  "rows": 115941,
+  "train_tasks": 100,
+  "fold_reports": {
+    "0": {
+      "real_text": {
+        "frame_top1_acc": 0.2184873949579832,
+        "frame_opportunities": 119,
+        "clip_top1_stable_acc": 0.23529411764705882,
+        "clip_opportunities": 17,
+        "clip_top1_mean_iou": 0.21240848675826746
+      },
+      "random_text": {
+        "frame_top1_acc": 0.33613445378151263,
+        "frame_opportunities": 119,
+        "clip_top1_stable_acc": 0.29411764705882354,
+        "clip_opportunities": 17,
+        "clip_top1_mean_iou": 0.25513222040928096
+      },
+      "track_only": {
+        "frame_top1_acc": 0.24369747899159663,
+        "frame_opportunities": 119,
+        "clip_top1_stable_acc": 0.23529411764705882,
+        "clip_opportunities": 17,
+        "clip_top1_mean_iou": 0.1924167990544941
+      }
+    },
+    "1": {
+      "real_text": {
+        "frame_top1_acc": 0.36486486486486486,
+        "frame_opportunities": 74,
+        "clip_top1_stable_acc": 0.4,
+        "clip_opportunities": 10,
+        "clip_top1_mean_iou": 0.3570646566649278
+      },
+      "random_text": {
+        "frame_top1_acc": 0.35135135135135137,
+        "frame_opportunities": 74,
+        "clip_top1_stable_acc": 0.3,
+        "clip_opportunities": 10,
+        "clip_top1_mean_iou": 0.2770550631252783
+      },
+      "track_only": {
+        "frame_top1_acc": 0.33783783783783783,
+        "frame_opportunities": 74,
+        "clip_top1_stable_acc": 0.4,
+        "clip_opportunities": 10,
+        "clip_top1_mean_iou": 0.3687877008957522
+      }
+    },
+    "2": {
+      "real_text": {
+        "frame_top1_acc": 0.16339869281045752,
+        "frame_opportunities": 153,
+        "clip_top1_stable_acc": 0.19047619047619047,
+        "clip_opportunities": 21,
+        "clip_top1_mean_iou": 0.1640382891102713
+      },
+      "random_text": {
+        "frame_top1_acc": 0.24836601307189543,
+        "frame_opportunities": 153,
+        "clip_top1_stable_acc": 0.19047619047619047,
+        "clip_opportunities": 21,
+        "clip_top1_mean_iou": 0.18812826301246804
+      },
+      "track_only": {
+        "frame_top1_acc": 0.09803921568627451,
+        "frame_opportunities": 153,
+        "clip_top1_stable_acc": 0.09523809523809523,
+        "clip_opportunities": 21,
+        "clip_top1_mean_iou": 0.07337237561931409
+      }
+    },
+    "3": {
+      "real_text": {
+        "frame_top1_acc": 0.1111111111111111,
+        "frame_opportunities": 18,
+        "clip_top1_stable_acc": 0.0,
+        "clip_opportunities": 4,
+        "clip_top1_mean_iou": 0.0
+      },
+      "random_text": {
+        "frame_top1_acc": 0.0,
+        "frame_opportunities": 18,
+        "clip_top1_stable_acc": 0.0,
+        "clip_opportunities": 4,
+        "clip_top1_mean_iou": 0.001932093356299447
+      },
+      "track_only": {
+        "frame_top1_acc": 0.0,
+        "frame_opportunities": 18,
+        "clip_top1_stable_acc": 0.0,
+        "clip_opportunities": 4,
+        "clip_top1_mean_iou": 0.0
+      }
+    },
+    "4": {
+      "real_text": {
+        "frame_top1_acc": 0.0,
+        "frame_opportunities": 40,
+        "clip_top1_stable_acc": 0.0,
+        "clip_opportunities": 4,
+        "clip_top1_mean_iou": 0.0009736028922426547
+      },
+      "random_text": {
+        "frame_top1_acc": 0.0,
+        "frame_opportunities": 40,
+        "clip_top1_stable_acc": 0.0,
+        "clip_opportunities": 4,
+        "clip_top1_mean_iou": 7.073808228597045e-05
+      },
+      "track_only": {
+        "frame_top1_acc": 0.0,
+        "frame_opportunities": 40,
+        "clip_top1_stable_acc": 0.0,
+        "clip_opportunities": 4,
+        "clip_top1_mean_iou": 0.0016982880224531982
+      }
+    }
+  }
+}

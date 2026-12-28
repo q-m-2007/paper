@@ -1,0 +1,604 @@
+{
+  "summary": {
+    "clips": 3278,
+    "categories": {
+      "no_positive_candidate": 1759,
+      "selected_negative_candidate": 679,
+      "kept_p1_with_positive": 512,
+      "selected_oracle_best": 212,
+      "selected_positive_suboptimal": 116
+    },
+    "stages": {
+      "group_eliminated_best": 800,
+      "success": 212,
+      "final_misselected_best": 507
+    },
+    "lost_gain_by_stage": {
+      "final_misselected_best": 33473.92488324642,
+      "group_eliminated_best": 45410.90322419908,
+      "success": 0.0
+    }
+  },
+  "representative_cases": {
+    "group_eliminated_best": [
+      {
+        "clip_index": 45,
+        "task": 6,
+        "fold": 3,
+        "video": "cd1eb922e5f6",
+        "online_clip": 0,
+        "expression": "a lady closes the door and then listening to the call",
+        "best_object_id": 20,
+        "best_rank": 1,
+        "best_gain": 0.522872805595398,
+        "selected_object_id": 166,
+        "selected_kind": "candidate",
+        "selected_gain": 0.522872805595398,
+        "lost_gain": 0.0,
+        "category": "selected_positive_suboptimal",
+        "stage": "group_eliminated_best",
+        "group_call": {
+          "stage": "group_0",
+          "options": [
+            {
+              "rank": 4,
+              "object_id": 49,
+              "kind": "candidate",
+              "target_gain": -88.67073059082031,
+              "prob": 0.0023900677915662527
+            },
+            {
+              "rank": 3,
+              "object_id": 23,
+              "kind": "candidate",
+              "target_gain": -88.67073059082031,
+              "prob": 0.010711540468037128
+            },
+            {
+              "rank": 2,
+              "object_id": 166,
+              "kind": "candidate",
+              "target_gain": 0.522872805595398,
+              "prob": 0.9642221331596375
+            },
+            {
+              "rank": 1,
+              "object_id": 20,
+              "kind": "candidate",
+              "target_gain": 0.522872805595398,
+              "prob": 0.02267633192241192
+            }
+          ],
+          "selected_object_id": 166
+        },
+        "final_call": {
+          "stage": "final",
+          "options": [
+            {
+              "rank": 2,
+              "object_id": 166,
+              "kind": "candidate",
+              "target_gain": 0.522872805595398,
+              "prob": 0.5560635328292847
+            },
+            {
+              "rank": 5,
+              "object_id": 39,
+              "kind": "candidate",
+              "target_gain": -93.96348571777344,
+              "prob": 0.0003949020756408572
+            },
+            {
+              "rank": 12,
+              "object_id": 160,
+              "kind": "candidate",
+              "target_gain": -93.4488296508789,
+              "prob": 0.021560922265052795
+            },
+            {
+              "rank": 16,
+              "object_id": 163,
+              "kind": "candidate",
+              "target_gain": -97.62911987304688,
+              "prob": 0.2626658082008362
+            },
+            {
+              "rank": 0,
+              "object_id": -1,
+              "kind": "p1_keep",
+              "target_gain": 0.0,
+              "prob": 0.15931487083435059
+            }
+          ],
+          "selected_object_id": 166
+        },
+        "no_text_choice": {
+          "selected_object_id": -1,
+          "selected_kind": "p1_keep"
+        }
+      },
+      {
+        "clip_index": 1372,
+        "task": 224,
+        "fold": 3,
+        "video": "bb74207d59fb",
+        "online_clip": 3,
+        "expression": "a girl is crying ",
+        "best_object_id": 128,
+        "best_rank": 1,
+        "best_gain": 13.459476470947266,
+        "selected_object_id": 19,
+        "selected_kind": "candidate",
+        "selected_gain": -180.617431640625,
+        "lost_gain": 13.459476470947266,
+        "category": "selected_negative_candidate",
+        "stage": "group_eliminated_best",
+        "group_call": {
+          "stage": "group_0",
+          "options": [
+            {
+              "rank": 1,
+              "object_id": 128,
+              "kind": "candidate",
+              "target_gain": 13.459476470947266,
+              "prob": 0.036809537559747696
+            },
+            {
+              "rank": 4,
+              "object_id": 8,
+              "kind": "candidate",
+              "target_gain": -93.99931335449219,
+              "prob": 0.9493305087089539
+            },
+            {
+              "rank": 3,
+              "object_id": 122,
+              "kind": "candidate",
+              "target_gain": -94.30826568603516,
+              "prob": 0.013541472144424915
+            },
+            {
+              "rank": 2,
+              "object_id": 85,
+              "kind": "candidate",
+              "target_gain": -94.30826568603516,
+              "prob": 0.00031846491037867963
+            }
+          ],
+          "selected_object_id": 8
+        },
+        "final_call": {
+          "stage": "final",
+          "options": [
+            {
+              "rank": 9,
+              "object_id": 19,
+              "kind": "candidate",
+              "target_gain": -180.617431640625,
+              "prob": 0.9992274045944214
+            },
+            {
+              "rank": 13,
+              "object_id": 4,
+              "kind": "candidate",
+              "target_gain": -353.501953125,
+              "prob": 1.6688796677044593e-05
+            },
+            {
+              "rank": 0,
+              "object_id": -1,
+              "kind": "p1_keep",
+              "target_gain": 0.0,
+              "prob": 4.5364853576757014e-05
+            },
+            {
+              "rank": 4,
+              "object_id": 8,
+              "kind": "candidate",
+              "target_gain": -93.99931335449219,
+              "prob": 9.415174986315833e-07
+            },
+            {
+              "rank": 8,
+              "object_id": 11,
+              "kind": "candidate",
+              "target_gain": -152.7747344970703,
+              "prob": 0.0007096257177181542
+            }
+          ],
+          "selected_object_id": 19
+        },
+        "no_text_choice": {
+          "selected_object_id": -1,
+          "selected_kind": "p1_keep"
+        }
+      },
+      {
+        "clip_index": 2870,
+        "task": 464,
+        "fold": 0,
+        "video": "e5f267671dcf",
+        "online_clip": 4,
+        "expression": "The duck that began the journey from the rearmost position.",
+        "best_object_id": 13,
+        "best_rank": 12,
+        "best_gain": 606.5979614257812,
+        "selected_object_id": -1,
+        "selected_kind": "p1_keep",
+        "selected_gain": 0.0,
+        "lost_gain": 606.5979614257812,
+        "category": "kept_p1_with_positive",
+        "stage": "group_eliminated_best",
+        "group_call": {
+          "stage": "group_2",
+          "options": [
+            {
+              "rank": 9,
+              "object_id": 14,
+              "kind": "candidate",
+              "target_gain": -95.16129302978516,
+              "prob": 0.0059386431239545345
+            },
+            {
+              "rank": 10,
+              "object_id": 143,
+              "kind": "candidate",
+              "target_gain": -60.10710906982422,
+              "prob": 0.056344274431467056
+            },
+            {
+              "rank": 11,
+              "object_id": 0,
+              "kind": "candidate",
+              "target_gain": 0.0,
+              "prob": 0.8813727498054504
+            },
+            {
+              "rank": 12,
+              "object_id": 13,
+              "kind": "candidate",
+              "target_gain": 606.5979614257812,
+              "prob": 0.056344274431467056
+            }
+          ],
+          "selected_object_id": 0
+        },
+        "final_call": {
+          "stage": "final",
+          "options": [
+            {
+              "rank": 1,
+              "object_id": 5,
+              "kind": "candidate",
+              "target_gain": -95.16129302978516,
+              "prob": 0.06172657012939453
+            },
+            {
+              "rank": 6,
+              "object_id": 41,
+              "kind": "candidate",
+              "target_gain": -108.33129119873047,
+              "prob": 0.21544693410396576
+            },
+            {
+              "rank": 11,
+              "object_id": 0,
+              "kind": "candidate",
+              "target_gain": 0.0,
+              "prob": 0.13067515194416046
+            },
+            {
+              "rank": 16,
+              "object_id": 38,
+              "kind": "candidate",
+              "target_gain": -108.33129119873047,
+              "prob": 0.006505933124572039
+            },
+            {
+              "rank": 0,
+              "object_id": -1,
+              "kind": "p1_keep",
+              "target_gain": 0.0,
+              "prob": 0.5856454372406006
+            }
+          ],
+          "selected_object_id": -1
+        },
+        "no_text_choice": {
+          "selected_object_id": 13,
+          "selected_kind": "candidate"
+        }
+      }
+    ],
+    "final_misselected_best": [
+      {
+        "clip_index": 213,
+        "task": 36,
+        "fold": 3,
+        "video": "3ac264b5ecf2",
+        "online_clip": 3,
+        "expression": "walk to the bed then check the bowl, then walk away",
+        "best_object_id": 131,
+        "best_rank": 1,
+        "best_gain": 0.031058788299560547,
+        "selected_object_id": -1,
+        "selected_kind": "p1_keep",
+        "selected_gain": 0.0,
+        "lost_gain": 0.031058788299560547,
+        "category": "kept_p1_with_positive",
+        "stage": "final_misselected_best",
+        "group_call": {
+          "stage": "group_0",
+          "options": [
+            {
+              "rank": 4,
+              "object_id": 109,
+              "kind": "candidate",
+              "target_gain": -96.34033966064453,
+              "prob": 0.010315068066120148
+            },
+            {
+              "rank": 3,
+              "object_id": 1,
+              "kind": "candidate",
+              "target_gain": -99.07369995117188,
+              "prob": 0.20718370378017426
+            },
+            {
+              "rank": 2,
+              "object_id": 117,
+              "kind": "candidate",
+              "target_gain": -79.71432495117188,
+              "prob": 0.059359122067689896
+            },
+            {
+              "rank": 1,
+              "object_id": 131,
+              "kind": "candidate",
+              "target_gain": 0.031058788299560547,
+              "prob": 0.723142147064209
+            }
+          ],
+          "selected_object_id": 131
+        },
+        "final_call": {
+          "stage": "final",
+          "options": [
+            {
+              "rank": 13,
+              "object_id": 33,
+              "kind": "candidate",
+              "target_gain": -277.35614013671875,
+              "prob": 0.05250728502869606
+            },
+            {
+              "rank": 0,
+              "object_id": -1,
+              "kind": "p1_keep",
+              "target_gain": 0.0,
+              "prob": 0.6396697163581848
+            },
+            {
+              "rank": 1,
+              "object_id": 131,
+              "kind": "candidate",
+              "target_gain": 0.031058788299560547,
+              "prob": 0.3021585941314697
+            },
+            {
+              "rank": 5,
+              "object_id": 122,
+              "kind": "candidate",
+              "target_gain": -95.65756225585938,
+              "prob": 0.00013015254808124155
+            },
+            {
+              "rank": 12,
+              "object_id": 120,
+              "kind": "candidate",
+              "target_gain": -196.09564208984375,
+              "prob": 0.005534227471798658
+            }
+          ],
+          "selected_object_id": -1
+        },
+        "no_text_choice": {
+          "selected_object_id": 33,
+          "selected_kind": "candidate"
+        }
+      },
+      {
+        "clip_index": 1486,
+        "task": 245,
+        "fold": 2,
+        "video": "0bf9315df9d5",
+        "online_clip": 1,
+        "expression": "Zebra moving from center to right, then right to left",
+        "best_object_id": 58,
+        "best_rank": 2,
+        "best_gain": 21.62162208557129,
+        "selected_object_id": 2,
+        "selected_kind": "candidate",
+        "selected_gain": -3.7457785606384277,
+        "lost_gain": 21.62162208557129,
+        "category": "selected_negative_candidate",
+        "stage": "final_misselected_best",
+        "group_call": {
+          "stage": "group_0",
+          "options": [
+            {
+              "rank": 3,
+              "object_id": 65,
+              "kind": "candidate",
+              "target_gain": 0.0,
+              "prob": 0.006455992814153433
+            },
+            {
+              "rank": 2,
+              "object_id": 58,
+              "kind": "candidate",
+              "target_gain": 21.62162208557129,
+              "prob": 0.9581542611122131
+            },
+            {
+              "rank": 1,
+              "object_id": 57,
+              "kind": "candidate",
+              "target_gain": 0.0,
+              "prob": 0.028933752328157425
+            },
+            {
+              "rank": 4,
+              "object_id": 13,
+              "kind": "candidate",
+              "target_gain": 0.0,
+              "prob": 0.006455992814153433
+            }
+          ],
+          "selected_object_id": 58
+        },
+        "final_call": {
+          "stage": "final",
+          "options": [
+            {
+              "rank": 8,
+              "object_id": 11,
+              "kind": "candidate",
+              "target_gain": 0.0,
+              "prob": 0.0015332557959482074
+            },
+            {
+              "rank": 11,
+              "object_id": 62,
+              "kind": "candidate",
+              "target_gain": -3.7457785606384277,
+              "prob": 0.3751753270626068
+            },
+            {
+              "rank": 16,
+              "object_id": 2,
+              "kind": "candidate",
+              "target_gain": -3.7457785606384277,
+              "prob": 0.6185595393180847
+            },
+            {
+              "rank": 0,
+              "object_id": -1,
+              "kind": "p1_keep",
+              "target_gain": 0.0,
+              "prob": 0.004167821258306503
+            },
+            {
+              "rank": 2,
+              "object_id": 58,
+              "kind": "candidate",
+              "target_gain": 21.62162208557129,
+              "prob": 0.0005640533054247499
+            }
+          ],
+          "selected_object_id": 2
+        },
+        "no_text_choice": {
+          "selected_object_id": 62,
+          "selected_kind": "candidate"
+        }
+      },
+      {
+        "clip_index": 807,
+        "task": 130,
+        "fold": 1,
+        "video": "2cca03847f3e",
+        "online_clip": 7,
+        "expression": "The tiger pacing to and fro on the right side of the enclosure.",
+        "best_object_id": 40,
+        "best_rank": 9,
+        "best_gain": 575.168701171875,
+        "selected_object_id": 3,
+        "selected_kind": "candidate",
+        "selected_gain": -181.5473175048828,
+        "lost_gain": 575.168701171875,
+        "category": "selected_negative_candidate",
+        "stage": "final_misselected_best",
+        "group_call": {
+          "stage": "group_2",
+          "options": [
+            {
+              "rank": 10,
+              "object_id": 168,
+              "kind": "candidate",
+              "target_gain": -53.71502685546875,
+              "prob": 0.00020309763203840703
+            },
+            {
+              "rank": 11,
+              "object_id": 38,
+              "kind": "candidate",
+              "target_gain": -163.90005493164062,
+              "prob": 0.0007088803686201572
+            },
+            {
+              "rank": 12,
+              "object_id": 180,
+              "kind": "candidate",
+              "target_gain": -181.5473175048828,
+              "prob": 0.0009102204348891973
+            },
+            {
+              "rank": 9,
+              "object_id": 40,
+              "kind": "candidate",
+              "target_gain": 575.168701171875,
+              "prob": 0.9981778860092163
+            }
+          ],
+          "selected_object_id": 40
+        },
+        "final_call": {
+          "stage": "final",
+          "options": [
+            {
+              "rank": 9,
+              "object_id": 40,
+              "kind": "candidate",
+              "target_gain": 575.168701171875,
+              "prob": 0.005885629449039698
+            },
+            {
+              "rank": 13,
+              "object_id": 130,
+              "kind": "candidate",
+              "target_gain": -178.35162353515625,
+              "prob": 0.002165202284231782
+            },
+            {
+              "rank": 0,
+              "object_id": -1,
+              "kind": "p1_keep",
+              "target_gain": 0.0,
+              "prob": 0.09206673502922058
+            },
+            {
+              "rank": 4,
+              "object_id": 3,
+              "kind": "candidate",
+              "target_gain": -181.5473175048828,
+              "prob": 0.8735048770904541
+            },
+            {
+              "rank": 8,
+              "object_id": 4,
+              "kind": "candidate",
+              "target_gain": 562.501220703125,
+              "prob": 0.026377562433481216
+            }
+          ],
+          "selected_object_id": 3
+        },
+        "no_text_choice": {
+          "selected_object_id": 3,
+          "selected_kind": "candidate"
+        }
+      }
+    ]
+  }
+}

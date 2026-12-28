@@ -1,0 +1,286 @@
+{
+  "protocol": {
+    "offline_diagnostic_only": true,
+    "not_for_online": true,
+    "single_candidate_prompt": true,
+    "cases": [
+      "464:4",
+      "245:1",
+      "130:7",
+      "224:3"
+    ],
+    "calls": 130,
+    "elapsed_sec": 13.09647582191974,
+    "peak_gpu_bytes": 19176872448
+  },
+  "cases": {
+    "464:4": {
+      "candidates": 37,
+      "top1_object_id": 1,
+      "top1_p_yes": 0.9399133324623108,
+      "top1_mean_iou": 0.0,
+      "best_mean_iou": 0.7873231109168609,
+      "top1_correct": false,
+      "top3_has_correct": false,
+      "best_rank": 34,
+      "top5": [
+        {
+          "task": 464,
+          "online_clip": 4,
+          "video": "e5f267671dcf",
+          "expression": "The duck that began the journey from the rearmost position.",
+          "object_id": 1,
+          "p_yes": 0.9399133324623108,
+          "mean_iou": 0.0,
+          "max_iou": 0.0,
+          "masked_frames": 8
+        },
+        {
+          "task": 464,
+          "online_clip": 4,
+          "video": "e5f267671dcf",
+          "expression": "The duck that began the journey from the rearmost position.",
+          "object_id": 23,
+          "p_yes": 0.9399133324623108,
+          "mean_iou": 0.0,
+          "max_iou": 0.0,
+          "masked_frames": 6
+        },
+        {
+          "task": 464,
+          "online_clip": 4,
+          "video": "e5f267671dcf",
+          "expression": "The duck that began the journey from the rearmost position.",
+          "object_id": 3,
+          "p_yes": 0.9241418242454529,
+          "mean_iou": 0.0,
+          "max_iou": 0.0,
+          "masked_frames": 8
+        },
+        {
+          "task": 464,
+          "online_clip": 4,
+          "video": "e5f267671dcf",
+          "expression": "The duck that began the journey from the rearmost position.",
+          "object_id": 6,
+          "p_yes": 0.9241418242454529,
+          "mean_iou": 0.0,
+          "max_iou": 0.0,
+          "masked_frames": 8
+        },
+        {
+          "task": 464,
+          "online_clip": 4,
+          "video": "e5f267671dcf",
+          "expression": "The duck that began the journey from the rearmost position.",
+          "object_id": 19,
+          "p_yes": 0.9241418242454529,
+          "mean_iou": 0.0,
+          "max_iou": 0.0,
+          "masked_frames": 3
+        }
+      ]
+    },
+    "245:1": {
+      "candidates": 36,
+      "top1_object_id": 2,
+      "top1_p_yes": 0.22270014882087708,
+      "top1_mean_iou": 0.0,
+      "best_mean_iou": 0.8948633053576929,
+      "top1_correct": false,
+      "top3_has_correct": false,
+      "best_rank": 15,
+      "top5": [
+        {
+          "task": 245,
+          "online_clip": 1,
+          "video": "0bf9315df9d5",
+          "expression": "Zebra moving from center to right, then right to left",
+          "object_id": 2,
+          "p_yes": 0.22270014882087708,
+          "mean_iou": 0.0,
+          "max_iou": 0.0,
+          "masked_frames": 8
+        },
+        {
+          "task": 245,
+          "online_clip": 1,
+          "video": "0bf9315df9d5",
+          "expression": "Zebra moving from center to right, then right to left",
+          "object_id": 22,
+          "p_yes": 0.22270014882087708,
+          "mean_iou": 0.0,
+          "max_iou": 0.0,
+          "masked_frames": 8
+        },
+        {
+          "task": 245,
+          "online_clip": 1,
+          "video": "0bf9315df9d5",
+          "expression": "Zebra moving from center to right, then right to left",
+          "object_id": 23,
+          "p_yes": 0.22270014882087708,
+          "mean_iou": 0.0,
+          "max_iou": 0.0,
+          "masked_frames": 3
+        },
+        {
+          "task": 245,
+          "online_clip": 1,
+          "video": "0bf9315df9d5",
+          "expression": "Zebra moving from center to right, then right to left",
+          "object_id": 21,
+          "p_yes": 0.18242551386356354,
+          "mean_iou": 0.0,
+          "max_iou": 0.0,
+          "masked_frames": 3
+        },
+        {
+          "task": 245,
+          "online_clip": 1,
+          "video": "0bf9315df9d5",
+          "expression": "Zebra moving from center to right, then right to left",
+          "object_id": 39,
+          "p_yes": 0.11920291930437088,
+          "mean_iou": 0.0,
+          "max_iou": 0.0,
+          "masked_frames": 8
+        }
+      ]
+    },
+    "130:7": {
+      "candidates": 39,
+      "top1_object_id": 21,
+      "top1_p_yes": 0.851952850818634,
+      "top1_mean_iou": 0.0,
+      "best_mean_iou": 0.8649445140218444,
+      "top1_correct": false,
+      "top3_has_correct": false,
+      "best_rank": 17,
+      "top5": [
+        {
+          "task": 130,
+          "online_clip": 7,
+          "video": "2cca03847f3e",
+          "expression": "The tiger pacing to and fro on the right side of the enclosure.",
+          "object_id": 21,
+          "p_yes": 0.851952850818634,
+          "mean_iou": 0.0,
+          "max_iou": 0.0,
+          "masked_frames": 8
+        },
+        {
+          "task": 130,
+          "online_clip": 7,
+          "video": "2cca03847f3e",
+          "expression": "The tiger pacing to and fro on the right side of the enclosure.",
+          "object_id": 28,
+          "p_yes": 0.851952850818634,
+          "mean_iou": 0.0,
+          "max_iou": 0.0,
+          "masked_frames": 8
+        },
+        {
+          "task": 130,
+          "online_clip": 7,
+          "video": "2cca03847f3e",
+          "expression": "The tiger pacing to and fro on the right side of the enclosure.",
+          "object_id": 36,
+          "p_yes": 0.8175744414329529,
+          "mean_iou": 0.0,
+          "max_iou": 0.0,
+          "masked_frames": 8
+        },
+        {
+          "task": 130,
+          "online_clip": 7,
+          "video": "2cca03847f3e",
+          "expression": "The tiger pacing to and fro on the right side of the enclosure.",
+          "object_id": 24,
+          "p_yes": 0.7772998809814453,
+          "mean_iou": 0.0015369366656629532,
+          "max_iou": 0.00823045267489712,
+          "masked_frames": 8
+        },
+        {
+          "task": 130,
+          "online_clip": 7,
+          "video": "2cca03847f3e",
+          "expression": "The tiger pacing to and fro on the right side of the enclosure.",
+          "object_id": 34,
+          "p_yes": 0.7772998809814453,
+          "mean_iou": 0.0,
+          "max_iou": 0.0,
+          "masked_frames": 8
+        }
+      ]
+    },
+    "224:3": {
+      "candidates": 18,
+      "top1_object_id": 4,
+      "top1_p_yes": 0.7310585379600525,
+      "top1_mean_iou": 0.0023397430982057387,
+      "best_mean_iou": 0.015432872503840246,
+      "top1_correct": false,
+      "top3_has_correct": false,
+      "best_rank": 8,
+      "top5": [
+        {
+          "task": 224,
+          "online_clip": 3,
+          "video": "bb74207d59fb",
+          "expression": "a girl is crying ",
+          "object_id": 4,
+          "p_yes": 0.7310585379600525,
+          "mean_iou": 0.0023397430982057387,
+          "max_iou": 0.010954616588419406,
+          "masked_frames": 4
+        },
+        {
+          "task": 224,
+          "online_clip": 3,
+          "video": "bb74207d59fb",
+          "expression": "a girl is crying ",
+          "object_id": 19,
+          "p_yes": 0.04742587357759476,
+          "mean_iou": 0.0001923076923076923,
+          "max_iou": 0.0015384615384615385,
+          "masked_frames": 2
+        },
+        {
+          "task": 224,
+          "online_clip": 3,
+          "video": "bb74207d59fb",
+          "expression": "a girl is crying ",
+          "object_id": 14,
+          "p_yes": 0.01798621006309986,
+          "mean_iou": 0.0,
+          "max_iou": 0.0,
+          "masked_frames": 8
+        },
+        {
+          "task": 224,
+          "online_clip": 3,
+          "video": "bb74207d59fb",
+          "expression": "a girl is crying ",
+          "object_id": 30,
+          "p_yes": 0.014063626527786255,
+          "mean_iou": 0.0,
+          "max_iou": 0.0,
+          "masked_frames": 1
+        },
+        {
+          "task": 224,
+          "online_clip": 3,
+          "video": "bb74207d59fb",
+          "expression": "a girl is crying ",
+          "object_id": 12,
+          "p_yes": 0.01098694372922182,
+          "mean_iou": 0.0,
+          "max_iou": 0.0,
+          "masked_frames": 5
+        }
+      ]
+    }
+  }
+}

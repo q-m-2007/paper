@@ -77,3 +77,15 @@ below what is needed to release the oracle space.  Per the predeclared
 gate, this route is stopped rather than turning a weak semantic signal
 into another threshold-tuning cycle.
 
+## 2026-12-28: the model was selecting via mask ease, not text identity
+
+The old gain label was not an identity label.  Tolerance boundary F can
+mark a tiny mask with zero GT overlap as beneficial: 14.3% of hybrid and
+29.2% of pure beneficial rows occur where no candidate has IoU>=0.5.
+Direct identity supervision on raw SAM3 `obj_ptr/maskmem + mean RoBERTa`
+still failed: real text and random text both gave 21.4% clip Top-1.
+The representation learns visual tracking priors but no phrase-to-region
+binding.  The next test must use mask-region dense visual tokens and full
+text tokens with identity contrastive supervision; further threshold or
+gate tuning cannot solve this representation gap.
+
