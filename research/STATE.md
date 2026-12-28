@@ -1,6 +1,6 @@
 # ICME / RVOS Research State
 
-Updated: 2026-12-28 13:10 CST
+Updated: 2026-12-28 13:55 CST
 
 - Current route status: stopped at the five-fold selector gate. The
   full529 causal candidate pool and its audits are complete, but no causal
@@ -76,11 +76,29 @@ Updated: 2026-12-28 13:10 CST
   inputs were mixed `True 96 / False 433`.  Audit found negligible
   relation to oracle gain and no causal/denominator effect, but formal
   reports must preserve the source config.
-- Next bounded direction: train a causal, lightweight mask-region
-  vision-language track identity model on train529 using real
-  different-target text pairs and role-swap hard negatives, then test
-  actual five-fold OOF ΔJ&F; do not use Qwen3-VL online and do not
-  touch sealed sets.
+- Follow-up direction: natural-distribution Top-16 semantic reranking
+  with a frozen VLM; executed and stopped by gate below.
+- Top-16 causal semantic reranking MVP is complete and STOPPED by the
+  predeclared gate.  Frozen HGB-L1 shortlist has `3278` clips / `52441`
+  records and perfect Top16 +P1 Oracle `+3.56113`.  On full529, frozen
+  Qwen3-VL 4B offline tournament (same visual permutation for all text
+  controls) gave actual / Oracle-gated ΔJ&F:
+  - real text: `-6.35510` / `+0.71261` (5 folds `+0.636 / +0.585 /
+    +0.767 / +0.873 / +0.737`; W/L/T `216/0/313`; video bootstrap
+    `[+0.537, +0.899]`);
+  - no text: `-7.87207` / `+0.79943`;
+  - swapped text: `-7.88690` / `+0.47930`.
+  Text has a real effect on raw decisions (`real-no_text` actual CI
+  `[+0.84,+2.21]`; `real-swapped` actual CI `[+0.67,+2.42]`), but the
+  VLM's selected Top-1 + Oracle gate is only `+0.713 < +1.8`; route is
+  closed and no risk-threshold fitting or cross-domain tuning is started.
+  Independent audit confirms evaluation arithmetic, 529 denominator,
+  risk slices and bootstrap; it also marks the shortlist protocol
+  non-compliant under strict K=8 because numeric persistent `object_id`
+  was present in HGB input and tie-break.  Boundary-ID reversal changes
+  Top16 Oracle by only `0.00294` J&F, so the stop conclusion is retained
+  for this implementation but is not a universal claim about all strict
+  K=8 Top-16 semantic rerankers.
 - Historical best verified comparable result remains the audited 409-only
   `clip_set_selector_v2` IoU 2-epoch margin-1.25 arm: `+0.41130` J&F
   (folds `+0.42565 / +0.00230 / +0.04818 / +1.10666`); it is not a

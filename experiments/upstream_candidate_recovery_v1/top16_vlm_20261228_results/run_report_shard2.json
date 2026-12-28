@@ -1,0 +1,12 @@
+{
+  "model": "/mnt/data0/qiaomai/Documents/pretrained/Qwen3-VL-4B-Instruct",
+  "offline_diagnostic_only": true,
+  "not_for_online": true,
+  "shard_index": 2,
+  "shard_count": 3,
+  "smoke": false,
+  "clips": 1092,
+  "calls": 15485,
+  "elapsed_sec": 1698.4886348838918,
+  "peak_gpu_bytes": 14281186304
+}

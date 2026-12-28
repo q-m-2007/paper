@@ -36,6 +36,9 @@
   shift `+0.539` CI `[0.378,0.699]`.  Correct-text Oracle-gated mean
   clip gain `+14.916` diagnostic only.  This is evidence of signal, not
   a new best system.
+- Natural full529 Top16 semantic reranking (offline Qwen3-VL 4B):
+  actual real-text `-6.35510` J&F; Oracle-gated `+0.71261`, below the
+  `+1.8` stop line.  No method is promoted.
 
 ## Best verified five-fold selector attempt
 

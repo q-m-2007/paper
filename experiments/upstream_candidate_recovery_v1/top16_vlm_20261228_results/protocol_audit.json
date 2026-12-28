@@ -1,0 +1,45 @@
+{
+  "pass": true,
+  "clip_count": 3278,
+  "shortlist_records": 52441,
+  "choice_rows": 9834,
+  "call_rows": 46457,
+  "expected_call_rows": 46457,
+  "final_calls_checked": 9292,
+  "group_order_checks": 24054,
+  "group_order_consistency": 24054,
+  "selected_kind_counts": {
+    "no_text": {
+      "p1_keep": 1115,
+      "candidate": 2163
+    },
+    "real_text": {
+      "candidate": 2054,
+      "p1_keep": 1224
+    },
+    "swapped_text": {
+      "p1_keep": 1258,
+      "candidate": 2020
+    }
+  },
+  "selected_candidate_distinct": {
+    "no_text": 329,
+    "real_text": 332,
+    "swapped_text": 345
+  },
+  "artifact_sha256": {
+    "hgb_l1_top16_shortlist_full529_v1/shortlist_manifest.json": "3c2db969c87e7a7592361a06cfd0af83f6b3ab7d0d7a2fb9110e8a47c4734f44",
+    "hgb_l1_top16_vlm_full529_v1/choices_shard0.jsonl": "4d3ebb410d4615468710ee8095149e92ea21c50381f39543fdaf6fd868fd6eef",
+    "hgb_l1_top16_vlm_full529_v1/choices_shard1.jsonl": "cf499641a4e02df2ad07e574bc88af7911c7eb5b5be5425385b8f89529020bed",
+    "hgb_l1_top16_vlm_full529_v1/choices_shard2.jsonl": "de539b9c476828945c46b0cda45e5417ba5213ea3f2cd5ec9bad9cd2422126ec",
+    "hgb_l1_top16_vlm_full529_v1/calls_shard0.jsonl": "00a883af3a88fb5f71b3c45def1864c1ca8002cbc3d27b236b7ee46a6d699588",
+    "hgb_l1_top16_vlm_full529_v1/calls_shard1.jsonl": "0bd6a3310b904e2d5a540034511d4e74ca4ef335febe820684e98d7b55359132",
+    "hgb_l1_top16_vlm_full529_v1/calls_shard2.jsonl": "116171291c34ec2d7d5ffb64d762c3ed205469a7956fd9bebaedc5383eaa14b7",
+    "hgb_l1_top16_vlm_full529_v1/run_meta_shard0.json": "64abf330531278269819d2825f532829dff9eb200e05abe28f97c4d2d729a17c",
+    "hgb_l1_top16_vlm_full529_v1/run_meta_shard1.json": "34a034310e4924db1b3906700c7f8f24108ed116206dca373f45ca80dd1d21c8",
+    "hgb_l1_top16_vlm_full529_v1/run_meta_shard2.json": "f912a08759dab992fb053b27e5be4169bd9d914835aeab2ea84a0a1e42c76cd5",
+    "hgb_l1_top16_vlm_full529_v1/run_report_shard0.json": "47e56387d60c479de323c80b70fbdabbb4285c8bbfabf8cc458371aa5cffa262",
+    "hgb_l1_top16_vlm_full529_v1/run_report_shard1.json": "a76f341b81be4db37ee40614e938fcefda6038425aeb315dc7129da5aaba30a3",
+    "hgb_l1_top16_vlm_full529_v1/run_report_shard2.json": "53b423a398703b7421c3bb1bf752ace35d496d576d6958c4ffc45a3e124c9996"
+  }
+}

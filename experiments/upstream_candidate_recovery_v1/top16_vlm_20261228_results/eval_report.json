@@ -1,0 +1,274 @@
+{
+  "protocol": {
+    "name": "evaluate_hgb_top16_vlm_full529_v1",
+    "strictly_causal_k8": true,
+    "split": "full train529 exact96, video-grouped five folds",
+    "shortlist": "hgb_l1_top16_shortlist_full529_v1/shortlist_manifest.json",
+    "shortlist_candidate_records": 52441,
+    "control_order": [
+      "no_text",
+      "real_text",
+      "swapped_text"
+    ],
+    "action_semantics": "selected track replaces P1 only on its nonempty eligible frames inside the current clip; P1 retained elsewhere; selected P1 option is exact KEEP",
+    "oracle_gate": "apply selected candidate only when exact96 current-clip J&F exceeds P1; diagnostic only, not deployable",
+    "p1_baseline_exact96_all_frames_task_macro": 61.26771081327012,
+    "swapped_selection_change_rate": 0.7046783625730995,
+    "swapped_available_clips": 2736,
+    "n_clips": 3278
+  },
+  "controls": {
+    "no_text": {
+      "actual": {
+        "absolute_jf_all_frames_task_macro": 53.39564242909615,
+        "delta_jf_all_frames_task_macro": -7.872068384173973,
+        "by_fold": {
+          "0": -7.807448003240603,
+          "1": -8.391909128097057,
+          "2": -7.233354172487849,
+          "3": -7.423231159778992,
+          "4": -8.378394072282799
+        },
+        "worst_fold": -8.391909128097057,
+        "wins": 67,
+        "losses": 403,
+        "ties": 59,
+        "video_bootstrap_ci95": [
+          -8.754863048759786,
+          -7.048591901992538
+        ]
+      },
+      "oracle_gate": {
+        "absolute_jf_all_frames_task_macro": 62.06714147995911,
+        "delta_jf_all_frames_task_macro": 0.7994306666889892,
+        "by_fold": {
+          "0": 0.6747546051133326,
+          "1": 0.5260891535378484,
+          "2": 1.0956144193875013,
+          "3": 1.1269683664043277,
+          "4": 0.6633349277982268
+        },
+        "worst_fold": 0.5260891535378484,
+        "wins": 207,
+        "losses": 0,
+        "ties": 322,
+        "video_bootstrap_ci95": [
+          0.6065267939050605,
+          1.0082232805754037
+        ]
+      },
+      "risk_slices": {
+        "gt_empty": {
+          "delta_jf_task_macro_actual": 0.0,
+          "delta_jf_task_macro_gate": 0.0,
+          "tasks": 220,
+          "frames": 3331
+        },
+        "p1_high_quality_clip": {
+          "delta_jf_task_macro_actual": -13.490080421741528,
+          "delta_jf_task_macro_gate": 0.31738658192033253,
+          "tasks": 341,
+          "frames": 13162
+        },
+        "small_target_area_lt_1pct": {
+          "delta_jf_task_macro_actual": -9.706606092768725,
+          "delta_jf_task_macro_gate": 1.0592991242623093,
+          "tasks": 248,
+          "frames": 4845
+        },
+        "p1_empty": {
+          "delta_jf_task_macro_actual": 0.0,
+          "delta_jf_task_macro_gate": 0.0,
+          "tasks": 186,
+          "frames": 1196
+        }
+      }
+    },
+    "real_text": {
+      "actual": {
+        "absolute_jf_all_frames_task_macro": 54.91261135448924,
+        "delta_jf_all_frames_task_macro": -6.355099458780874,
+        "by_fold": {
+          "0": -7.069861406621513,
+          "1": -6.359321232854236,
+          "2": -5.4368317550229746,
+          "3": -7.081973059866409,
+          "4": -5.639183828261711
+        },
+        "worst_fold": -7.081973059866409,
+        "wins": 69,
+        "losses": 401,
+        "ties": 59,
+        "video_bootstrap_ci95": [
+          -7.036612674614668,
+          -5.681216109390685
+        ]
+      },
+      "oracle_gate": {
+        "absolute_jf_all_frames_task_macro": 61.98031610279466,
+        "delta_jf_all_frames_task_macro": 0.7126052895245365,
+        "by_fold": {
+          "0": 0.6363656870994584,
+          "1": 0.5851123691420286,
+          "2": 0.76653023042981,
+          "3": 0.8729581867350866,
+          "4": 0.7372117126965809
+        },
+        "worst_fold": 0.5851123691420286,
+        "wins": 216,
+        "losses": 0,
+        "ties": 313,
+        "video_bootstrap_ci95": [
+          0.537286969407035,
+          0.8988760350320252
+        ]
+      },
+      "risk_slices": {
+        "gt_empty": {
+          "delta_jf_task_macro_actual": 0.0,
+          "delta_jf_task_macro_gate": 0.0,
+          "tasks": 220,
+          "frames": 3331
+        },
+        "p1_high_quality_clip": {
+          "delta_jf_task_macro_actual": -11.237682656177274,
+          "delta_jf_task_macro_gate": 0.23569283356091308,
+          "tasks": 341,
+          "frames": 13162
+        },
+        "small_target_area_lt_1pct": {
+          "delta_jf_task_macro_actual": -4.571768683608592,
+          "delta_jf_task_macro_gate": 1.242819017290616,
+          "tasks": 248,
+          "frames": 4845
+        },
+        "p1_empty": {
+          "delta_jf_task_macro_actual": 0.0,
+          "delta_jf_task_macro_gate": 0.0,
+          "tasks": 186,
+          "frames": 1196
+        }
+      }
+    },
+    "swapped_text": {
+      "actual": {
+        "absolute_jf_all_frames_task_macro": 53.380814377120274,
+        "delta_jf_all_frames_task_macro": -7.886896436149846,
+        "by_fold": {
+          "0": -8.055639031266002,
+          "1": -8.671263136472719,
+          "2": -6.069815157758395,
+          "3": -8.13612734913943,
+          "4": -8.207721799252075
+        },
+        "worst_fold": -8.671263136472719,
+        "wins": 32,
+        "losses": 341,
+        "ties": 156,
+        "video_bootstrap_ci95": [
+          -8.856305372206831,
+          -6.9443379351675505
+        ]
+      },
+      "oracle_gate": {
+        "absolute_jf_all_frames_task_macro": 61.747006006089286,
+        "delta_jf_all_frames_task_macro": 0.47929519281916305,
+        "by_fold": {
+          "0": 0.6908026149046492,
+          "1": 0.3092560857709069,
+          "2": 0.4082179783821835,
+          "3": 0.5058351215562115,
+          "4": 0.45735903224889296
+        },
+        "worst_fold": 0.3092560857709069,
+        "wins": 120,
+        "losses": 0,
+        "ties": 409,
+        "video_bootstrap_ci95": [
+          0.31875244621839754,
+          0.6620814508007954
+        ]
+      },
+      "risk_slices": {
+        "gt_empty": {
+          "delta_jf_task_macro_actual": 0.0,
+          "delta_jf_task_macro_gate": 0.0,
+          "tasks": 220,
+          "frames": 3331
+        },
+        "p1_high_quality_clip": {
+          "delta_jf_task_macro_actual": -13.864574566328942,
+          "delta_jf_task_macro_gate": 0.12102473400375131,
+          "tasks": 341,
+          "frames": 13162
+        },
+        "small_target_area_lt_1pct": {
+          "delta_jf_task_macro_actual": -8.464824484538227,
+          "delta_jf_task_macro_gate": 0.6643087111578925,
+          "tasks": 248,
+          "frames": 4845
+        },
+        "p1_empty": {
+          "delta_jf_task_macro_actual": 0.0,
+          "delta_jf_task_macro_gate": 0.0,
+          "tasks": 186,
+          "frames": 1196
+        }
+      }
+    }
+  },
+  "bootstrap": {
+    "draws": 10000,
+    "seed": 2026,
+    "videos": 529,
+    "ci95": {
+      "no_text_actual": [
+        -8.754863048759786,
+        -7.048591901992538
+      ],
+      "real_text_actual": [
+        -7.036612674614668,
+        -5.681216109390685
+      ],
+      "swapped_text_actual": [
+        -8.856305372206831,
+        -6.9443379351675505
+      ],
+      "no_text_oracle_gate": [
+        0.6065267939050605,
+        1.0082232805754037
+      ],
+      "real_text_oracle_gate": [
+        0.537286969407035,
+        0.8988760350320252
+      ],
+      "swapped_text_oracle_gate": [
+        0.31875244621839754,
+        0.6620814508007954
+      ]
+    },
+    "paired_ci95": {
+      "real_text_minus_no_text_actual": [
+        0.8403891689697344,
+        2.2062707036775686
+      ],
+      "real_text_minus_no_text_oracle_gate": [
+        -0.26703893080463526,
+        0.08672870780549724
+      ],
+      "real_text_minus_swapped_text_actual": [
+        0.6654223495067513,
+        2.424670562719812
+      ],
+      "real_text_minus_swapped_text_oracle_gate": [
+        0.014525743422049101,
+        0.43950185692211374
+      ]
+    }
+  },
+  "swapped_available_task_subset": {
+    "tasks": 412,
+    "actual_delta_jf": -10.126621880396284,
+    "oracle_gate_delta_jf": 0.6154057208770323
+  }
+}

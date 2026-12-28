@@ -88,8 +88,33 @@
   correct identity accuracy, so the current clip has the needed
   information; the missing ingredient is representation/decision
   quality and bias removal.
-- Next route is open only for a lightweight causal mask-region
+- The next route was opened only for a lightweight causal mask-region
   vision-language identity model with real different-target pairs and
   role-swap hard negatives.  Reopen criteria remain actual five-fold
   OOF ΔJ&F >= +1.8, all folds positive, no risk-slice degradation.
+
+## 2026-12-28 13:55 | Top16 VLM semantic reranking stop
+
+- Froze the natural-distribution HGB-L1 Top16 shortlist:
+  `3278` clips, `52441` rows, no GT filter and no old gate prefilter;
+  Top16 perfect + P1 oracle `+3.56113` (folds
+  `3.619/3.217/4.379/3.700/3.011`).
+- Ran frozen Qwen3-VL 4B offline group tournament (4 candidates per
+  group, final with P1) on all `3278 x 3` controls.  Protocol audit
+  passed `9834` choices and `46457` calls; visual order was identical
+  across text controls (`24054/24054` checks).
+- Full529 exact96: real text actual `-6.35510`, Oracle gate `+0.71261`
+  (W/L/T `216/0/313`, bootstrap CI `[+0.537,+0.899]`); no-text actual
+  `-7.87207`, gate `+0.79943`; swapped actual `-7.88690`, gate `+0.47930`.
+- Real text improved raw actual decisions relative to no text/swap
+  (paired CIs positive), but did not release enough Oracle headroom.
+  Because real-text Top1+Oracle gate is below `+1.8`, the predeclared
+  stop rule triggers.  Stop this route; do not tune thresholds, train
+  a new gate, or start cross-domain calibration from this result.
+- Independent audit passes the evaluation arithmetic and stop decision,
+  but flags numeric persistent `object_id` in the HGB shortlist input
+  and tie-break as non-compliant with strict K=8.  Sensitivity is small
+  (`0.00294` J&F), so the stop conclusion remains implementation-level;
+  future work must remove numeric IDs and use current-clip content
+  hashes before revisiting this direction.
 

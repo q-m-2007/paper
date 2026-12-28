@@ -1,0 +1,83 @@
+{
+  "protocol": {
+    "name": "hgb_l1_top16_shortlist_full529_v1",
+    "split": "MeViS train529 video-grouped OOF",
+    "source_scores": "clip_tracklet_selector_full529_v1/tracklet_scores.npz",
+    "top_k": 16,
+    "candidate_ranking": "pred_hgb_l1 desc, valid entry count desc, object_id asc",
+    "gt_used_for_shortlist": false,
+    "p1_keep_action": true,
+    "swap_selection": "real different expression in the same video; prefer strictly disjoint target anno_id; if unavailable mark swap unavailable and keep P1 in that control; then SHA-256 seed=2026"
+  },
+  "clip_count": 3278,
+  "candidate_records": 52441,
+  "oracle_by_k": {
+    "1": {
+      "delta_jf": 0.6669007186594719,
+      "by_fold": {
+        "0": 0.6276704605761022,
+        "1": 0.5043192679494769,
+        "2": 0.8420156361246656,
+        "3": 0.5857296084891815,
+        "4": 0.8119571947216351
+      },
+      "wins": 325,
+      "losses": 0,
+      "ties": 204
+    },
+    "2": {
+      "delta_jf": 0.8363718151373474,
+      "by_fold": {
+        "0": 0.8430401041810195,
+        "1": 0.6509872356320764,
+        "2": 1.0906877290034782,
+        "3": 0.7187102514937765,
+        "4": 0.9182694602097327
+      },
+      "wins": 340,
+      "losses": 0,
+      "ties": 189
+    },
+    "4": {
+      "delta_jf": 1.125802581564176,
+      "by_fold": {
+        "0": 1.1959335391023103,
+        "1": 0.9927481039893961,
+        "2": 1.4504509378669632,
+        "3": 0.9505386125810505,
+        "4": 1.0707851698317734
+      },
+      "wins": 370,
+      "losses": 0,
+      "ties": 159
+    },
+    "8": {
+      "delta_jf": 1.8666855846455723,
+      "by_fold": {
+        "0": 1.9493464135602558,
+        "1": 1.7946280924569877,
+        "2": 2.1754883857950573,
+        "3": 1.8898030840795557,
+        "4": 1.5542008682840052
+      },
+      "wins": 394,
+      "losses": 0,
+      "ties": 135
+    },
+    "16": {
+      "delta_jf": 3.5611340960150923,
+      "by_fold": {
+        "0": 3.6192961787285287,
+        "1": 3.2165465724349334,
+        "2": 4.37886863071267,
+        "3": 3.700424106044339,
+        "4": 3.0111183464366635
+      },
+      "wins": 409,
+      "losses": 0,
+      "ties": 120
+    }
+  },
+  "swap_available_clips": 2736,
+  "swap_disjoint_target_clips": 2736
+}

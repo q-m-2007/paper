@@ -64,3 +64,16 @@ stable identity choice.  The offline Qwen diagnostic also showed strong
 A/B color/position bias (`role-swap consistency` about `70%`), which must
 be explicitly controlled in the next causal lightweight model.
 
+## 2026-12-28: enough candidate headroom does not imply usable top-1 identity
+
+On the natural 529 distribution, a frozen HGB-L1 Top16 shortlist has
+perfect oracle headroom `+3.5611` J&F, so candidate availability is not the
+remaining bottleneck.  Yet a frozen VLM tournament over the same 16
+tracklets, even with an oracle keep/apply gate, reaches only `+0.7126`
+J&F.  The real text beats no-text and swapped text on raw decisions
+(pairwise actual differences `+1.52` and `+1.53` J&F with positive
+bootstrap intervals), but the identity selection precision is still far
+below what is needed to release the oracle space.  Per the predeclared
+gate, this route is stopped rather than turning a weak semantic signal
+into another threshold-tuning cycle.
+
