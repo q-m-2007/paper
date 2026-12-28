@@ -383,4 +383,11 @@ Updated: 2026-12-28 15:26 CST
   should not be taken to full793. Continue P1 only by training the
   baseline-internal representation/decision path itself; do not add
   external candidates or old P1/P2 architecture.
+- Dev32 decomposition shows a perfect P1 identity-only oracle is
+  `65.7825` (`+3.0164` expression-macro), a P2 same-identity quality
+  oracle is `+0.6191`, and the full fixed-replay branch oracle is
+  `+4.0401` expression-macro (`+5.0718` frame). On this slice even a
+  perfect identity-switch P1 cannot alone meet the full793 `+4.4`
+  target; internal identity training plus a P2 same-identity correction
+  path (or other both-wrong recovery) is required.
 

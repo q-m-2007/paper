@@ -327,6 +327,12 @@
 - Stop the "freeze baseline + glue gate" P1 implementation. Keep the
   internal dual-branch route open only for a trained baseline-internal
   representation/decision mechanism; no old external architecture.
+- Dev32 identity/pixel decomposition: perfect P1 identity-switch oracle
+  `+3.0164` expression-macro, P2 same-identity oracle `+0.6191`, full
+  fixed-replay branch oracle `+4.0401` expression / `+5.0718` frame.
+  Therefore a P1-only frozen gate is structurally insufficient for the
+  full793 `+4.4` objective; next work must train internal identity
+  representation and keep a P2 same-identity/both-wrong recovery path.
 
 ## 2026-12-28 19:23 | Internal pooled text-instance binding MVP failed
 

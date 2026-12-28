@@ -41,6 +41,32 @@ On dev32:
   prediction-IoU difference `0.541`, mask-overlap `0.410`,
   CME margin `0.579`.
 
+## Identity / Pixel-Quality Decomposition
+
+The dev32 result was further decomposed without adding any model:
+
+- Correctness at mask IoU >= 0.5: M-correct `1654`, L-correct `1368`,
+  M-only correct `390`, L-only correct `104`, both correct `1264`,
+  both wrong `481`.
+- At M/L mask IoU < 0.1 there are `508` conflict frames:
+  M-only correct `251`, L-only correct `61`, both wrong `196`,
+  both correct `0`. Best simple conflict AUROC is area difference
+  `0.717`; other branch-confidence/cosine measures are `0.50–0.70`.
+- A **perfect P1 identity-only oracle** (keep M whenever M is correct;
+  switch to L only when M is wrong and L is correct) gives dev32
+  expression-macro `J&F=65.7825`, only `+3.0164` over native.
+- A **P2 same-identity quality oracle** that may only improve
+  both-correct frames gives `+0.6191`.
+- The full fixed-replay branch oracle is `+4.0401` expression-macro
+  (`+5.0718` frame-fixed), showing that the remaining gain also depends
+  on same-identity pixel correction and/or both-wrong cases.
+
+Therefore, on dev32, even a perfect identity-switch P1 is below the
+`+4.4` full793 target. The next method cannot be a P1-only frozen glue
+gate; it must train the baseline-internal identity representation and
+jointly reserve a P2 same-identity correction path (or otherwise recover
+both-wrong frames). No full793 run is justified yet.
+
 ## Baseline Parity
 
 - The original `eval_checkpoint.py` run with the frozen

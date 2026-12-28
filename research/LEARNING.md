@@ -227,3 +227,12 @@ text-instance decision representation, not merely attaching a small
 classifier to frozen branch summaries. Stop before full793 until such an
 internal trained mechanism shows positive held-out development J&F.
 
+The dev32 `J>=0.5` decomposition separates identity from pixel quality:
+M-only correct `390` frames, L-only `104`, both correct `1264`, both
+wrong `481`. A perfect P1 identity-only oracle yields only `+3.016`
+expression-macro, while same-identity/both-wrong branch quality
+contributes the rest. This means a P1-only lightweight gate cannot be
+claimed to reach `57.1 -> 61.5`; internal representation training must
+be paired with P2/local pixel correction, and both must be judged by
+final J&F rather than intermediate ranking metrics.
+
