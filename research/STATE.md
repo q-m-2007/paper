@@ -134,4 +134,13 @@ Updated: 2026-12-28 13:55 CST
   AUROC `0.5187` (no 0.10 drop), phrase vs mean AUROC gain `+0.0061`
   (required >=0.05), Top-1 gain `+6.43pp` (required >=10pp).  Decision:
   STOP_REPRESENTATION_ROUTE; no swap gate, Oracle gate, or full529 run.
+- Literature review complete: successful primary methods do not use
+  frozen gain-ranked post-hoc heads.  SOLA preserves per-frame SAM2 object
+  tokens, full RoBERTa tokens, temporal/object attention and mIoU identity
+  pseudo-labels; SAMWISE/ReferDINO fuse text into dense visual/mask
+  features; DeRVOS decouples consistent trajectory generation from
+  multimodal understanding.  The only recommended next bounded route is
+  a SOLA-style causal sequential track selector on the language-agnostic
+  pure candidate bank, with external train-only views only after the
+  small gate.
 

@@ -100,3 +100,15 @@ Oracle, or full529 evaluation.  The missing ingredient is not merely
 more epochs on generic pixel features; it is a genuinely pretrained
 cross-modal region representation.
 
+## 2026-12-28: the literature says to stop post-hoc reranking, not stop the problem
+
+SOLA, SAMWISE, ReferDINO and DeRVOS all show the same structural point:
+language identity is learned from sequential instance tokens or dense
+cross-modal masks with identity/mask supervision.  None of them relies on
+J&F-gain labels or a mean-pooled frozen tracker vector followed by a small
+reranker.  Our negative results therefore close the post-hoc shortcut,
+not the broader RVOS problem.  The next test should be a SOLA-style
+causal sequential selector with per-frame tokens, full text tokens and
+hard same-video negatives; if that fails the small gate, move to an
+end-to-end dense text-mask branch rather than tuning thresholds.
+

@@ -33,4 +33,5 @@
 | Single-candidate generic VLM overlay fails typical identity errors | correct candidates rank `34/37`, `15/36`, `17/39`, `8/18` | `single_candidate_identity_probe_v1/report.json` | accepted B/C |
 | Next hypothesis: mask-region phrase-to-track binding | Existing token/geometry features have no pixel-text association; test frozen dense mask-region visual tokens + full text tokens | `CANDIDATE_SELECTION_DIAGNOSIS_2026-12-28.md` | pending small pre-gate |
 | Available pre-CMT mask-region phrase binding fails small gates | hard80 AUROC `0.4983`; shuffled `0.5187`; phrase-vs-mean AUROC `+0.0061`, Top1 `+6.43pp`; all four early gates FAILED | `mask_phrase_binding_small_v1/report.json` | accepted B; STOP_REPRESENTATION_ROUTE |
+| Literature confirms identity selection needs temporal tokens or dense cross-modal grounding | SOLA: sequential obj_ptr + full RoBERTa + mIoU identity labels; SAMWISE/ReferDINO: dense text-visual fusion; DeRVOS: consistent trajectory generator + multimodal understanding | `LITERATURE_REVIEW_CANDIDATE_SELECTION_2026-12-28.md`; primary papers/code links | accepted literature synthesis |
 

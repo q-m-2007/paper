@@ -147,3 +147,16 @@
   or Oracle-gate test, no full529 run.  This rejects the available
   SAMWISE pre-CMT feature cache, not all pretrained cross-modal encoders.
 
+### 2026-12-28 | Literature pivot
+
+- Current frozen mean-pooled/post-hoc routes are exhausted.  SOLA,
+  SAMWISE, ReferDINO and DeRVOS all rely on sequential instance tokens
+  and/or dense cross-modal mask features with identity supervision.
+- Recommended next bounded route: SOLA-style causal sequential track
+  selector (per-frame tokens + temporal/object attention + full text
+  tokens + mIoU identity pseudo-labels) on pure language-agnostic
+  candidates; external train-only views can expand hard negatives after
+  the 60-pair small gate passes.
+- No new experiment or full529 run was started from this literature-only
+  round.
+
