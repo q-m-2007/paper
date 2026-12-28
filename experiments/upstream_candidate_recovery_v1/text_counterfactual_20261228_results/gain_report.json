@@ -1,0 +1,28 @@
+{
+  "protocol": {
+    "diagnostic_only": true,
+    "oracle_gate": "candidate is applied only when its exact96 clip J&F is greater than P1 on that clip",
+    "pairs": 100,
+    "note": "The 100 clips already isolate successful fixed candidates; gain is not a deployable full529 estimate."
+  },
+  "scopes": {
+    "clip4": {
+      "n_pairs": 100,
+      "correct_choose_A_rate": 0.64,
+      "swap_choose_B_rate": 0.69,
+      "oracle_gated_gain_correct_text_mean": 14.916213681561224,
+      "oracle_gated_gain_swap_text_mean": 47.33730515310582,
+      "primary_perfect_oracle_gain_mean": 30.460884592369077,
+      "alternate_perfect_oracle_gain_mean": 68.4661945170913
+    },
+    "fullvideo4": {
+      "n_pairs": 100,
+      "correct_choose_A_rate": 0.64,
+      "swap_choose_B_rate": 0.64,
+      "oracle_gated_gain_correct_text_mean": 15.639534620901983,
+      "oracle_gated_gain_swap_text_mean": 44.44042165501793,
+      "primary_perfect_oracle_gain_mean": 30.460884592369077,
+      "alternate_perfect_oracle_gain_mean": 68.4661945170913
+    }
+  }
+}

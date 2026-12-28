@@ -38,3 +38,29 @@ the second problem, and top-k union made it worse. Any next route must first
 demonstrate a new *decision* signal under nested video-grouped validation,
 not merely another candidate-ranking feature.
 
+## 2026-12-28: a clean set selector is still dominated by the wrong objective
+
+The full529 causal clip-set oracle was large (`+14.43` all-frame after
+P1-empty isolation), so the set action space itself was not the bottleneck.
+Yet a small DeepSets set selector trained on GT-derived SET/KEEP labels
+failed every arm: replace k=1 `-1.458`, replace k<=4 `-1.579`, safe
+replacement fallback `-1.517`, and union-with-P1 `-0.711` exact96 J&F.
+The error is not solved by increasing set size or adding a threshold; the
+model learned a useful-looking SET classifier but its selected identities
+were wrong, and high-quality/small-target slices degraded.  This is
+consistent with the earlier lesson: learning "where gain exists" is not
+the same as learning "which instance the text identifies".
+
+## 2026-12-28: text counterfactuals locate the missing identity signal
+
+Using 100 same-video, different-target real-expression pairs with fixed
+candidate masks, the current clip gave a significant text-order effect
+(counterbalanced margin shift `+0.539`, CI `[0.378,0.699]`; `77%` pairs
+changed preference in the expected direction), while four-frame full-video
+context did not improve correct-text accuracy (`64%` vs `64%`).  Therefore
+the current-clip limitation is not absence of semantic evidence; it is the
+representation and decision rule that fail to turn that evidence into a
+stable identity choice.  The offline Qwen diagnostic also showed strong
+A/B color/position bias (`role-swap consistency` about `70%`), which must
+be explicitly controlled in the next causal lightweight model.
+

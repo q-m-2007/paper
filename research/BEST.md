@@ -22,6 +22,20 @@
   GT oracle: `74.72474` (`+14.88541`); single-track GT oracle: `52.63671`
   (`-7.20261`). All are non-deployable diagnostics.
 - Full529 candidate OOF AUROC: `0.75961` (folds all `>0.749`).
+- Causal current-clip set oracle (v4, P1-first, P1-empty frozen):
+  `replace_k4` all-frame `+14.42542`, GT-present `+16.31758`, folds
+  `13.580 / 13.637 / 17.572 / 14.219 / 13.672`; `union_p1_k4`
+  all-frame `+6.14108`, GT-present `+7.41572`.  These are diagnostic
+  headroom numbers, not deployable model scores.
+- Formal audited causal clip-set selector v2 is negative and is NOT a
+  best result: A1 `-1.45845`, A2 `-1.57914`, A2-safe `-1.51695`,
+  A3 `-0.71148` J&F.
+- Text-counterfactual diagnostic (offline Qwen3-VL 4B, not deployable):
+  100 balanced pairs; current-clip counterbalanced identity accuracy
+  `64%` correct / `69%` swapped, text-order sensitivity `77%`, margin
+  shift `+0.539` CI `[0.378,0.699]`.  Correct-text Oracle-gated mean
+  clip gain `+14.916` diagnostic only.  This is evidence of signal, not
+  a new best system.
 
 ## Best verified five-fold selector attempt
 

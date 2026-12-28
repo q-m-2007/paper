@@ -1,0 +1,283 @@
+{
+  "protocol": {
+    "offline_diagnostic_only": true,
+    "not_for_online": true,
+    "pairs": 100,
+    "controls": [
+      "no_text",
+      "correct_text",
+      "swapped_text"
+    ],
+    "scopes": [
+      "clip4",
+      "fullvideo4"
+    ]
+  },
+  "scopes": {
+    "clip4": {
+      "n_pairs": 100,
+      "correct_forced_A_acc": 0.56,
+      "swapped_forced_B_acc": 0.81,
+      "paired_both_correct": 0.45,
+      "identity_auroc_200_queries": 0.74,
+      "p_A_shift_correct_minus_swap": 0.24955492134462248,
+      "p_A_shift_ci95": [
+        0.15214323322458675,
+        0.3471786146373369
+      ],
+      "no_text_p_A_minus_half": -0.1309421420189392,
+      "correct_refusal_C": 0.17,
+      "swapped_refusal_C": 0.06,
+      "by_fold": {
+        "0": {
+          "pairs": 20,
+          "correct_A": 0.5,
+          "swapped_B": 0.85
+        },
+        "1": {
+          "pairs": 20,
+          "correct_A": 0.65,
+          "swapped_B": 0.85
+        },
+        "2": {
+          "pairs": 20,
+          "correct_A": 0.55,
+          "swapped_B": 0.7
+        },
+        "3": {
+          "pairs": 20,
+          "correct_A": 0.6,
+          "swapped_B": 0.85
+        },
+        "4": {
+          "pairs": 20,
+          "correct_A": 0.5,
+          "swapped_B": 0.8
+        }
+      },
+      "control_counts": {
+        "no_text": {
+          "forced": {
+            "A": 39,
+            "B": 61
+          },
+          "three_way": {
+            "A": 39,
+            "B": 61
+          },
+          "mean_prob_a": 0.36905785798106083,
+          "mean_prob_c": 0.0021923691072775853
+        },
+        "correct_text": {
+          "forced": {
+            "B": 44,
+            "A": 56
+          },
+          "three_way": {
+            "C": 17,
+            "B": 38,
+            "A": 45
+          },
+          "mean_prob_a": 0.4556280192284612,
+          "mean_prob_c": 0.16636815178413172
+        },
+        "swapped_text": {
+          "forced": {
+            "A": 19,
+            "B": 81
+          },
+          "three_way": {
+            "A": 17,
+            "B": 77,
+            "C": 6
+          },
+          "mean_prob_a": 0.20607309788383874,
+          "mean_prob_c": 0.08802969503008111
+        }
+      },
+      "role_swap_consistency": 0.6966666666666667,
+      "role_swap_checks": 300,
+      "counterbalanced_all_pairs": {
+        "n_pairs": 100,
+        "correct_A_acc": 0.64,
+        "correct_A_acc_ci95": [
+          0.54,
+          0.74
+        ],
+        "swapped_B_acc": 0.69,
+        "swapped_B_acc_ci95": [
+          0.6,
+          0.78
+        ],
+        "paired_both_correct": 0.4,
+        "margin_shift_correct_minus_swap": 0.5393735669337343,
+        "margin_shift_ci95": [
+          0.37828548426874614,
+          0.6990485901316129
+        ],
+        "text_order_sensitivity_rate": 0.77,
+        "no_text_counterbalanced_margin": -0.13614203938386255,
+        "by_fold": {
+          "0": {
+            "pairs": 20,
+            "correct_A": 0.6,
+            "swapped_B": 0.75
+          },
+          "1": {
+            "pairs": 20,
+            "correct_A": 0.7,
+            "swapped_B": 0.55
+          },
+          "2": {
+            "pairs": 20,
+            "correct_A": 0.6,
+            "swapped_B": 0.5
+          },
+          "3": {
+            "pairs": 20,
+            "correct_A": 0.65,
+            "swapped_B": 0.85
+          },
+          "4": {
+            "pairs": 20,
+            "correct_A": 0.65,
+            "swapped_B": 0.8
+          }
+        }
+      }
+    },
+    "fullvideo4": {
+      "n_pairs": 100,
+      "correct_forced_A_acc": 0.56,
+      "swapped_forced_B_acc": 0.77,
+      "paired_both_correct": 0.39,
+      "identity_auroc_200_queries": 0.7194,
+      "p_A_shift_correct_minus_swap": 0.21768484430231183,
+      "p_A_shift_ci95": [
+        0.12077573454947123,
+        0.3138750163179305
+      ],
+      "no_text_p_A_minus_half": -0.07428664774527988,
+      "correct_refusal_C": 0.19,
+      "swapped_refusal_C": 0.1,
+      "by_fold": {
+        "0": {
+          "pairs": 20,
+          "correct_A": 0.5,
+          "swapped_B": 0.8
+        },
+        "1": {
+          "pairs": 20,
+          "correct_A": 0.65,
+          "swapped_B": 0.7
+        },
+        "2": {
+          "pairs": 20,
+          "correct_A": 0.7,
+          "swapped_B": 0.7
+        },
+        "3": {
+          "pairs": 20,
+          "correct_A": 0.5,
+          "swapped_B": 0.9
+        },
+        "4": {
+          "pairs": 20,
+          "correct_A": 0.45,
+          "swapped_B": 0.75
+        }
+      },
+      "control_counts": {
+        "no_text": {
+          "forced": {
+            "A": 44,
+            "B": 56
+          },
+          "three_way": {
+            "A": 44,
+            "B": 54,
+            "C": 2
+          },
+          "mean_prob_a": 0.4257133522547201,
+          "mean_prob_c": 0.02448396826181691
+        },
+        "correct_text": {
+          "forced": {
+            "A": 56,
+            "B": 44
+          },
+          "three_way": {
+            "C": 19,
+            "B": 39,
+            "A": 42
+          },
+          "mean_prob_a": 0.4431687025818792,
+          "mean_prob_c": 0.1900550813776765
+        },
+        "swapped_text": {
+          "forced": {
+            "A": 23,
+            "B": 77
+          },
+          "three_way": {
+            "A": 21,
+            "B": 69,
+            "C": 10
+          },
+          "mean_prob_a": 0.22548385827956735,
+          "mean_prob_c": 0.11767598266816606
+        }
+      },
+      "role_swap_consistency": 0.7133333333333334,
+      "role_swap_checks": 300,
+      "counterbalanced_all_pairs": {
+        "n_pairs": 100,
+        "correct_A_acc": 0.64,
+        "correct_A_acc_ci95": [
+          0.54,
+          0.73
+        ],
+        "swapped_B_acc": 0.64,
+        "swapped_B_acc_ci95": [
+          0.55,
+          0.73
+        ],
+        "paired_both_correct": 0.38,
+        "margin_shift_correct_minus_swap": 0.5001092086828455,
+        "margin_shift_ci95": [
+          0.3350668183255777,
+          0.6620595309338585
+        ],
+        "text_order_sensitivity_rate": 0.68,
+        "no_text_counterbalanced_margin": -0.05208072141066026,
+        "by_fold": {
+          "0": {
+            "pairs": 20,
+            "correct_A": 0.6,
+            "swapped_B": 0.6
+          },
+          "1": {
+            "pairs": 20,
+            "correct_A": 0.65,
+            "swapped_B": 0.7
+          },
+          "2": {
+            "pairs": 20,
+            "correct_A": 0.75,
+            "swapped_B": 0.5
+          },
+          "3": {
+            "pairs": 20,
+            "correct_A": 0.5,
+            "swapped_B": 0.7
+          },
+          "4": {
+            "pairs": 20,
+            "correct_A": 0.7,
+            "swapped_B": 0.7
+          }
+        }
+      }
+    }
+  }
+}

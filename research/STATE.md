@@ -1,6 +1,6 @@
 # ICME / RVOS Research State
 
-Updated: 2026-12-28 12:10 CST
+Updated: 2026-12-28 13:10 CST
 
 - Current route status: stopped at the five-fold selector gate. The
   full529 causal candidate pool and its audits are complete, but no causal
@@ -37,6 +37,50 @@ Updated: 2026-12-28 12:10 CST
 - Rejected causal signals: crop-CLIP top-1 (`-34.46` full / `-36.20`
   motion J&F on 409), MaskCLIP patch-pool (`-29.52` mask full / `-28.73`
   mask motion), top-k OOF-score union (`-5.61` at k=1 to `-31.20` at k=8).
+- Clean causal clip-set oracle audit (v3/v4, full529, exact96):
+  v3 `replace_k4` is `+19.08392` all-frame / `+22.76858`
+  GT-present task macro; v4 `--p1-nonempty-only` still gives
+  `+14.42542` / `+16.31758`, with all five folds positive.  Independent
+  audit PASSED the empty-set fix, causal clip grouping, denominator and
+  part aggregation.  These are GT-oracle diagnostics, not deployable gains.
+- v2 `replace` mixed GT-oracle empty actions into set selection (about
+  `+8.87` J&F of the all-frame number); it is invalid for set-selector
+  claims.  v3/v4 fixed this by requiring a non-empty selected set and
+  v4 additionally freezes every P1-empty frame.
+- Causal clip set selector MVP is CLOSED as a negative result.  With the
+  audited 65-feature contract and five-fold video-grouped OOF, actual
+  exact96 ΔJ&F was: A1 replace k=1 `-1.45845`; A2 replace k<=4
+  `-1.57914`; A2-safe fallback `-1.51695`; A3 union P1 k<=4
+  `-0.71148`.  Risk slices degraded, so no arm passed.
+- Active mainline: causal text-conditioned track identity recognition.
+  The 100-pair same-video different-target counterfactual MVP is
+  complete.  On Qwen3-VL 4B offline diagnostic (NOT deployable), all
+  100 pairs were counterbalanced for A/B role:
+  - current `clip4`: correct-text A acc `64%` [54,74], swapped-text B
+    acc `69%` [60,78], paired both correct `40%`, correct-minus-swap
+    margin shift `+0.539` CI `[0.378,0.699]`, text-order sensitivity
+    `77%`;
+  - offline `fullvideo4`: correct `64%`, swapped `64%`, paired both
+    `38%`, margin shift `+0.500` CI `[0.335,0.662]`, sensitivity `68%`.
+  Current clip is not information-poor: full-video context did not
+  improve correct-text accuracy.  The bottleneck is the causal
+  mask-region text representation and its A/B position/color bias
+  (`role-swap consistency` only `69.7%`), not missing temporal evidence.
+- Diagnostic Oracle-gated gain on the 100 selected clips for Qwen
+  correct-text decisions is `+14.916` mean clip J&F (full-video
+  `+15.640`); primary-candidate perfect Oracle is `+30.461`.  These
+  selected clips already isolate candidate recall/quality and are NOT
+  a deployable full529 estimate.
+- Config provenance gap disclosed: `build_sorted_union_tracks_v1.py`
+  records union `config_cpu_connected_components=False`, while linked
+  inputs were mixed `True 96 / False 433`.  Audit found negligible
+  relation to oracle gain and no causal/denominator effect, but formal
+  reports must preserve the source config.
+- Next bounded direction: train a causal, lightweight mask-region
+  vision-language track identity model on train529 using real
+  different-target text pairs and role-swap hard negatives, then test
+  actual five-fold OOF ΔJ&F; do not use Qwen3-VL online and do not
+  touch sealed sets.
 - Historical best verified comparable result remains the audited 409-only
   `clip_set_selector_v2` IoU 2-epoch margin-1.25 arm: `+0.41130` J&F
   (folds `+0.42565 / +0.00230 / +0.04818 / +1.10666`); it is not a

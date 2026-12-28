@@ -1,0 +1,8 @@
+{
+  "model": "/mnt/data0/qiaomai/Documents/pretrained/Qwen3-VL-4B-Instruct",
+  "pairs": 100,
+  "calls": 480,
+  "elapsed_sec": 48.95517532597296,
+  "peak_gpu_bytes": 19312404480,
+  "offline_diagnostic_only": true
+}

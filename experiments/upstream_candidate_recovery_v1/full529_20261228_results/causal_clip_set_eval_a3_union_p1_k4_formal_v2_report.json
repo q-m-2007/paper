@@ -1,0 +1,94 @@
+{
+  "protocol": {
+    "name": "evaluate_causal_clip_set_policy_v1",
+    "strictly_causal_k8": true,
+    "clip_level_bidirectional": true,
+    "unit": "current-clip tracklet set or P1",
+    "score_source": "causal_clip_set_selector_full529_v2/a3_union_p1_k4_scores.npz",
+    "score_key": "pred_model",
+    "arm": "a3_union_p1_k4",
+    "arm_policy_binding": "top4_union_p1_gt0",
+    "score_cutoff": 0.0,
+    "score_cutoff_policy": "fixed zero logit/SET threshold declared before outer-fold evaluation; not tuned",
+    "policies": [
+      {
+        "name": "top4_union_p1_gt0",
+        "k": 4,
+        "mode": "union_p1"
+      }
+    ],
+    "training_leakage_control": "scores are existing video-grouped OOF predictions; targets are asserted equal to rebuilt causal tracklet table",
+    "gt_policy": "GT only used for exact96 evaluation and oracle diagnostics",
+    "candidate_visibility": "current clip masks plus already-arrived persistent IDs; no future clip"
+  },
+  "code": {
+    "script": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/evaluate_causal_clip_set_policy_v1.py",
+    "sha256": "b0200658fa3ff6db2f5a9ca1c104d4a983c61af0ed41a26473fc18b3eadb89da",
+    "candidate_features_sha256": "3d2012ce4756c068f3e30aaa35f1b7066bd001472628a2351f1359eca1a1dc9c",
+    "scores_npz_sha256": "cda902334d398cb05eec72b4bb2a310ae8881dc8adcdbee059f37e1c5dac6ac1"
+  },
+  "tasks": 529,
+  "tasks_with_gt_present": 529,
+  "tracklet_rows": 212625,
+  "clip_groups": 3278,
+  "feature_count": 175,
+  "results": {
+    "top4_union_p1_gt0": {
+      "k": 4,
+      "mode": "union_p1",
+      "delta_jf_all_frames_task_macro": -0.711482233207644,
+      "delta_jf_gt_present_task_macro": -0.977399232496755,
+      "by_fold_all_frames": {
+        "0": -0.7152804269829803,
+        "1": -1.7289176260108854,
+        "2": -0.4029496290151181,
+        "3": -0.41247207082373605,
+        "4": -0.16205947536434115
+      },
+      "by_fold_gt_present": {
+        "0": -0.8300500494563132,
+        "1": -2.157367188579136,
+        "2": -0.6886397748160279,
+        "3": -0.9081064874732714,
+        "4": -0.1874056511171312
+      },
+      "worst_fold_all_frames": -1.7289176260108854,
+      "worst_fold_gt_present": -2.157367188579136,
+      "wins": 211,
+      "losses": 203,
+      "ties": 115,
+      "selected_clips": 1979,
+      "changed_clips": 1973,
+      "changed_frames": 14156,
+      "eligible_frames": 24899,
+      "actionable_frames": 23703,
+      "actionable_clips": 3278,
+      "flip_rate_clips": 0.6018913971934107,
+      "flip_rate_frames": 0.5972239800869088,
+      "mean_selected_set_size": 3.678120262758969,
+      "selected_mean_score": 1.5373272126135462,
+      "risk_slices": {
+        "gt_empty": {
+          "delta_jf_task_macro": 0.0,
+          "frames": 5049,
+          "tasks": 244
+        },
+        "p1_high_quality_clip": {
+          "delta_jf_task_macro": -2.5636171267079866,
+          "frames": 13162,
+          "tasks": 341
+        },
+        "small_target_area_lt_1pct": {
+          "delta_jf_task_macro": -2.8107823638340554,
+          "frames": 5653,
+          "tasks": 274
+        },
+        "p1_empty": {
+          "delta_jf_task_macro": 0.0,
+          "frames": 4544,
+          "tasks": 208
+        }
+      }
+    }
+  }
+}
