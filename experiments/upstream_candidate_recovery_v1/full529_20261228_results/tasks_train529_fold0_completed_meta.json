@@ -1,0 +1,15 @@
+{
+  "source": "/mnt/data0/qiaomai/Documents/reports/p1_rgle_v11/out/d17_baseline/tasks.json",
+  "output": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/tasks_train529_fold0_completed_v1.json",
+  "tasks": 529,
+  "assigned_to_fold0": [
+    15,
+    38,
+    44,
+    82,
+    209,
+    229,
+    240
+  ],
+  "reason": "preserve all prior folds1-4 and provide one held-out fold for the 7 train529 videos previously missing a fold"
+}

@@ -1,0 +1,6889 @@
+{
+  "tasks": 529,
+  "static_records": 924033,
+  "linked_records": 1045548,
+  "union_records": 1969581,
+  "frame_order_ok": true,
+  "per_object_frame_order_ok": true,
+  "all_unique_keys": true,
+  "source_config": "explicit source 0=static, 1=linked",
+  "task_reports": [
+    {
+      "task": 0,
+      "static_records": 3160,
+      "linked_records": 3934,
+      "union_records": 7094,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3160,
+        "linked": 3934
+      }
+    },
+    {
+      "task": 1,
+      "static_records": 787,
+      "linked_records": 821,
+      "union_records": 1608,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 787,
+        "linked": 821
+      }
+    },
+    {
+      "task": 2,
+      "static_records": 3282,
+      "linked_records": 3584,
+      "union_records": 6866,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3282,
+        "linked": 3584
+      }
+    },
+    {
+      "task": 3,
+      "static_records": 3173,
+      "linked_records": 3290,
+      "union_records": 6463,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3173,
+        "linked": 3290
+      }
+    },
+    {
+      "task": 4,
+      "static_records": 924,
+      "linked_records": 999,
+      "union_records": 1923,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 924,
+        "linked": 999
+      }
+    },
+    {
+      "task": 5,
+      "static_records": 1162,
+      "linked_records": 1344,
+      "union_records": 2506,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1162,
+        "linked": 1344
+      }
+    },
+    {
+      "task": 6,
+      "static_records": 1299,
+      "linked_records": 1312,
+      "union_records": 2611,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1299,
+        "linked": 1312
+      }
+    },
+    {
+      "task": 7,
+      "static_records": 2533,
+      "linked_records": 2991,
+      "union_records": 5524,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2533,
+        "linked": 2991
+      }
+    },
+    {
+      "task": 8,
+      "static_records": 2522,
+      "linked_records": 2607,
+      "union_records": 5129,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2522,
+        "linked": 2607
+      }
+    },
+    {
+      "task": 9,
+      "static_records": 1392,
+      "linked_records": 1375,
+      "union_records": 2767,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1392,
+        "linked": 1375
+      }
+    },
+    {
+      "task": 10,
+      "static_records": 1816,
+      "linked_records": 1948,
+      "union_records": 3764,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1816,
+        "linked": 1948
+      }
+    },
+    {
+      "task": 11,
+      "static_records": 3560,
+      "linked_records": 3560,
+      "union_records": 7120,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3560,
+        "linked": 3560
+      }
+    },
+    {
+      "task": 12,
+      "static_records": 1107,
+      "linked_records": 1165,
+      "union_records": 2272,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1107,
+        "linked": 1165
+      }
+    },
+    {
+      "task": 13,
+      "static_records": 3662,
+      "linked_records": 3647,
+      "union_records": 7309,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3662,
+        "linked": 3647
+      }
+    },
+    {
+      "task": 14,
+      "static_records": 713,
+      "linked_records": 808,
+      "union_records": 1521,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 713,
+        "linked": 808
+      }
+    },
+    {
+      "task": 15,
+      "static_records": 739,
+      "linked_records": 1160,
+      "union_records": 1899,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 739,
+        "linked": 1160
+      }
+    },
+    {
+      "task": 16,
+      "static_records": 333,
+      "linked_records": 641,
+      "union_records": 974,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 333,
+        "linked": 641
+      }
+    },
+    {
+      "task": 17,
+      "static_records": 1480,
+      "linked_records": 1483,
+      "union_records": 2963,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1480,
+        "linked": 1483
+      }
+    },
+    {
+      "task": 18,
+      "static_records": 1276,
+      "linked_records": 1215,
+      "union_records": 2491,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1276,
+        "linked": 1215
+      }
+    },
+    {
+      "task": 19,
+      "static_records": 1712,
+      "linked_records": 1902,
+      "union_records": 3614,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1712,
+        "linked": 1902
+      }
+    },
+    {
+      "task": 20,
+      "static_records": 3263,
+      "linked_records": 3468,
+      "union_records": 6731,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3263,
+        "linked": 3468
+      }
+    },
+    {
+      "task": 21,
+      "static_records": 1551,
+      "linked_records": 1560,
+      "union_records": 3111,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1551,
+        "linked": 1560
+      }
+    },
+    {
+      "task": 22,
+      "static_records": 906,
+      "linked_records": 1179,
+      "union_records": 2085,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 906,
+        "linked": 1179
+      }
+    },
+    {
+      "task": 23,
+      "static_records": 875,
+      "linked_records": 1147,
+      "union_records": 2022,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 875,
+        "linked": 1147
+      }
+    },
+    {
+      "task": 24,
+      "static_records": 354,
+      "linked_records": 366,
+      "union_records": 720,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 354,
+        "linked": 366
+      }
+    },
+    {
+      "task": 25,
+      "static_records": 3499,
+      "linked_records": 3583,
+      "union_records": 7082,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3499,
+        "linked": 3583
+      }
+    },
+    {
+      "task": 26,
+      "static_records": 925,
+      "linked_records": 839,
+      "union_records": 1764,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 925,
+        "linked": 839
+      }
+    },
+    {
+      "task": 27,
+      "static_records": 918,
+      "linked_records": 722,
+      "union_records": 1640,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 918,
+        "linked": 722
+      }
+    },
+    {
+      "task": 28,
+      "static_records": 1232,
+      "linked_records": 1542,
+      "union_records": 2774,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1232,
+        "linked": 1542
+      }
+    },
+    {
+      "task": 29,
+      "static_records": 1012,
+      "linked_records": 982,
+      "union_records": 1994,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1012,
+        "linked": 982
+      }
+    },
+    {
+      "task": 30,
+      "static_records": 774,
+      "linked_records": 1231,
+      "union_records": 2005,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 774,
+        "linked": 1231
+      }
+    },
+    {
+      "task": 31,
+      "static_records": 2772,
+      "linked_records": 2898,
+      "union_records": 5670,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2772,
+        "linked": 2898
+      }
+    },
+    {
+      "task": 32,
+      "static_records": 1174,
+      "linked_records": 1393,
+      "union_records": 2567,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1174,
+        "linked": 1393
+      }
+    },
+    {
+      "task": 33,
+      "static_records": 528,
+      "linked_records": 818,
+      "union_records": 1346,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 528,
+        "linked": 818
+      }
+    },
+    {
+      "task": 34,
+      "static_records": 1592,
+      "linked_records": 1635,
+      "union_records": 3227,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1592,
+        "linked": 1635
+      }
+    },
+    {
+      "task": 35,
+      "static_records": 446,
+      "linked_records": 697,
+      "union_records": 1143,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 446,
+        "linked": 697
+      }
+    },
+    {
+      "task": 36,
+      "static_records": 1290,
+      "linked_records": 1248,
+      "union_records": 2538,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1290,
+        "linked": 1248
+      }
+    },
+    {
+      "task": 37,
+      "static_records": 1309,
+      "linked_records": 1730,
+      "union_records": 3039,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1309,
+        "linked": 1730
+      }
+    },
+    {
+      "task": 38,
+      "static_records": 932,
+      "linked_records": 1289,
+      "union_records": 2221,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 932,
+        "linked": 1289
+      }
+    },
+    {
+      "task": 39,
+      "static_records": 1532,
+      "linked_records": 2631,
+      "union_records": 4163,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1532,
+        "linked": 2631
+      }
+    },
+    {
+      "task": 40,
+      "static_records": 485,
+      "linked_records": 749,
+      "union_records": 1234,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 485,
+        "linked": 749
+      }
+    },
+    {
+      "task": 41,
+      "static_records": 1219,
+      "linked_records": 1207,
+      "union_records": 2426,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1219,
+        "linked": 1207
+      }
+    },
+    {
+      "task": 42,
+      "static_records": 1298,
+      "linked_records": 1640,
+      "union_records": 2938,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1298,
+        "linked": 1640
+      }
+    },
+    {
+      "task": 43,
+      "static_records": 1386,
+      "linked_records": 1470,
+      "union_records": 2856,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1386,
+        "linked": 1470
+      }
+    },
+    {
+      "task": 44,
+      "static_records": 1097,
+      "linked_records": 1283,
+      "union_records": 2380,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1097,
+        "linked": 1283
+      }
+    },
+    {
+      "task": 45,
+      "static_records": 1173,
+      "linked_records": 1368,
+      "union_records": 2541,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1173,
+        "linked": 1368
+      }
+    },
+    {
+      "task": 46,
+      "static_records": 1004,
+      "linked_records": 1342,
+      "union_records": 2346,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1004,
+        "linked": 1342
+      }
+    },
+    {
+      "task": 47,
+      "static_records": 1958,
+      "linked_records": 2452,
+      "union_records": 4410,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1958,
+        "linked": 2452
+      }
+    },
+    {
+      "task": 48,
+      "static_records": 3554,
+      "linked_records": 3640,
+      "union_records": 7194,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3554,
+        "linked": 3640
+      }
+    },
+    {
+      "task": 49,
+      "static_records": 1496,
+      "linked_records": 1534,
+      "union_records": 3030,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1496,
+        "linked": 1534
+      }
+    },
+    {
+      "task": 50,
+      "static_records": 708,
+      "linked_records": 901,
+      "union_records": 1609,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 708,
+        "linked": 901
+      }
+    },
+    {
+      "task": 51,
+      "static_records": 761,
+      "linked_records": 1255,
+      "union_records": 2016,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 761,
+        "linked": 1255
+      }
+    },
+    {
+      "task": 52,
+      "static_records": 3164,
+      "linked_records": 3581,
+      "union_records": 6745,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3164,
+        "linked": 3581
+      }
+    },
+    {
+      "task": 53,
+      "static_records": 3346,
+      "linked_records": 3585,
+      "union_records": 6931,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3346,
+        "linked": 3585
+      }
+    },
+    {
+      "task": 54,
+      "static_records": 386,
+      "linked_records": 887,
+      "union_records": 1273,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 386,
+        "linked": 887
+      }
+    },
+    {
+      "task": 55,
+      "static_records": 670,
+      "linked_records": 1091,
+      "union_records": 1761,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 670,
+        "linked": 1091
+      }
+    },
+    {
+      "task": 56,
+      "static_records": 1003,
+      "linked_records": 1221,
+      "union_records": 2224,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1003,
+        "linked": 1221
+      }
+    },
+    {
+      "task": 57,
+      "static_records": 3677,
+      "linked_records": 3678,
+      "union_records": 7355,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3677,
+        "linked": 3678
+      }
+    },
+    {
+      "task": 58,
+      "static_records": 1460,
+      "linked_records": 1610,
+      "union_records": 3070,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1460,
+        "linked": 1610
+      }
+    },
+    {
+      "task": 59,
+      "static_records": 3684,
+      "linked_records": 3572,
+      "union_records": 7256,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3684,
+        "linked": 3572
+      }
+    },
+    {
+      "task": 60,
+      "static_records": 973,
+      "linked_records": 1166,
+      "union_records": 2139,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 973,
+        "linked": 1166
+      }
+    },
+    {
+      "task": 61,
+      "static_records": 1519,
+      "linked_records": 1530,
+      "union_records": 3049,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1519,
+        "linked": 1530
+      }
+    },
+    {
+      "task": 62,
+      "static_records": 1629,
+      "linked_records": 1653,
+      "union_records": 3282,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1629,
+        "linked": 1653
+      }
+    },
+    {
+      "task": 63,
+      "static_records": 1444,
+      "linked_records": 1353,
+      "union_records": 2797,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1444,
+        "linked": 1353
+      }
+    },
+    {
+      "task": 64,
+      "static_records": 2450,
+      "linked_records": 3625,
+      "union_records": 6075,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2450,
+        "linked": 3625
+      }
+    },
+    {
+      "task": 65,
+      "static_records": 2800,
+      "linked_records": 3575,
+      "union_records": 6375,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2800,
+        "linked": 3575
+      }
+    },
+    {
+      "task": 66,
+      "static_records": 1435,
+      "linked_records": 1422,
+      "union_records": 2857,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1435,
+        "linked": 1422
+      }
+    },
+    {
+      "task": 67,
+      "static_records": 1226,
+      "linked_records": 1466,
+      "union_records": 2692,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1226,
+        "linked": 1466
+      }
+    },
+    {
+      "task": 68,
+      "static_records": 1415,
+      "linked_records": 1547,
+      "union_records": 2962,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1415,
+        "linked": 1547
+      }
+    },
+    {
+      "task": 69,
+      "static_records": 754,
+      "linked_records": 802,
+      "union_records": 1556,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 754,
+        "linked": 802
+      }
+    },
+    {
+      "task": 70,
+      "static_records": 3554,
+      "linked_records": 3616,
+      "union_records": 7170,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3554,
+        "linked": 3616
+      }
+    },
+    {
+      "task": 71,
+      "static_records": 3277,
+      "linked_records": 3533,
+      "union_records": 6810,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3277,
+        "linked": 3533
+      }
+    },
+    {
+      "task": 72,
+      "static_records": 3491,
+      "linked_records": 3603,
+      "union_records": 7094,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3491,
+        "linked": 3603
+      }
+    },
+    {
+      "task": 73,
+      "static_records": 3394,
+      "linked_records": 3604,
+      "union_records": 6998,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3394,
+        "linked": 3604
+      }
+    },
+    {
+      "task": 74,
+      "static_records": 2490,
+      "linked_records": 3258,
+      "union_records": 5748,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2490,
+        "linked": 3258
+      }
+    },
+    {
+      "task": 75,
+      "static_records": 2049,
+      "linked_records": 2276,
+      "union_records": 4325,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2049,
+        "linked": 2276
+      }
+    },
+    {
+      "task": 76,
+      "static_records": 1127,
+      "linked_records": 1187,
+      "union_records": 2314,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1127,
+        "linked": 1187
+      }
+    },
+    {
+      "task": 77,
+      "static_records": 863,
+      "linked_records": 954,
+      "union_records": 1817,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 863,
+        "linked": 954
+      }
+    },
+    {
+      "task": 78,
+      "static_records": 915,
+      "linked_records": 975,
+      "union_records": 1890,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 915,
+        "linked": 975
+      }
+    },
+    {
+      "task": 79,
+      "static_records": 2733,
+      "linked_records": 3183,
+      "union_records": 5916,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2733,
+        "linked": 3183
+      }
+    },
+    {
+      "task": 80,
+      "static_records": 1302,
+      "linked_records": 1319,
+      "union_records": 2621,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1302,
+        "linked": 1319
+      }
+    },
+    {
+      "task": 81,
+      "static_records": 1218,
+      "linked_records": 1230,
+      "union_records": 2448,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1218,
+        "linked": 1230
+      }
+    },
+    {
+      "task": 82,
+      "static_records": 1963,
+      "linked_records": 2080,
+      "union_records": 4043,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1963,
+        "linked": 2080
+      }
+    },
+    {
+      "task": 83,
+      "static_records": 3005,
+      "linked_records": 2690,
+      "union_records": 5695,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3005,
+        "linked": 2690
+      }
+    },
+    {
+      "task": 84,
+      "static_records": 1211,
+      "linked_records": 1238,
+      "union_records": 2449,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1211,
+        "linked": 1238
+      }
+    },
+    {
+      "task": 85,
+      "static_records": 1096,
+      "linked_records": 1221,
+      "union_records": 2317,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1096,
+        "linked": 1221
+      }
+    },
+    {
+      "task": 86,
+      "static_records": 3309,
+      "linked_records": 3503,
+      "union_records": 6812,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3309,
+        "linked": 3503
+      }
+    },
+    {
+      "task": 87,
+      "static_records": 544,
+      "linked_records": 1094,
+      "union_records": 1638,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 544,
+        "linked": 1094
+      }
+    },
+    {
+      "task": 88,
+      "static_records": 1444,
+      "linked_records": 1544,
+      "union_records": 2988,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1444,
+        "linked": 1544
+      }
+    },
+    {
+      "task": 89,
+      "static_records": 1486,
+      "linked_records": 1889,
+      "union_records": 3375,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1486,
+        "linked": 1889
+      }
+    },
+    {
+      "task": 90,
+      "static_records": 1801,
+      "linked_records": 2066,
+      "union_records": 3867,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1801,
+        "linked": 2066
+      }
+    },
+    {
+      "task": 91,
+      "static_records": 741,
+      "linked_records": 994,
+      "union_records": 1735,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 741,
+        "linked": 994
+      }
+    },
+    {
+      "task": 92,
+      "static_records": 1139,
+      "linked_records": 3360,
+      "union_records": 4499,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1139,
+        "linked": 3360
+      }
+    },
+    {
+      "task": 93,
+      "static_records": 1254,
+      "linked_records": 1320,
+      "union_records": 2574,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1254,
+        "linked": 1320
+      }
+    },
+    {
+      "task": 94,
+      "static_records": 1577,
+      "linked_records": 1568,
+      "union_records": 3145,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1577,
+        "linked": 1568
+      }
+    },
+    {
+      "task": 95,
+      "static_records": 1681,
+      "linked_records": 1789,
+      "union_records": 3470,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1681,
+        "linked": 1789
+      }
+    },
+    {
+      "task": 96,
+      "static_records": 2159,
+      "linked_records": 2518,
+      "union_records": 4677,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2159,
+        "linked": 2518
+      }
+    },
+    {
+      "task": 97,
+      "static_records": 3510,
+      "linked_records": 3582,
+      "union_records": 7092,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3510,
+        "linked": 3582
+      }
+    },
+    {
+      "task": 98,
+      "static_records": 3217,
+      "linked_records": 3325,
+      "union_records": 6542,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3217,
+        "linked": 3325
+      }
+    },
+    {
+      "task": 99,
+      "static_records": 1583,
+      "linked_records": 1607,
+      "union_records": 3190,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1583,
+        "linked": 1607
+      }
+    },
+    {
+      "task": 100,
+      "static_records": 932,
+      "linked_records": 1041,
+      "union_records": 1973,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 932,
+        "linked": 1041
+      }
+    },
+    {
+      "task": 101,
+      "static_records": 2048,
+      "linked_records": 2089,
+      "union_records": 4137,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2048,
+        "linked": 2089
+      }
+    },
+    {
+      "task": 102,
+      "static_records": 3647,
+      "linked_records": 3687,
+      "union_records": 7334,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3647,
+        "linked": 3687
+      }
+    },
+    {
+      "task": 103,
+      "static_records": 3645,
+      "linked_records": 3584,
+      "union_records": 7229,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3645,
+        "linked": 3584
+      }
+    },
+    {
+      "task": 104,
+      "static_records": 2197,
+      "linked_records": 2538,
+      "union_records": 4735,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2197,
+        "linked": 2538
+      }
+    },
+    {
+      "task": 105,
+      "static_records": 3315,
+      "linked_records": 3566,
+      "union_records": 6881,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3315,
+        "linked": 3566
+      }
+    },
+    {
+      "task": 106,
+      "static_records": 1273,
+      "linked_records": 1359,
+      "union_records": 2632,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1273,
+        "linked": 1359
+      }
+    },
+    {
+      "task": 107,
+      "static_records": 582,
+      "linked_records": 944,
+      "union_records": 1526,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 582,
+        "linked": 944
+      }
+    },
+    {
+      "task": 108,
+      "static_records": 3140,
+      "linked_records": 3368,
+      "union_records": 6508,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3140,
+        "linked": 3368
+      }
+    },
+    {
+      "task": 109,
+      "static_records": 2366,
+      "linked_records": 2381,
+      "union_records": 4747,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2366,
+        "linked": 2381
+      }
+    },
+    {
+      "task": 110,
+      "static_records": 2251,
+      "linked_records": 2272,
+      "union_records": 4523,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2251,
+        "linked": 2272
+      }
+    },
+    {
+      "task": 111,
+      "static_records": 1351,
+      "linked_records": 1462,
+      "union_records": 2813,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1351,
+        "linked": 1462
+      }
+    },
+    {
+      "task": 112,
+      "static_records": 561,
+      "linked_records": 984,
+      "union_records": 1545,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 561,
+        "linked": 984
+      }
+    },
+    {
+      "task": 113,
+      "static_records": 1395,
+      "linked_records": 1437,
+      "union_records": 2832,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1395,
+        "linked": 1437
+      }
+    },
+    {
+      "task": 114,
+      "static_records": 1105,
+      "linked_records": 1164,
+      "union_records": 2269,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1105,
+        "linked": 1164
+      }
+    },
+    {
+      "task": 115,
+      "static_records": 1080,
+      "linked_records": 1212,
+      "union_records": 2292,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1080,
+        "linked": 1212
+      }
+    },
+    {
+      "task": 116,
+      "static_records": 1210,
+      "linked_records": 1222,
+      "union_records": 2432,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1210,
+        "linked": 1222
+      }
+    },
+    {
+      "task": 117,
+      "static_records": 1235,
+      "linked_records": 2058,
+      "union_records": 3293,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1235,
+        "linked": 2058
+      }
+    },
+    {
+      "task": 118,
+      "static_records": 774,
+      "linked_records": 866,
+      "union_records": 1640,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 774,
+        "linked": 866
+      }
+    },
+    {
+      "task": 119,
+      "static_records": 3494,
+      "linked_records": 3552,
+      "union_records": 7046,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3494,
+        "linked": 3552
+      }
+    },
+    {
+      "task": 120,
+      "static_records": 1663,
+      "linked_records": 1660,
+      "union_records": 3323,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1663,
+        "linked": 1660
+      }
+    },
+    {
+      "task": 121,
+      "static_records": 3689,
+      "linked_records": 3674,
+      "union_records": 7363,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3689,
+        "linked": 3674
+      }
+    },
+    {
+      "task": 122,
+      "static_records": 895,
+      "linked_records": 901,
+      "union_records": 1796,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 895,
+        "linked": 901
+      }
+    },
+    {
+      "task": 123,
+      "static_records": 2913,
+      "linked_records": 3571,
+      "union_records": 6484,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2913,
+        "linked": 3571
+      }
+    },
+    {
+      "task": 124,
+      "static_records": 3516,
+      "linked_records": 3607,
+      "union_records": 7123,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3516,
+        "linked": 3607
+      }
+    },
+    {
+      "task": 125,
+      "static_records": 1854,
+      "linked_records": 1980,
+      "union_records": 3834,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1854,
+        "linked": 1980
+      }
+    },
+    {
+      "task": 126,
+      "static_records": 1074,
+      "linked_records": 1392,
+      "union_records": 2466,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1074,
+        "linked": 1392
+      }
+    },
+    {
+      "task": 127,
+      "static_records": 1501,
+      "linked_records": 1579,
+      "union_records": 3080,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1501,
+        "linked": 1579
+      }
+    },
+    {
+      "task": 128,
+      "static_records": 659,
+      "linked_records": 1022,
+      "union_records": 1681,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 659,
+        "linked": 1022
+      }
+    },
+    {
+      "task": 129,
+      "static_records": 651,
+      "linked_records": 1127,
+      "union_records": 1778,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 651,
+        "linked": 1127
+      }
+    },
+    {
+      "task": 130,
+      "static_records": 2886,
+      "linked_records": 2916,
+      "union_records": 5802,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2886,
+        "linked": 2916
+      }
+    },
+    {
+      "task": 131,
+      "static_records": 1537,
+      "linked_records": 1896,
+      "union_records": 3433,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1537,
+        "linked": 1896
+      }
+    },
+    {
+      "task": 132,
+      "static_records": 1464,
+      "linked_records": 1477,
+      "union_records": 2941,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1464,
+        "linked": 1477
+      }
+    },
+    {
+      "task": 133,
+      "static_records": 733,
+      "linked_records": 1388,
+      "union_records": 2121,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 733,
+        "linked": 1388
+      }
+    },
+    {
+      "task": 134,
+      "static_records": 1281,
+      "linked_records": 1362,
+      "union_records": 2643,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1281,
+        "linked": 1362
+      }
+    },
+    {
+      "task": 135,
+      "static_records": 2970,
+      "linked_records": 3274,
+      "union_records": 6244,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2970,
+        "linked": 3274
+      }
+    },
+    {
+      "task": 136,
+      "static_records": 1465,
+      "linked_records": 1541,
+      "union_records": 3006,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1465,
+        "linked": 1541
+      }
+    },
+    {
+      "task": 137,
+      "static_records": 4291,
+      "linked_records": 6456,
+      "union_records": 10747,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 4291,
+        "linked": 6456
+      }
+    },
+    {
+      "task": 138,
+      "static_records": 825,
+      "linked_records": 1332,
+      "union_records": 2157,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 825,
+        "linked": 1332
+      }
+    },
+    {
+      "task": 139,
+      "static_records": 635,
+      "linked_records": 1109,
+      "union_records": 1744,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 635,
+        "linked": 1109
+      }
+    },
+    {
+      "task": 140,
+      "static_records": 3188,
+      "linked_records": 3240,
+      "union_records": 6428,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3188,
+        "linked": 3240
+      }
+    },
+    {
+      "task": 141,
+      "static_records": 3600,
+      "linked_records": 3656,
+      "union_records": 7256,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3600,
+        "linked": 3656
+      }
+    },
+    {
+      "task": 142,
+      "static_records": 2856,
+      "linked_records": 3579,
+      "union_records": 6435,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2856,
+        "linked": 3579
+      }
+    },
+    {
+      "task": 143,
+      "static_records": 1259,
+      "linked_records": 1391,
+      "union_records": 2650,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1259,
+        "linked": 1391
+      }
+    },
+    {
+      "task": 144,
+      "static_records": 1765,
+      "linked_records": 2278,
+      "union_records": 4043,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1765,
+        "linked": 2278
+      }
+    },
+    {
+      "task": 145,
+      "static_records": 1226,
+      "linked_records": 1202,
+      "union_records": 2428,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1226,
+        "linked": 1202
+      }
+    },
+    {
+      "task": 146,
+      "static_records": 3689,
+      "linked_records": 3725,
+      "union_records": 7414,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3689,
+        "linked": 3725
+      }
+    },
+    {
+      "task": 147,
+      "static_records": 3597,
+      "linked_records": 3596,
+      "union_records": 7193,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3597,
+        "linked": 3596
+      }
+    },
+    {
+      "task": 148,
+      "static_records": 1468,
+      "linked_records": 1522,
+      "union_records": 2990,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1468,
+        "linked": 1522
+      }
+    },
+    {
+      "task": 149,
+      "static_records": 3493,
+      "linked_records": 3568,
+      "union_records": 7061,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3493,
+        "linked": 3568
+      }
+    },
+    {
+      "task": 150,
+      "static_records": 3600,
+      "linked_records": 3386,
+      "union_records": 6986,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3600,
+        "linked": 3386
+      }
+    },
+    {
+      "task": 151,
+      "static_records": 967,
+      "linked_records": 1073,
+      "union_records": 2040,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 967,
+        "linked": 1073
+      }
+    },
+    {
+      "task": 152,
+      "static_records": 1080,
+      "linked_records": 1355,
+      "union_records": 2435,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1080,
+        "linked": 1355
+      }
+    },
+    {
+      "task": 153,
+      "static_records": 999,
+      "linked_records": 1305,
+      "union_records": 2304,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 999,
+        "linked": 1305
+      }
+    },
+    {
+      "task": 154,
+      "static_records": 1074,
+      "linked_records": 1346,
+      "union_records": 2420,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1074,
+        "linked": 1346
+      }
+    },
+    {
+      "task": 155,
+      "static_records": 2268,
+      "linked_records": 2690,
+      "union_records": 4958,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2268,
+        "linked": 2690
+      }
+    },
+    {
+      "task": 156,
+      "static_records": 1241,
+      "linked_records": 1388,
+      "union_records": 2629,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1241,
+        "linked": 1388
+      }
+    },
+    {
+      "task": 157,
+      "static_records": 1115,
+      "linked_records": 1234,
+      "union_records": 2349,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1115,
+        "linked": 1234
+      }
+    },
+    {
+      "task": 158,
+      "static_records": 1421,
+      "linked_records": 1393,
+      "union_records": 2814,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1421,
+        "linked": 1393
+      }
+    },
+    {
+      "task": 159,
+      "static_records": 652,
+      "linked_records": 512,
+      "union_records": 1164,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 652,
+        "linked": 512
+      }
+    },
+    {
+      "task": 160,
+      "static_records": 656,
+      "linked_records": 1071,
+      "union_records": 1727,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 656,
+        "linked": 1071
+      }
+    },
+    {
+      "task": 161,
+      "static_records": 3106,
+      "linked_records": 3597,
+      "union_records": 6703,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3106,
+        "linked": 3597
+      }
+    },
+    {
+      "task": 162,
+      "static_records": 1275,
+      "linked_records": 1378,
+      "union_records": 2653,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1275,
+        "linked": 1378
+      }
+    },
+    {
+      "task": 163,
+      "static_records": 2259,
+      "linked_records": 3546,
+      "union_records": 5805,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2259,
+        "linked": 3546
+      }
+    },
+    {
+      "task": 164,
+      "static_records": 2277,
+      "linked_records": 2579,
+      "union_records": 4856,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2277,
+        "linked": 2579
+      }
+    },
+    {
+      "task": 165,
+      "static_records": 2338,
+      "linked_records": 2416,
+      "union_records": 4754,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2338,
+        "linked": 2416
+      }
+    },
+    {
+      "task": 166,
+      "static_records": 2115,
+      "linked_records": 2878,
+      "union_records": 4993,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2115,
+        "linked": 2878
+      }
+    },
+    {
+      "task": 167,
+      "static_records": 1473,
+      "linked_records": 1575,
+      "union_records": 3048,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1473,
+        "linked": 1575
+      }
+    },
+    {
+      "task": 168,
+      "static_records": 465,
+      "linked_records": 557,
+      "union_records": 1022,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 465,
+        "linked": 557
+      }
+    },
+    {
+      "task": 169,
+      "static_records": 1392,
+      "linked_records": 1591,
+      "union_records": 2983,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1392,
+        "linked": 1591
+      }
+    },
+    {
+      "task": 170,
+      "static_records": 1867,
+      "linked_records": 1961,
+      "union_records": 3828,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1867,
+        "linked": 1961
+      }
+    },
+    {
+      "task": 171,
+      "static_records": 3041,
+      "linked_records": 3550,
+      "union_records": 6591,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3041,
+        "linked": 3550
+      }
+    },
+    {
+      "task": 172,
+      "static_records": 1149,
+      "linked_records": 1215,
+      "union_records": 2364,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1149,
+        "linked": 1215
+      }
+    },
+    {
+      "task": 173,
+      "static_records": 3153,
+      "linked_records": 3600,
+      "union_records": 6753,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3153,
+        "linked": 3600
+      }
+    },
+    {
+      "task": 174,
+      "static_records": 420,
+      "linked_records": 880,
+      "union_records": 1300,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 420,
+        "linked": 880
+      }
+    },
+    {
+      "task": 175,
+      "static_records": 3510,
+      "linked_records": 3513,
+      "union_records": 7023,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3510,
+        "linked": 3513
+      }
+    },
+    {
+      "task": 176,
+      "static_records": 1598,
+      "linked_records": 1585,
+      "union_records": 3183,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1598,
+        "linked": 1585
+      }
+    },
+    {
+      "task": 177,
+      "static_records": 665,
+      "linked_records": 718,
+      "union_records": 1383,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 665,
+        "linked": 718
+      }
+    },
+    {
+      "task": 178,
+      "static_records": 1509,
+      "linked_records": 1513,
+      "union_records": 3022,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1509,
+        "linked": 1513
+      }
+    },
+    {
+      "task": 179,
+      "static_records": 2377,
+      "linked_records": 2257,
+      "union_records": 4634,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2377,
+        "linked": 2257
+      }
+    },
+    {
+      "task": 180,
+      "static_records": 1168,
+      "linked_records": 1170,
+      "union_records": 2338,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1168,
+        "linked": 1170
+      }
+    },
+    {
+      "task": 181,
+      "static_records": 1357,
+      "linked_records": 1347,
+      "union_records": 2704,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1357,
+        "linked": 1347
+      }
+    },
+    {
+      "task": 182,
+      "static_records": 1015,
+      "linked_records": 1459,
+      "union_records": 2474,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1015,
+        "linked": 1459
+      }
+    },
+    {
+      "task": 183,
+      "static_records": 1204,
+      "linked_records": 1214,
+      "union_records": 2418,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1204,
+        "linked": 1214
+      }
+    },
+    {
+      "task": 184,
+      "static_records": 2787,
+      "linked_records": 3633,
+      "union_records": 6420,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2787,
+        "linked": 3633
+      }
+    },
+    {
+      "task": 185,
+      "static_records": 1486,
+      "linked_records": 1567,
+      "union_records": 3053,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1486,
+        "linked": 1567
+      }
+    },
+    {
+      "task": 186,
+      "static_records": 3551,
+      "linked_records": 3602,
+      "union_records": 7153,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3551,
+        "linked": 3602
+      }
+    },
+    {
+      "task": 187,
+      "static_records": 877,
+      "linked_records": 2167,
+      "union_records": 3044,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 877,
+        "linked": 2167
+      }
+    },
+    {
+      "task": 188,
+      "static_records": 1307,
+      "linked_records": 1480,
+      "union_records": 2787,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1307,
+        "linked": 1480
+      }
+    },
+    {
+      "task": 189,
+      "static_records": 813,
+      "linked_records": 1105,
+      "union_records": 1918,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 813,
+        "linked": 1105
+      }
+    },
+    {
+      "task": 190,
+      "static_records": 1631,
+      "linked_records": 1697,
+      "union_records": 3328,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1631,
+        "linked": 1697
+      }
+    },
+    {
+      "task": 191,
+      "static_records": 1295,
+      "linked_records": 1272,
+      "union_records": 2567,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1295,
+        "linked": 1272
+      }
+    },
+    {
+      "task": 192,
+      "static_records": 1137,
+      "linked_records": 1391,
+      "union_records": 2528,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1137,
+        "linked": 1391
+      }
+    },
+    {
+      "task": 193,
+      "static_records": 2600,
+      "linked_records": 3571,
+      "union_records": 6171,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2600,
+        "linked": 3571
+      }
+    },
+    {
+      "task": 194,
+      "static_records": 1015,
+      "linked_records": 3273,
+      "union_records": 4288,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1015,
+        "linked": 3273
+      }
+    },
+    {
+      "task": 195,
+      "static_records": 587,
+      "linked_records": 614,
+      "union_records": 1201,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 587,
+        "linked": 614
+      }
+    },
+    {
+      "task": 196,
+      "static_records": 1019,
+      "linked_records": 1144,
+      "union_records": 2163,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1019,
+        "linked": 1144
+      }
+    },
+    {
+      "task": 197,
+      "static_records": 2030,
+      "linked_records": 2385,
+      "union_records": 4415,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2030,
+        "linked": 2385
+      }
+    },
+    {
+      "task": 198,
+      "static_records": 1113,
+      "linked_records": 1356,
+      "union_records": 2469,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1113,
+        "linked": 1356
+      }
+    },
+    {
+      "task": 199,
+      "static_records": 954,
+      "linked_records": 1260,
+      "union_records": 2214,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 954,
+        "linked": 1260
+      }
+    },
+    {
+      "task": 200,
+      "static_records": 1147,
+      "linked_records": 1278,
+      "union_records": 2425,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1147,
+        "linked": 1278
+      }
+    },
+    {
+      "task": 201,
+      "static_records": 1215,
+      "linked_records": 1985,
+      "union_records": 3200,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1215,
+        "linked": 1985
+      }
+    },
+    {
+      "task": 202,
+      "static_records": 1568,
+      "linked_records": 1592,
+      "union_records": 3160,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1568,
+        "linked": 1592
+      }
+    },
+    {
+      "task": 203,
+      "static_records": 719,
+      "linked_records": 941,
+      "union_records": 1660,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 719,
+        "linked": 941
+      }
+    },
+    {
+      "task": 204,
+      "static_records": 997,
+      "linked_records": 1353,
+      "union_records": 2350,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 997,
+        "linked": 1353
+      }
+    },
+    {
+      "task": 205,
+      "static_records": 1063,
+      "linked_records": 1040,
+      "union_records": 2103,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1063,
+        "linked": 1040
+      }
+    },
+    {
+      "task": 206,
+      "static_records": 1669,
+      "linked_records": 3524,
+      "union_records": 5193,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1669,
+        "linked": 3524
+      }
+    },
+    {
+      "task": 207,
+      "static_records": 2154,
+      "linked_records": 2441,
+      "union_records": 4595,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2154,
+        "linked": 2441
+      }
+    },
+    {
+      "task": 208,
+      "static_records": 2337,
+      "linked_records": 2534,
+      "union_records": 4871,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2337,
+        "linked": 2534
+      }
+    },
+    {
+      "task": 209,
+      "static_records": 706,
+      "linked_records": 916,
+      "union_records": 1622,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 706,
+        "linked": 916
+      }
+    },
+    {
+      "task": 210,
+      "static_records": 1024,
+      "linked_records": 1269,
+      "union_records": 2293,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1024,
+        "linked": 1269
+      }
+    },
+    {
+      "task": 211,
+      "static_records": 1587,
+      "linked_records": 1606,
+      "union_records": 3193,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1587,
+        "linked": 1606
+      }
+    },
+    {
+      "task": 212,
+      "static_records": 1148,
+      "linked_records": 1290,
+      "union_records": 2438,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1148,
+        "linked": 1290
+      }
+    },
+    {
+      "task": 213,
+      "static_records": 1004,
+      "linked_records": 1150,
+      "union_records": 2154,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1004,
+        "linked": 1150
+      }
+    },
+    {
+      "task": 214,
+      "static_records": 232,
+      "linked_records": 341,
+      "union_records": 573,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 232,
+        "linked": 341
+      }
+    },
+    {
+      "task": 215,
+      "static_records": 612,
+      "linked_records": 814,
+      "union_records": 1426,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 612,
+        "linked": 814
+      }
+    },
+    {
+      "task": 216,
+      "static_records": 1679,
+      "linked_records": 1650,
+      "union_records": 3329,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1679,
+        "linked": 1650
+      }
+    },
+    {
+      "task": 217,
+      "static_records": 838,
+      "linked_records": 1102,
+      "union_records": 1940,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 838,
+        "linked": 1102
+      }
+    },
+    {
+      "task": 218,
+      "static_records": 3600,
+      "linked_records": 3502,
+      "union_records": 7102,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3600,
+        "linked": 3502
+      }
+    },
+    {
+      "task": 219,
+      "static_records": 1069,
+      "linked_records": 3488,
+      "union_records": 4557,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1069,
+        "linked": 3488
+      }
+    },
+    {
+      "task": 220,
+      "static_records": 3376,
+      "linked_records": 3641,
+      "union_records": 7017,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3376,
+        "linked": 3641
+      }
+    },
+    {
+      "task": 221,
+      "static_records": 3474,
+      "linked_records": 3542,
+      "union_records": 7016,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3474,
+        "linked": 3542
+      }
+    },
+    {
+      "task": 222,
+      "static_records": 973,
+      "linked_records": 1114,
+      "union_records": 2087,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 973,
+        "linked": 1114
+      }
+    },
+    {
+      "task": 223,
+      "static_records": 1666,
+      "linked_records": 1656,
+      "union_records": 3322,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1666,
+        "linked": 1656
+      }
+    },
+    {
+      "task": 224,
+      "static_records": 717,
+      "linked_records": 1278,
+      "union_records": 1995,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 717,
+        "linked": 1278
+      }
+    },
+    {
+      "task": 225,
+      "static_records": 731,
+      "linked_records": 1315,
+      "union_records": 2046,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 731,
+        "linked": 1315
+      }
+    },
+    {
+      "task": 226,
+      "static_records": 2910,
+      "linked_records": 3120,
+      "union_records": 6030,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2910,
+        "linked": 3120
+      }
+    },
+    {
+      "task": 227,
+      "static_records": 784,
+      "linked_records": 1009,
+      "union_records": 1793,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 784,
+        "linked": 1009
+      }
+    },
+    {
+      "task": 228,
+      "static_records": 1309,
+      "linked_records": 1876,
+      "union_records": 3185,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1309,
+        "linked": 1876
+      }
+    },
+    {
+      "task": 229,
+      "static_records": 1774,
+      "linked_records": 2423,
+      "union_records": 4197,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1774,
+        "linked": 2423
+      }
+    },
+    {
+      "task": 230,
+      "static_records": 1244,
+      "linked_records": 1240,
+      "union_records": 2484,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1244,
+        "linked": 1240
+      }
+    },
+    {
+      "task": 231,
+      "static_records": 1046,
+      "linked_records": 1129,
+      "union_records": 2175,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1046,
+        "linked": 1129
+      }
+    },
+    {
+      "task": 232,
+      "static_records": 886,
+      "linked_records": 994,
+      "union_records": 1880,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 886,
+        "linked": 994
+      }
+    },
+    {
+      "task": 233,
+      "static_records": 778,
+      "linked_records": 1332,
+      "union_records": 2110,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 778,
+        "linked": 1332
+      }
+    },
+    {
+      "task": 234,
+      "static_records": 2652,
+      "linked_records": 2932,
+      "union_records": 5584,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2652,
+        "linked": 2932
+      }
+    },
+    {
+      "task": 235,
+      "static_records": 1409,
+      "linked_records": 1470,
+      "union_records": 2879,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1409,
+        "linked": 1470
+      }
+    },
+    {
+      "task": 236,
+      "static_records": 2507,
+      "linked_records": 2661,
+      "union_records": 5168,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2507,
+        "linked": 2661
+      }
+    },
+    {
+      "task": 237,
+      "static_records": 2419,
+      "linked_records": 2511,
+      "union_records": 4930,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2419,
+        "linked": 2511
+      }
+    },
+    {
+      "task": 238,
+      "static_records": 1079,
+      "linked_records": 1166,
+      "union_records": 2245,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1079,
+        "linked": 1166
+      }
+    },
+    {
+      "task": 239,
+      "static_records": 1225,
+      "linked_records": 1464,
+      "union_records": 2689,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1225,
+        "linked": 1464
+      }
+    },
+    {
+      "task": 240,
+      "static_records": 1343,
+      "linked_records": 1514,
+      "union_records": 2857,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1343,
+        "linked": 1514
+      }
+    },
+    {
+      "task": 241,
+      "static_records": 824,
+      "linked_records": 1341,
+      "union_records": 2165,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 824,
+        "linked": 1341
+      }
+    },
+    {
+      "task": 242,
+      "static_records": 1251,
+      "linked_records": 1229,
+      "union_records": 2480,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1251,
+        "linked": 1229
+      }
+    },
+    {
+      "task": 243,
+      "static_records": 1260,
+      "linked_records": 1221,
+      "union_records": 2481,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1260,
+        "linked": 1221
+      }
+    },
+    {
+      "task": 244,
+      "static_records": 1244,
+      "linked_records": 1405,
+      "union_records": 2649,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1244,
+        "linked": 1405
+      }
+    },
+    {
+      "task": 245,
+      "static_records": 4414,
+      "linked_records": 6714,
+      "union_records": 11128,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 4414,
+        "linked": 6714
+      }
+    },
+    {
+      "task": 246,
+      "static_records": 1142,
+      "linked_records": 1207,
+      "union_records": 2349,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1142,
+        "linked": 1207
+      }
+    },
+    {
+      "task": 247,
+      "static_records": 2139,
+      "linked_records": 2594,
+      "union_records": 4733,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2139,
+        "linked": 2594
+      }
+    },
+    {
+      "task": 248,
+      "static_records": 1012,
+      "linked_records": 1147,
+      "union_records": 2159,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1012,
+        "linked": 1147
+      }
+    },
+    {
+      "task": 249,
+      "static_records": 1031,
+      "linked_records": 1155,
+      "union_records": 2186,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1031,
+        "linked": 1155
+      }
+    },
+    {
+      "task": 250,
+      "static_records": 1196,
+      "linked_records": 1377,
+      "union_records": 2573,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1196,
+        "linked": 1377
+      }
+    },
+    {
+      "task": 251,
+      "static_records": 3663,
+      "linked_records": 3600,
+      "union_records": 7263,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3663,
+        "linked": 3600
+      }
+    },
+    {
+      "task": 252,
+      "static_records": 1018,
+      "linked_records": 1387,
+      "union_records": 2405,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1018,
+        "linked": 1387
+      }
+    },
+    {
+      "task": 253,
+      "static_records": 1359,
+      "linked_records": 1366,
+      "union_records": 2725,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1359,
+        "linked": 1366
+      }
+    },
+    {
+      "task": 254,
+      "static_records": 3507,
+      "linked_records": 3561,
+      "union_records": 7068,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3507,
+        "linked": 3561
+      }
+    },
+    {
+      "task": 255,
+      "static_records": 1504,
+      "linked_records": 1573,
+      "union_records": 3077,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1504,
+        "linked": 1573
+      }
+    },
+    {
+      "task": 256,
+      "static_records": 1142,
+      "linked_records": 1159,
+      "union_records": 2301,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1142,
+        "linked": 1159
+      }
+    },
+    {
+      "task": 257,
+      "static_records": 728,
+      "linked_records": 981,
+      "union_records": 1709,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 728,
+        "linked": 981
+      }
+    },
+    {
+      "task": 258,
+      "static_records": 2602,
+      "linked_records": 3347,
+      "union_records": 5949,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2602,
+        "linked": 3347
+      }
+    },
+    {
+      "task": 259,
+      "static_records": 3211,
+      "linked_records": 3605,
+      "union_records": 6816,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3211,
+        "linked": 3605
+      }
+    },
+    {
+      "task": 260,
+      "static_records": 2574,
+      "linked_records": 3196,
+      "union_records": 5770,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2574,
+        "linked": 3196
+      }
+    },
+    {
+      "task": 261,
+      "static_records": 629,
+      "linked_records": 1214,
+      "union_records": 1843,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 629,
+        "linked": 1214
+      }
+    },
+    {
+      "task": 262,
+      "static_records": 812,
+      "linked_records": 1082,
+      "union_records": 1894,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 812,
+        "linked": 1082
+      }
+    },
+    {
+      "task": 263,
+      "static_records": 1050,
+      "linked_records": 1375,
+      "union_records": 2425,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1050,
+        "linked": 1375
+      }
+    },
+    {
+      "task": 264,
+      "static_records": 854,
+      "linked_records": 1068,
+      "union_records": 1922,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 854,
+        "linked": 1068
+      }
+    },
+    {
+      "task": 265,
+      "static_records": 1917,
+      "linked_records": 2637,
+      "union_records": 4554,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1917,
+        "linked": 2637
+      }
+    },
+    {
+      "task": 266,
+      "static_records": 965,
+      "linked_records": 1415,
+      "union_records": 2380,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 965,
+        "linked": 1415
+      }
+    },
+    {
+      "task": 267,
+      "static_records": 1208,
+      "linked_records": 1282,
+      "union_records": 2490,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1208,
+        "linked": 1282
+      }
+    },
+    {
+      "task": 268,
+      "static_records": 919,
+      "linked_records": 1146,
+      "union_records": 2065,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 919,
+        "linked": 1146
+      }
+    },
+    {
+      "task": 269,
+      "static_records": 1206,
+      "linked_records": 1160,
+      "union_records": 2366,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1206,
+        "linked": 1160
+      }
+    },
+    {
+      "task": 270,
+      "static_records": 3510,
+      "linked_records": 3670,
+      "union_records": 7180,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3510,
+        "linked": 3670
+      }
+    },
+    {
+      "task": 271,
+      "static_records": 3330,
+      "linked_records": 3577,
+      "union_records": 6907,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3330,
+        "linked": 3577
+      }
+    },
+    {
+      "task": 272,
+      "static_records": 2325,
+      "linked_records": 2300,
+      "union_records": 4625,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2325,
+        "linked": 2300
+      }
+    },
+    {
+      "task": 273,
+      "static_records": 2464,
+      "linked_records": 2801,
+      "union_records": 5265,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2464,
+        "linked": 2801
+      }
+    },
+    {
+      "task": 274,
+      "static_records": 2386,
+      "linked_records": 2413,
+      "union_records": 4799,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2386,
+        "linked": 2413
+      }
+    },
+    {
+      "task": 275,
+      "static_records": 993,
+      "linked_records": 1270,
+      "union_records": 2263,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 993,
+        "linked": 1270
+      }
+    },
+    {
+      "task": 276,
+      "static_records": 1380,
+      "linked_records": 1423,
+      "union_records": 2803,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1380,
+        "linked": 1423
+      }
+    },
+    {
+      "task": 277,
+      "static_records": 546,
+      "linked_records": 1199,
+      "union_records": 1745,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 546,
+        "linked": 1199
+      }
+    },
+    {
+      "task": 278,
+      "static_records": 848,
+      "linked_records": 1161,
+      "union_records": 2009,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 848,
+        "linked": 1161
+      }
+    },
+    {
+      "task": 279,
+      "static_records": 3600,
+      "linked_records": 3526,
+      "union_records": 7126,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3600,
+        "linked": 3526
+      }
+    },
+    {
+      "task": 280,
+      "static_records": 1169,
+      "linked_records": 1220,
+      "union_records": 2389,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1169,
+        "linked": 1220
+      }
+    },
+    {
+      "task": 281,
+      "static_records": 3607,
+      "linked_records": 3720,
+      "union_records": 7327,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3607,
+        "linked": 3720
+      }
+    },
+    {
+      "task": 282,
+      "static_records": 3179,
+      "linked_records": 3630,
+      "union_records": 6809,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3179,
+        "linked": 3630
+      }
+    },
+    {
+      "task": 283,
+      "static_records": 1385,
+      "linked_records": 1397,
+      "union_records": 2782,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1385,
+        "linked": 1397
+      }
+    },
+    {
+      "task": 284,
+      "static_records": 1341,
+      "linked_records": 1379,
+      "union_records": 2720,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1341,
+        "linked": 1379
+      }
+    },
+    {
+      "task": 285,
+      "static_records": 1541,
+      "linked_records": 2173,
+      "union_records": 3714,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1541,
+        "linked": 2173
+      }
+    },
+    {
+      "task": 286,
+      "static_records": 1572,
+      "linked_records": 1603,
+      "union_records": 3175,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1572,
+        "linked": 1603
+      }
+    },
+    {
+      "task": 287,
+      "static_records": 2685,
+      "linked_records": 2761,
+      "union_records": 5446,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2685,
+        "linked": 2761
+      }
+    },
+    {
+      "task": 288,
+      "static_records": 1995,
+      "linked_records": 2059,
+      "union_records": 4054,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1995,
+        "linked": 2059
+      }
+    },
+    {
+      "task": 289,
+      "static_records": 3520,
+      "linked_records": 3525,
+      "union_records": 7045,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3520,
+        "linked": 3525
+      }
+    },
+    {
+      "task": 290,
+      "static_records": 2323,
+      "linked_records": 3515,
+      "union_records": 5838,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2323,
+        "linked": 3515
+      }
+    },
+    {
+      "task": 291,
+      "static_records": 799,
+      "linked_records": 1262,
+      "union_records": 2061,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 799,
+        "linked": 1262
+      }
+    },
+    {
+      "task": 292,
+      "static_records": 2652,
+      "linked_records": 2805,
+      "union_records": 5457,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2652,
+        "linked": 2805
+      }
+    },
+    {
+      "task": 293,
+      "static_records": 882,
+      "linked_records": 1237,
+      "union_records": 2119,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 882,
+        "linked": 1237
+      }
+    },
+    {
+      "task": 294,
+      "static_records": 1917,
+      "linked_records": 2130,
+      "union_records": 4047,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1917,
+        "linked": 2130
+      }
+    },
+    {
+      "task": 295,
+      "static_records": 1449,
+      "linked_records": 1537,
+      "union_records": 2986,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1449,
+        "linked": 1537
+      }
+    },
+    {
+      "task": 296,
+      "static_records": 1347,
+      "linked_records": 1397,
+      "union_records": 2744,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1347,
+        "linked": 1397
+      }
+    },
+    {
+      "task": 297,
+      "static_records": 1616,
+      "linked_records": 1867,
+      "union_records": 3483,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1616,
+        "linked": 1867
+      }
+    },
+    {
+      "task": 298,
+      "static_records": 836,
+      "linked_records": 1127,
+      "union_records": 1963,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 836,
+        "linked": 1127
+      }
+    },
+    {
+      "task": 299,
+      "static_records": 1391,
+      "linked_records": 1774,
+      "union_records": 3165,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1391,
+        "linked": 1774
+      }
+    },
+    {
+      "task": 300,
+      "static_records": 978,
+      "linked_records": 1133,
+      "union_records": 2111,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 978,
+        "linked": 1133
+      }
+    },
+    {
+      "task": 301,
+      "static_records": 1225,
+      "linked_records": 1239,
+      "union_records": 2464,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1225,
+        "linked": 1239
+      }
+    },
+    {
+      "task": 302,
+      "static_records": 1206,
+      "linked_records": 1247,
+      "union_records": 2453,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1206,
+        "linked": 1247
+      }
+    },
+    {
+      "task": 303,
+      "static_records": 1059,
+      "linked_records": 1215,
+      "union_records": 2274,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1059,
+        "linked": 1215
+      }
+    },
+    {
+      "task": 304,
+      "static_records": 4296,
+      "linked_records": 4604,
+      "union_records": 8900,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 4296,
+        "linked": 4604
+      }
+    },
+    {
+      "task": 305,
+      "static_records": 1178,
+      "linked_records": 1404,
+      "union_records": 2582,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1178,
+        "linked": 1404
+      }
+    },
+    {
+      "task": 306,
+      "static_records": 1070,
+      "linked_records": 1480,
+      "union_records": 2550,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1070,
+        "linked": 1480
+      }
+    },
+    {
+      "task": 307,
+      "static_records": 2468,
+      "linked_records": 2342,
+      "union_records": 4810,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2468,
+        "linked": 2342
+      }
+    },
+    {
+      "task": 308,
+      "static_records": 1270,
+      "linked_records": 1271,
+      "union_records": 2541,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1270,
+        "linked": 1271
+      }
+    },
+    {
+      "task": 309,
+      "static_records": 1429,
+      "linked_records": 1672,
+      "union_records": 3101,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1429,
+        "linked": 1672
+      }
+    },
+    {
+      "task": 310,
+      "static_records": 2228,
+      "linked_records": 2778,
+      "union_records": 5006,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2228,
+        "linked": 2778
+      }
+    },
+    {
+      "task": 311,
+      "static_records": 3571,
+      "linked_records": 3638,
+      "union_records": 7209,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3571,
+        "linked": 3638
+      }
+    },
+    {
+      "task": 312,
+      "static_records": 1832,
+      "linked_records": 1809,
+      "union_records": 3641,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1832,
+        "linked": 1809
+      }
+    },
+    {
+      "task": 313,
+      "static_records": 1522,
+      "linked_records": 1512,
+      "union_records": 3034,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1522,
+        "linked": 1512
+      }
+    },
+    {
+      "task": 314,
+      "static_records": 1061,
+      "linked_records": 1344,
+      "union_records": 2405,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1061,
+        "linked": 1344
+      }
+    },
+    {
+      "task": 315,
+      "static_records": 1078,
+      "linked_records": 1335,
+      "union_records": 2413,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1078,
+        "linked": 1335
+      }
+    },
+    {
+      "task": 316,
+      "static_records": 3600,
+      "linked_records": 3392,
+      "union_records": 6992,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3600,
+        "linked": 3392
+      }
+    },
+    {
+      "task": 317,
+      "static_records": 631,
+      "linked_records": 1149,
+      "union_records": 1780,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 631,
+        "linked": 1149
+      }
+    },
+    {
+      "task": 318,
+      "static_records": 1354,
+      "linked_records": 1387,
+      "union_records": 2741,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1354,
+        "linked": 1387
+      }
+    },
+    {
+      "task": 319,
+      "static_records": 1029,
+      "linked_records": 1561,
+      "union_records": 2590,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1029,
+        "linked": 1561
+      }
+    },
+    {
+      "task": 320,
+      "static_records": 896,
+      "linked_records": 999,
+      "union_records": 1895,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 896,
+        "linked": 999
+      }
+    },
+    {
+      "task": 321,
+      "static_records": 943,
+      "linked_records": 1377,
+      "union_records": 2320,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 943,
+        "linked": 1377
+      }
+    },
+    {
+      "task": 322,
+      "static_records": 2070,
+      "linked_records": 2273,
+      "union_records": 4343,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2070,
+        "linked": 2273
+      }
+    },
+    {
+      "task": 323,
+      "static_records": 1296,
+      "linked_records": 1470,
+      "union_records": 2766,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1296,
+        "linked": 1470
+      }
+    },
+    {
+      "task": 324,
+      "static_records": 1673,
+      "linked_records": 1742,
+      "union_records": 3415,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1673,
+        "linked": 1742
+      }
+    },
+    {
+      "task": 325,
+      "static_records": 2098,
+      "linked_records": 2125,
+      "union_records": 4223,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2098,
+        "linked": 2125
+      }
+    },
+    {
+      "task": 326,
+      "static_records": 1645,
+      "linked_records": 1688,
+      "union_records": 3333,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1645,
+        "linked": 1688
+      }
+    },
+    {
+      "task": 327,
+      "static_records": 3198,
+      "linked_records": 3425,
+      "union_records": 6623,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3198,
+        "linked": 3425
+      }
+    },
+    {
+      "task": 328,
+      "static_records": 1033,
+      "linked_records": 1161,
+      "union_records": 2194,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1033,
+        "linked": 1161
+      }
+    },
+    {
+      "task": 329,
+      "static_records": 595,
+      "linked_records": 650,
+      "union_records": 1245,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 595,
+        "linked": 650
+      }
+    },
+    {
+      "task": 330,
+      "static_records": 722,
+      "linked_records": 982,
+      "union_records": 1704,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 722,
+        "linked": 982
+      }
+    },
+    {
+      "task": 331,
+      "static_records": 779,
+      "linked_records": 1060,
+      "union_records": 1839,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 779,
+        "linked": 1060
+      }
+    },
+    {
+      "task": 332,
+      "static_records": 1322,
+      "linked_records": 1401,
+      "union_records": 2723,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1322,
+        "linked": 1401
+      }
+    },
+    {
+      "task": 333,
+      "static_records": 1789,
+      "linked_records": 2288,
+      "union_records": 4077,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1789,
+        "linked": 2288
+      }
+    },
+    {
+      "task": 334,
+      "static_records": 930,
+      "linked_records": 963,
+      "union_records": 1893,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 930,
+        "linked": 963
+      }
+    },
+    {
+      "task": 335,
+      "static_records": 800,
+      "linked_records": 907,
+      "union_records": 1707,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 800,
+        "linked": 907
+      }
+    },
+    {
+      "task": 336,
+      "static_records": 931,
+      "linked_records": 1252,
+      "union_records": 2183,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 931,
+        "linked": 1252
+      }
+    },
+    {
+      "task": 337,
+      "static_records": 1195,
+      "linked_records": 1129,
+      "union_records": 2324,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1195,
+        "linked": 1129
+      }
+    },
+    {
+      "task": 338,
+      "static_records": 3690,
+      "linked_records": 3666,
+      "union_records": 7356,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3690,
+        "linked": 3666
+      }
+    },
+    {
+      "task": 339,
+      "static_records": 1596,
+      "linked_records": 1607,
+      "union_records": 3203,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1596,
+        "linked": 1607
+      }
+    },
+    {
+      "task": 340,
+      "static_records": 1706,
+      "linked_records": 2037,
+      "union_records": 3743,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1706,
+        "linked": 2037
+      }
+    },
+    {
+      "task": 341,
+      "static_records": 1107,
+      "linked_records": 1308,
+      "union_records": 2415,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1107,
+        "linked": 1308
+      }
+    },
+    {
+      "task": 342,
+      "static_records": 1461,
+      "linked_records": 1491,
+      "union_records": 2952,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1461,
+        "linked": 1491
+      }
+    },
+    {
+      "task": 343,
+      "static_records": 1253,
+      "linked_records": 1274,
+      "union_records": 2527,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1253,
+        "linked": 1274
+      }
+    },
+    {
+      "task": 344,
+      "static_records": 1178,
+      "linked_records": 1217,
+      "union_records": 2395,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1178,
+        "linked": 1217
+      }
+    },
+    {
+      "task": 345,
+      "static_records": 2762,
+      "linked_records": 3421,
+      "union_records": 6183,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2762,
+        "linked": 3421
+      }
+    },
+    {
+      "task": 346,
+      "static_records": 1029,
+      "linked_records": 976,
+      "union_records": 2005,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1029,
+        "linked": 976
+      }
+    },
+    {
+      "task": 347,
+      "static_records": 2765,
+      "linked_records": 3566,
+      "union_records": 6331,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2765,
+        "linked": 3566
+      }
+    },
+    {
+      "task": 348,
+      "static_records": 1126,
+      "linked_records": 1311,
+      "union_records": 2437,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1126,
+        "linked": 1311
+      }
+    },
+    {
+      "task": 349,
+      "static_records": 2165,
+      "linked_records": 2198,
+      "union_records": 4363,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2165,
+        "linked": 2198
+      }
+    },
+    {
+      "task": 350,
+      "static_records": 1115,
+      "linked_records": 1088,
+      "union_records": 2203,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1115,
+        "linked": 1088
+      }
+    },
+    {
+      "task": 351,
+      "static_records": 1182,
+      "linked_records": 2532,
+      "union_records": 3714,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1182,
+        "linked": 2532
+      }
+    },
+    {
+      "task": 352,
+      "static_records": 1494,
+      "linked_records": 1516,
+      "union_records": 3010,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1494,
+        "linked": 1516
+      }
+    },
+    {
+      "task": 353,
+      "static_records": 1517,
+      "linked_records": 1575,
+      "union_records": 3092,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1517,
+        "linked": 1575
+      }
+    },
+    {
+      "task": 354,
+      "static_records": 971,
+      "linked_records": 1401,
+      "union_records": 2372,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 971,
+        "linked": 1401
+      }
+    },
+    {
+      "task": 355,
+      "static_records": 1440,
+      "linked_records": 1460,
+      "union_records": 2900,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1440,
+        "linked": 1460
+      }
+    },
+    {
+      "task": 356,
+      "static_records": 954,
+      "linked_records": 1349,
+      "union_records": 2303,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 954,
+        "linked": 1349
+      }
+    },
+    {
+      "task": 357,
+      "static_records": 3585,
+      "linked_records": 3624,
+      "union_records": 7209,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3585,
+        "linked": 3624
+      }
+    },
+    {
+      "task": 358,
+      "static_records": 3160,
+      "linked_records": 3606,
+      "union_records": 6766,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3160,
+        "linked": 3606
+      }
+    },
+    {
+      "task": 359,
+      "static_records": 1172,
+      "linked_records": 1473,
+      "union_records": 2645,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1172,
+        "linked": 1473
+      }
+    },
+    {
+      "task": 360,
+      "static_records": 1234,
+      "linked_records": 1267,
+      "union_records": 2501,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1234,
+        "linked": 1267
+      }
+    },
+    {
+      "task": 361,
+      "static_records": 945,
+      "linked_records": 1164,
+      "union_records": 2109,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 945,
+        "linked": 1164
+      }
+    },
+    {
+      "task": 362,
+      "static_records": 1914,
+      "linked_records": 1963,
+      "union_records": 3877,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1914,
+        "linked": 1963
+      }
+    },
+    {
+      "task": 363,
+      "static_records": 2969,
+      "linked_records": 3220,
+      "union_records": 6189,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2969,
+        "linked": 3220
+      }
+    },
+    {
+      "task": 364,
+      "static_records": 1490,
+      "linked_records": 1495,
+      "union_records": 2985,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1490,
+        "linked": 1495
+      }
+    },
+    {
+      "task": 365,
+      "static_records": 2926,
+      "linked_records": 2809,
+      "union_records": 5735,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2926,
+        "linked": 2809
+      }
+    },
+    {
+      "task": 366,
+      "static_records": 1366,
+      "linked_records": 1416,
+      "union_records": 2782,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1366,
+        "linked": 1416
+      }
+    },
+    {
+      "task": 367,
+      "static_records": 1261,
+      "linked_records": 1375,
+      "union_records": 2636,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1261,
+        "linked": 1375
+      }
+    },
+    {
+      "task": 368,
+      "static_records": 1792,
+      "linked_records": 2184,
+      "union_records": 3976,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1792,
+        "linked": 2184
+      }
+    },
+    {
+      "task": 369,
+      "static_records": 1745,
+      "linked_records": 1927,
+      "union_records": 3672,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1745,
+        "linked": 1927
+      }
+    },
+    {
+      "task": 370,
+      "static_records": 1934,
+      "linked_records": 2188,
+      "union_records": 4122,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1934,
+        "linked": 2188
+      }
+    },
+    {
+      "task": 371,
+      "static_records": 1527,
+      "linked_records": 1556,
+      "union_records": 3083,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1527,
+        "linked": 1556
+      }
+    },
+    {
+      "task": 372,
+      "static_records": 1626,
+      "linked_records": 1615,
+      "union_records": 3241,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1626,
+        "linked": 1615
+      }
+    },
+    {
+      "task": 373,
+      "static_records": 1134,
+      "linked_records": 1225,
+      "union_records": 2359,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1134,
+        "linked": 1225
+      }
+    },
+    {
+      "task": 374,
+      "static_records": 622,
+      "linked_records": 1086,
+      "union_records": 1708,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 622,
+        "linked": 1086
+      }
+    },
+    {
+      "task": 375,
+      "static_records": 937,
+      "linked_records": 989,
+      "union_records": 1926,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 937,
+        "linked": 989
+      }
+    },
+    {
+      "task": 376,
+      "static_records": 1145,
+      "linked_records": 1129,
+      "union_records": 2274,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1145,
+        "linked": 1129
+      }
+    },
+    {
+      "task": 377,
+      "static_records": 1877,
+      "linked_records": 1993,
+      "union_records": 3870,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1877,
+        "linked": 1993
+      }
+    },
+    {
+      "task": 378,
+      "static_records": 2035,
+      "linked_records": 2070,
+      "union_records": 4105,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2035,
+        "linked": 2070
+      }
+    },
+    {
+      "task": 379,
+      "static_records": 1000,
+      "linked_records": 999,
+      "union_records": 1999,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1000,
+        "linked": 999
+      }
+    },
+    {
+      "task": 380,
+      "static_records": 584,
+      "linked_records": 583,
+      "union_records": 1167,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 584,
+        "linked": 583
+      }
+    },
+    {
+      "task": 381,
+      "static_records": 1520,
+      "linked_records": 1708,
+      "union_records": 3228,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1520,
+        "linked": 1708
+      }
+    },
+    {
+      "task": 382,
+      "static_records": 1549,
+      "linked_records": 1595,
+      "union_records": 3144,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1549,
+        "linked": 1595
+      }
+    },
+    {
+      "task": 383,
+      "static_records": 970,
+      "linked_records": 953,
+      "union_records": 1923,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 970,
+        "linked": 953
+      }
+    },
+    {
+      "task": 384,
+      "static_records": 1018,
+      "linked_records": 1011,
+      "union_records": 2029,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1018,
+        "linked": 1011
+      }
+    },
+    {
+      "task": 385,
+      "static_records": 726,
+      "linked_records": 741,
+      "union_records": 1467,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 726,
+        "linked": 741
+      }
+    },
+    {
+      "task": 386,
+      "static_records": 1403,
+      "linked_records": 1449,
+      "union_records": 2852,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1403,
+        "linked": 1449
+      }
+    },
+    {
+      "task": 387,
+      "static_records": 986,
+      "linked_records": 1164,
+      "union_records": 2150,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 986,
+        "linked": 1164
+      }
+    },
+    {
+      "task": 388,
+      "static_records": 2837,
+      "linked_records": 3000,
+      "union_records": 5837,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2837,
+        "linked": 3000
+      }
+    },
+    {
+      "task": 389,
+      "static_records": 771,
+      "linked_records": 1043,
+      "union_records": 1814,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 771,
+        "linked": 1043
+      }
+    },
+    {
+      "task": 390,
+      "static_records": 1493,
+      "linked_records": 1587,
+      "union_records": 3080,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1493,
+        "linked": 1587
+      }
+    },
+    {
+      "task": 391,
+      "static_records": 4326,
+      "linked_records": 4513,
+      "union_records": 8839,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 4326,
+        "linked": 4513
+      }
+    },
+    {
+      "task": 392,
+      "static_records": 1355,
+      "linked_records": 1370,
+      "union_records": 2725,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1355,
+        "linked": 1370
+      }
+    },
+    {
+      "task": 393,
+      "static_records": 1476,
+      "linked_records": 1588,
+      "union_records": 3064,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1476,
+        "linked": 1588
+      }
+    },
+    {
+      "task": 394,
+      "static_records": 349,
+      "linked_records": 1117,
+      "union_records": 1466,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 349,
+        "linked": 1117
+      }
+    },
+    {
+      "task": 395,
+      "static_records": 1943,
+      "linked_records": 1983,
+      "union_records": 3926,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1943,
+        "linked": 1983
+      }
+    },
+    {
+      "task": 396,
+      "static_records": 2163,
+      "linked_records": 2238,
+      "union_records": 4401,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2163,
+        "linked": 2238
+      }
+    },
+    {
+      "task": 397,
+      "static_records": 1240,
+      "linked_records": 1203,
+      "union_records": 2443,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1240,
+        "linked": 1203
+      }
+    },
+    {
+      "task": 398,
+      "static_records": 852,
+      "linked_records": 1131,
+      "union_records": 1983,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 852,
+        "linked": 1131
+      }
+    },
+    {
+      "task": 399,
+      "static_records": 1068,
+      "linked_records": 1501,
+      "union_records": 2569,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1068,
+        "linked": 1501
+      }
+    },
+    {
+      "task": 400,
+      "static_records": 2040,
+      "linked_records": 2109,
+      "union_records": 4149,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2040,
+        "linked": 2109
+      }
+    },
+    {
+      "task": 401,
+      "static_records": 3506,
+      "linked_records": 3647,
+      "union_records": 7153,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3506,
+        "linked": 3647
+      }
+    },
+    {
+      "task": 402,
+      "static_records": 1438,
+      "linked_records": 1308,
+      "union_records": 2746,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1438,
+        "linked": 1308
+      }
+    },
+    {
+      "task": 403,
+      "static_records": 975,
+      "linked_records": 1250,
+      "union_records": 2225,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 975,
+        "linked": 1250
+      }
+    },
+    {
+      "task": 404,
+      "static_records": 1465,
+      "linked_records": 1653,
+      "union_records": 3118,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1465,
+        "linked": 1653
+      }
+    },
+    {
+      "task": 405,
+      "static_records": 1450,
+      "linked_records": 1468,
+      "union_records": 2918,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1450,
+        "linked": 1468
+      }
+    },
+    {
+      "task": 406,
+      "static_records": 3652,
+      "linked_records": 3687,
+      "union_records": 7339,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3652,
+        "linked": 3687
+      }
+    },
+    {
+      "task": 407,
+      "static_records": 1619,
+      "linked_records": 1606,
+      "union_records": 3225,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1619,
+        "linked": 1606
+      }
+    },
+    {
+      "task": 408,
+      "static_records": 1533,
+      "linked_records": 1566,
+      "union_records": 3099,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1533,
+        "linked": 1566
+      }
+    },
+    {
+      "task": 409,
+      "static_records": 978,
+      "linked_records": 1149,
+      "union_records": 2127,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 978,
+        "linked": 1149
+      }
+    },
+    {
+      "task": 410,
+      "static_records": 1154,
+      "linked_records": 1516,
+      "union_records": 2670,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1154,
+        "linked": 1516
+      }
+    },
+    {
+      "task": 411,
+      "static_records": 2257,
+      "linked_records": 2246,
+      "union_records": 4503,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2257,
+        "linked": 2246
+      }
+    },
+    {
+      "task": 412,
+      "static_records": 4555,
+      "linked_records": 8670,
+      "union_records": 13225,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 4555,
+        "linked": 8670
+      }
+    },
+    {
+      "task": 413,
+      "static_records": 2009,
+      "linked_records": 2440,
+      "union_records": 4449,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2009,
+        "linked": 2440
+      }
+    },
+    {
+      "task": 414,
+      "static_records": 5050,
+      "linked_records": 5439,
+      "union_records": 10489,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 5050,
+        "linked": 5439
+      }
+    },
+    {
+      "task": 415,
+      "static_records": 1194,
+      "linked_records": 1235,
+      "union_records": 2429,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1194,
+        "linked": 1235
+      }
+    },
+    {
+      "task": 416,
+      "static_records": 909,
+      "linked_records": 1380,
+      "union_records": 2289,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 909,
+        "linked": 1380
+      }
+    },
+    {
+      "task": 417,
+      "static_records": 3535,
+      "linked_records": 3576,
+      "union_records": 7111,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3535,
+        "linked": 3576
+      }
+    },
+    {
+      "task": 418,
+      "static_records": 1266,
+      "linked_records": 1322,
+      "union_records": 2588,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1266,
+        "linked": 1322
+      }
+    },
+    {
+      "task": 419,
+      "static_records": 1352,
+      "linked_records": 1332,
+      "union_records": 2684,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1352,
+        "linked": 1332
+      }
+    },
+    {
+      "task": 420,
+      "static_records": 1697,
+      "linked_records": 1743,
+      "union_records": 3440,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1697,
+        "linked": 1743
+      }
+    },
+    {
+      "task": 421,
+      "static_records": 1871,
+      "linked_records": 1916,
+      "union_records": 3787,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1871,
+        "linked": 1916
+      }
+    },
+    {
+      "task": 422,
+      "static_records": 583,
+      "linked_records": 552,
+      "union_records": 1135,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 583,
+        "linked": 552
+      }
+    },
+    {
+      "task": 423,
+      "static_records": 873,
+      "linked_records": 935,
+      "union_records": 1808,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 873,
+        "linked": 935
+      }
+    },
+    {
+      "task": 424,
+      "static_records": 3185,
+      "linked_records": 3323,
+      "union_records": 6508,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3185,
+        "linked": 3323
+      }
+    },
+    {
+      "task": 425,
+      "static_records": 3452,
+      "linked_records": 3658,
+      "union_records": 7110,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3452,
+        "linked": 3658
+      }
+    },
+    {
+      "task": 426,
+      "static_records": 1410,
+      "linked_records": 1446,
+      "union_records": 2856,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1410,
+        "linked": 1446
+      }
+    },
+    {
+      "task": 427,
+      "static_records": 1259,
+      "linked_records": 1380,
+      "union_records": 2639,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1259,
+        "linked": 1380
+      }
+    },
+    {
+      "task": 428,
+      "static_records": 3600,
+      "linked_records": 3539,
+      "union_records": 7139,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3600,
+        "linked": 3539
+      }
+    },
+    {
+      "task": 429,
+      "static_records": 1938,
+      "linked_records": 2056,
+      "union_records": 3994,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1938,
+        "linked": 2056
+      }
+    },
+    {
+      "task": 430,
+      "static_records": 3303,
+      "linked_records": 3629,
+      "union_records": 6932,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3303,
+        "linked": 3629
+      }
+    },
+    {
+      "task": 431,
+      "static_records": 2132,
+      "linked_records": 2284,
+      "union_records": 4416,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2132,
+        "linked": 2284
+      }
+    },
+    {
+      "task": 432,
+      "static_records": 626,
+      "linked_records": 1125,
+      "union_records": 1751,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 626,
+        "linked": 1125
+      }
+    },
+    {
+      "task": 433,
+      "static_records": 2880,
+      "linked_records": 3122,
+      "union_records": 6002,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2880,
+        "linked": 3122
+      }
+    },
+    {
+      "task": 434,
+      "static_records": 3386,
+      "linked_records": 3522,
+      "union_records": 6908,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3386,
+        "linked": 3522
+      }
+    },
+    {
+      "task": 435,
+      "static_records": 1073,
+      "linked_records": 1079,
+      "union_records": 2152,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1073,
+        "linked": 1079
+      }
+    },
+    {
+      "task": 436,
+      "static_records": 3583,
+      "linked_records": 3625,
+      "union_records": 7208,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3583,
+        "linked": 3625
+      }
+    },
+    {
+      "task": 437,
+      "static_records": 2225,
+      "linked_records": 3484,
+      "union_records": 5709,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2225,
+        "linked": 3484
+      }
+    },
+    {
+      "task": 438,
+      "static_records": 1185,
+      "linked_records": 1501,
+      "union_records": 2686,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1185,
+        "linked": 1501
+      }
+    },
+    {
+      "task": 439,
+      "static_records": 2202,
+      "linked_records": 2403,
+      "union_records": 4605,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2202,
+        "linked": 2403
+      }
+    },
+    {
+      "task": 440,
+      "static_records": 1586,
+      "linked_records": 1570,
+      "union_records": 3156,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1586,
+        "linked": 1570
+      }
+    },
+    {
+      "task": 441,
+      "static_records": 1407,
+      "linked_records": 1570,
+      "union_records": 2977,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1407,
+        "linked": 1570
+      }
+    },
+    {
+      "task": 442,
+      "static_records": 1636,
+      "linked_records": 2249,
+      "union_records": 3885,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1636,
+        "linked": 2249
+      }
+    },
+    {
+      "task": 443,
+      "static_records": 3690,
+      "linked_records": 3580,
+      "union_records": 7270,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3690,
+        "linked": 3580
+      }
+    },
+    {
+      "task": 444,
+      "static_records": 3216,
+      "linked_records": 3623,
+      "union_records": 6839,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3216,
+        "linked": 3623
+      }
+    },
+    {
+      "task": 445,
+      "static_records": 1050,
+      "linked_records": 1357,
+      "union_records": 2407,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1050,
+        "linked": 1357
+      }
+    },
+    {
+      "task": 446,
+      "static_records": 3670,
+      "linked_records": 3681,
+      "union_records": 7351,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3670,
+        "linked": 3681
+      }
+    },
+    {
+      "task": 447,
+      "static_records": 948,
+      "linked_records": 1467,
+      "union_records": 2415,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 948,
+        "linked": 1467
+      }
+    },
+    {
+      "task": 448,
+      "static_records": 3206,
+      "linked_records": 3234,
+      "union_records": 6440,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3206,
+        "linked": 3234
+      }
+    },
+    {
+      "task": 449,
+      "static_records": 2177,
+      "linked_records": 2182,
+      "union_records": 4359,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2177,
+        "linked": 2182
+      }
+    },
+    {
+      "task": 450,
+      "static_records": 869,
+      "linked_records": 922,
+      "union_records": 1791,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 869,
+        "linked": 922
+      }
+    },
+    {
+      "task": 451,
+      "static_records": 3642,
+      "linked_records": 3644,
+      "union_records": 7286,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3642,
+        "linked": 3644
+      }
+    },
+    {
+      "task": 452,
+      "static_records": 1546,
+      "linked_records": 1495,
+      "union_records": 3041,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1546,
+        "linked": 1495
+      }
+    },
+    {
+      "task": 453,
+      "static_records": 3357,
+      "linked_records": 3515,
+      "union_records": 6872,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3357,
+        "linked": 3515
+      }
+    },
+    {
+      "task": 454,
+      "static_records": 958,
+      "linked_records": 960,
+      "union_records": 1918,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 958,
+        "linked": 960
+      }
+    },
+    {
+      "task": 455,
+      "static_records": 981,
+      "linked_records": 994,
+      "union_records": 1975,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 981,
+        "linked": 994
+      }
+    },
+    {
+      "task": 456,
+      "static_records": 3642,
+      "linked_records": 3603,
+      "union_records": 7245,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3642,
+        "linked": 3603
+      }
+    },
+    {
+      "task": 457,
+      "static_records": 1604,
+      "linked_records": 1605,
+      "union_records": 3209,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1604,
+        "linked": 1605
+      }
+    },
+    {
+      "task": 458,
+      "static_records": 2537,
+      "linked_records": 2848,
+      "union_records": 5385,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2537,
+        "linked": 2848
+      }
+    },
+    {
+      "task": 459,
+      "static_records": 1279,
+      "linked_records": 1295,
+      "union_records": 2574,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1279,
+        "linked": 1295
+      }
+    },
+    {
+      "task": 460,
+      "static_records": 823,
+      "linked_records": 974,
+      "union_records": 1797,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 823,
+        "linked": 974
+      }
+    },
+    {
+      "task": 461,
+      "static_records": 2901,
+      "linked_records": 3240,
+      "union_records": 6141,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2901,
+        "linked": 3240
+      }
+    },
+    {
+      "task": 462,
+      "static_records": 3048,
+      "linked_records": 3579,
+      "union_records": 6627,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3048,
+        "linked": 3579
+      }
+    },
+    {
+      "task": 463,
+      "static_records": 2198,
+      "linked_records": 2623,
+      "union_records": 4821,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2198,
+        "linked": 2623
+      }
+    },
+    {
+      "task": 464,
+      "static_records": 3527,
+      "linked_records": 3604,
+      "union_records": 7131,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3527,
+        "linked": 3604
+      }
+    },
+    {
+      "task": 465,
+      "static_records": 1028,
+      "linked_records": 1181,
+      "union_records": 2209,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1028,
+        "linked": 1181
+      }
+    },
+    {
+      "task": 466,
+      "static_records": 1613,
+      "linked_records": 1585,
+      "union_records": 3198,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1613,
+        "linked": 1585
+      }
+    },
+    {
+      "task": 467,
+      "static_records": 1335,
+      "linked_records": 1602,
+      "union_records": 2937,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1335,
+        "linked": 1602
+      }
+    },
+    {
+      "task": 468,
+      "static_records": 1798,
+      "linked_records": 1956,
+      "union_records": 3754,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1798,
+        "linked": 1956
+      }
+    },
+    {
+      "task": 469,
+      "static_records": 1723,
+      "linked_records": 2096,
+      "union_records": 3819,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1723,
+        "linked": 2096
+      }
+    },
+    {
+      "task": 470,
+      "static_records": 3305,
+      "linked_records": 3436,
+      "union_records": 6741,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3305,
+        "linked": 3436
+      }
+    },
+    {
+      "task": 471,
+      "static_records": 779,
+      "linked_records": 1036,
+      "union_records": 1815,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 779,
+        "linked": 1036
+      }
+    },
+    {
+      "task": 472,
+      "static_records": 630,
+      "linked_records": 1119,
+      "union_records": 1749,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 630,
+        "linked": 1119
+      }
+    },
+    {
+      "task": 473,
+      "static_records": 1700,
+      "linked_records": 2925,
+      "union_records": 4625,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1700,
+        "linked": 2925
+      }
+    },
+    {
+      "task": 474,
+      "static_records": 643,
+      "linked_records": 734,
+      "union_records": 1377,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 643,
+        "linked": 734
+      }
+    },
+    {
+      "task": 475,
+      "static_records": 2870,
+      "linked_records": 3071,
+      "union_records": 5941,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2870,
+        "linked": 3071
+      }
+    },
+    {
+      "task": 476,
+      "static_records": 1046,
+      "linked_records": 1226,
+      "union_records": 2272,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1046,
+        "linked": 1226
+      }
+    },
+    {
+      "task": 477,
+      "static_records": 1679,
+      "linked_records": 2319,
+      "union_records": 3998,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1679,
+        "linked": 2319
+      }
+    },
+    {
+      "task": 478,
+      "static_records": 760,
+      "linked_records": 944,
+      "union_records": 1704,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 760,
+        "linked": 944
+      }
+    },
+    {
+      "task": 479,
+      "static_records": 1626,
+      "linked_records": 1585,
+      "union_records": 3211,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1626,
+        "linked": 1585
+      }
+    },
+    {
+      "task": 480,
+      "static_records": 1312,
+      "linked_records": 1276,
+      "union_records": 2588,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1312,
+        "linked": 1276
+      }
+    },
+    {
+      "task": 481,
+      "static_records": 557,
+      "linked_records": 649,
+      "union_records": 1206,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 557,
+        "linked": 649
+      }
+    },
+    {
+      "task": 482,
+      "static_records": 2397,
+      "linked_records": 3473,
+      "union_records": 5870,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2397,
+        "linked": 3473
+      }
+    },
+    {
+      "task": 483,
+      "static_records": 2952,
+      "linked_records": 3457,
+      "union_records": 6409,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2952,
+        "linked": 3457
+      }
+    },
+    {
+      "task": 484,
+      "static_records": 878,
+      "linked_records": 1040,
+      "union_records": 1918,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 878,
+        "linked": 1040
+      }
+    },
+    {
+      "task": 485,
+      "static_records": 1558,
+      "linked_records": 1551,
+      "union_records": 3109,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1558,
+        "linked": 1551
+      }
+    },
+    {
+      "task": 486,
+      "static_records": 1390,
+      "linked_records": 1951,
+      "union_records": 3341,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1390,
+        "linked": 1951
+      }
+    },
+    {
+      "task": 487,
+      "static_records": 2123,
+      "linked_records": 2182,
+      "union_records": 4305,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2123,
+        "linked": 2182
+      }
+    },
+    {
+      "task": 488,
+      "static_records": 1090,
+      "linked_records": 1367,
+      "union_records": 2457,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1090,
+        "linked": 1367
+      }
+    },
+    {
+      "task": 489,
+      "static_records": 2780,
+      "linked_records": 2867,
+      "union_records": 5647,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2780,
+        "linked": 2867
+      }
+    },
+    {
+      "task": 490,
+      "static_records": 822,
+      "linked_records": 1246,
+      "union_records": 2068,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 822,
+        "linked": 1246
+      }
+    },
+    {
+      "task": 491,
+      "static_records": 2403,
+      "linked_records": 2464,
+      "union_records": 4867,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2403,
+        "linked": 2464
+      }
+    },
+    {
+      "task": 492,
+      "static_records": 2140,
+      "linked_records": 2719,
+      "union_records": 4859,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2140,
+        "linked": 2719
+      }
+    },
+    {
+      "task": 493,
+      "static_records": 932,
+      "linked_records": 1117,
+      "union_records": 2049,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 932,
+        "linked": 1117
+      }
+    },
+    {
+      "task": 494,
+      "static_records": 809,
+      "linked_records": 974,
+      "union_records": 1783,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 809,
+        "linked": 974
+      }
+    },
+    {
+      "task": 495,
+      "static_records": 4249,
+      "linked_records": 5319,
+      "union_records": 9568,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 4249,
+        "linked": 5319
+      }
+    },
+    {
+      "task": 496,
+      "static_records": 3696,
+      "linked_records": 3822,
+      "union_records": 7518,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3696,
+        "linked": 3822
+      }
+    },
+    {
+      "task": 497,
+      "static_records": 1276,
+      "linked_records": 1339,
+      "union_records": 2615,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1276,
+        "linked": 1339
+      }
+    },
+    {
+      "task": 498,
+      "static_records": 2861,
+      "linked_records": 3552,
+      "union_records": 6413,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2861,
+        "linked": 3552
+      }
+    },
+    {
+      "task": 499,
+      "static_records": 873,
+      "linked_records": 1106,
+      "union_records": 1979,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 873,
+        "linked": 1106
+      }
+    },
+    {
+      "task": 500,
+      "static_records": 1031,
+      "linked_records": 1436,
+      "union_records": 2467,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1031,
+        "linked": 1436
+      }
+    },
+    {
+      "task": 501,
+      "static_records": 1254,
+      "linked_records": 1292,
+      "union_records": 2546,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1254,
+        "linked": 1292
+      }
+    },
+    {
+      "task": 502,
+      "static_records": 1013,
+      "linked_records": 1050,
+      "union_records": 2063,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1013,
+        "linked": 1050
+      }
+    },
+    {
+      "task": 503,
+      "static_records": 2854,
+      "linked_records": 3280,
+      "union_records": 6134,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2854,
+        "linked": 3280
+      }
+    },
+    {
+      "task": 504,
+      "static_records": 1522,
+      "linked_records": 1602,
+      "union_records": 3124,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1522,
+        "linked": 1602
+      }
+    },
+    {
+      "task": 505,
+      "static_records": 1332,
+      "linked_records": 1432,
+      "union_records": 2764,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1332,
+        "linked": 1432
+      }
+    },
+    {
+      "task": 506,
+      "static_records": 1448,
+      "linked_records": 1456,
+      "union_records": 2904,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1448,
+        "linked": 1456
+      }
+    },
+    {
+      "task": 507,
+      "static_records": 789,
+      "linked_records": 1228,
+      "union_records": 2017,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 789,
+        "linked": 1228
+      }
+    },
+    {
+      "task": 508,
+      "static_records": 1248,
+      "linked_records": 1262,
+      "union_records": 2510,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1248,
+        "linked": 1262
+      }
+    },
+    {
+      "task": 509,
+      "static_records": 1456,
+      "linked_records": 1547,
+      "union_records": 3003,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1456,
+        "linked": 1547
+      }
+    },
+    {
+      "task": 510,
+      "static_records": 1372,
+      "linked_records": 1413,
+      "union_records": 2785,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1372,
+        "linked": 1413
+      }
+    },
+    {
+      "task": 511,
+      "static_records": 2877,
+      "linked_records": 2792,
+      "union_records": 5669,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2877,
+        "linked": 2792
+      }
+    },
+    {
+      "task": 512,
+      "static_records": 2064,
+      "linked_records": 2059,
+      "union_records": 4123,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2064,
+        "linked": 2059
+      }
+    },
+    {
+      "task": 513,
+      "static_records": 2200,
+      "linked_records": 2240,
+      "union_records": 4440,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2200,
+        "linked": 2240
+      }
+    },
+    {
+      "task": 514,
+      "static_records": 3987,
+      "linked_records": 4452,
+      "union_records": 8439,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3987,
+        "linked": 4452
+      }
+    },
+    {
+      "task": 515,
+      "static_records": 722,
+      "linked_records": 727,
+      "union_records": 1449,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 722,
+        "linked": 727
+      }
+    },
+    {
+      "task": 516,
+      "static_records": 1518,
+      "linked_records": 1586,
+      "union_records": 3104,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1518,
+        "linked": 1586
+      }
+    },
+    {
+      "task": 517,
+      "static_records": 1279,
+      "linked_records": 1314,
+      "union_records": 2593,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1279,
+        "linked": 1314
+      }
+    },
+    {
+      "task": 518,
+      "static_records": 1189,
+      "linked_records": 1323,
+      "union_records": 2512,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1189,
+        "linked": 1323
+      }
+    },
+    {
+      "task": 519,
+      "static_records": 2203,
+      "linked_records": 2548,
+      "union_records": 4751,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2203,
+        "linked": 2548
+      }
+    },
+    {
+      "task": 520,
+      "static_records": 2800,
+      "linked_records": 2981,
+      "union_records": 5781,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2800,
+        "linked": 2981
+      }
+    },
+    {
+      "task": 521,
+      "static_records": 830,
+      "linked_records": 903,
+      "union_records": 1733,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 830,
+        "linked": 903
+      }
+    },
+    {
+      "task": 522,
+      "static_records": 3162,
+      "linked_records": 3618,
+      "union_records": 6780,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 3162,
+        "linked": 3618
+      }
+    },
+    {
+      "task": 523,
+      "static_records": 936,
+      "linked_records": 1107,
+      "union_records": 2043,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 936,
+        "linked": 1107
+      }
+    },
+    {
+      "task": 524,
+      "static_records": 783,
+      "linked_records": 1010,
+      "union_records": 1793,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 783,
+        "linked": 1010
+      }
+    },
+    {
+      "task": 525,
+      "static_records": 1569,
+      "linked_records": 1537,
+      "union_records": 3106,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1569,
+        "linked": 1537
+      }
+    },
+    {
+      "task": 526,
+      "static_records": 1271,
+      "linked_records": 1263,
+      "union_records": 2534,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 1271,
+        "linked": 1263
+      }
+    },
+    {
+      "task": 527,
+      "static_records": 2859,
+      "linked_records": 3127,
+      "union_records": 5986,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2859,
+        "linked": 3127
+      }
+    },
+    {
+      "task": 528,
+      "static_records": 2684,
+      "linked_records": 2638,
+      "union_records": 5322,
+      "frame_order_ok": true,
+      "per_object_frame_order_ok": true,
+      "unique_record_keys": true,
+      "sources": {
+        "static": 2684,
+        "linked": 2638
+      }
+    }
+  ]
+}

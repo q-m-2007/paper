@@ -1494,7 +1494,7 @@ def main() -> None:
                 "output; GT is used only for offline labels/evaluation"
             ),
             "oof_candidate_model_protocol": (
-                "four-fold video-grouped OOF; each held-out fold is scored by "
+                "video-grouped OOF; each held-out fold is scored by "
                 "a LogisticRegression fit only on GT-present candidate rows "
                 "from the other folds; GT-empty rows never contribute labels "
                 "or weights to model fitting"

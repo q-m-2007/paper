@@ -1,0 +1,86 @@
+{
+  "protocol": {
+    "strictly_causal_k8": true,
+    "clip_level_bidirectional": true,
+    "unit": "raw obj_ptr/maskmem tracklet node + explicit KEEP",
+    "architecture": "2-layer self-attention + text cross-attention, 128d, listwise expected-gain objective",
+    "gt_policy": "GT only offline labels/evaluation",
+    "diagnostic_only": true,
+    "folds": 5
+  },
+  "rows": 212625,
+  "clips": 3278,
+  "feature_dim": 152,
+  "by_fold": {
+    "0": {
+      "delta_jf": -3.4396606835901564,
+      "by_fold": {
+        "0": -3.4396606835901564
+      },
+      "worst_fold": -3.4396606835901564,
+      "wins": 24,
+      "losses": 52,
+      "ties": 44,
+      "replaced_clips": 321
+    },
+    "1": {
+      "delta_jf": -0.19911819062511169,
+      "by_fold": {
+        "1": -0.19911819062511169
+      },
+      "worst_fold": -0.19911819062511169,
+      "wins": 39,
+      "losses": 25,
+      "ties": 49,
+      "replaced_clips": 187
+    },
+    "2": {
+      "delta_jf": -2.8734434631510424,
+      "by_fold": {
+        "2": -2.8734434631510424
+      },
+      "worst_fold": -2.8734434631510424,
+      "wins": 28,
+      "losses": 32,
+      "ties": 32,
+      "replaced_clips": 245
+    },
+    "3": {
+      "delta_jf": -1.7334388457373848,
+      "by_fold": {
+        "3": -1.7334388457373848
+      },
+      "worst_fold": -1.7334388457373848,
+      "wins": 26,
+      "losses": 29,
+      "ties": 45,
+      "replaced_clips": 264
+    },
+    "4": {
+      "delta_jf": -1.285372616543171,
+      "by_fold": {
+        "4": -1.285372616543171
+      },
+      "worst_fold": -1.285372616543171,
+      "wins": 29,
+      "losses": 42,
+      "ties": 33,
+      "replaced_clips": 251
+    }
+  },
+  "overall": {
+    "delta_jf": -1.9029094005209464,
+    "by_fold": {
+      "0": -3.4396606835901564,
+      "1": -0.19911819062511169,
+      "2": -2.8734434631510424,
+      "3": -1.7334388457373848,
+      "4": -1.285372616543171
+    },
+    "worst_fold": -3.4396606835901564,
+    "wins": 146,
+    "losses": 180,
+    "ties": 203,
+    "replaced_clips": 1268
+  }
+}

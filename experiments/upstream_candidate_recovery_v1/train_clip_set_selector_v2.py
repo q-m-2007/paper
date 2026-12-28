@@ -194,6 +194,7 @@ def load_clips(
     use_track_features: bool = True,
     source_mode: str = "all",
     use_motion_features: bool = False,
+    jf_cache: Path = JF_CACHE,
 ) -> list[dict]:
     rows = [
         json.loads(line)
@@ -212,7 +213,7 @@ def load_clips(
     with np.load(MOTION_CACHE, allow_pickle=False) as motion:
         motion_offsets = motion["offsets"].astype(np.int64)
         motion_values = motion["node_motion"].astype(np.float32)
-    with np.load(JF_CACHE, allow_pickle=False) as jf:
+    with np.load(jf_cache, allow_pickle=False) as jf:
         jf_offsets = jf["offsets"].astype(np.int64)
         jf_values = jf["node_jf"].astype(np.float32)
     clips = []
@@ -654,6 +655,16 @@ def main() -> None:
         "--text-cache", type=Path, default=TEXT_CACHE
     )
     parser.add_argument(
+        "--jf-cache",
+        type=Path,
+        default=JF_CACHE,
+        help=(
+            "Node exact96 J&F cache. Use node_jf_recomputed.npz for "
+            "audited labels; the legacy node_jf_exact_v1.npz has a known "
+            "source-0 label mismatch."
+        ),
+    )
+    parser.add_argument(
         "--snapshots", type=int, nargs="*", default=[]
     )
     parser.add_argument(
@@ -681,6 +692,7 @@ def main() -> None:
         use_track_features=not args.disable_track_features,
         source_mode=args.source_mode,
         use_motion_features=args.use_motion_features,
+        jf_cache=args.jf_cache,
     )
     for clip in clips:
         clip["use_motion_features"] = args.use_motion_features
@@ -875,6 +887,7 @@ def main() -> None:
             "text_cache": str(args.text_cache),
             "geom_dim": 36 if args.use_motion_features else 18,
             "target_mode": args.target_mode,
+            "jf_cache": str(args.jf_cache),
         },
         str(output.with_suffix(".pt")),
     )

@@ -51,12 +51,13 @@ def evaluate_threshold(
     predictions: dict[int, float],
     selected_jf: dict[int, float],
     threshold: float,
+    folds: tuple[int, ...],
 ) -> dict:
     by_task: dict[int, list[int]] = {}
     for fid, row in frames.items():
         by_task.setdefault(int(row["task"]), []).append(fid)
     task_deltas = []
-    fold_deltas = {1: [], 2: [], 3: [], 4: []}
+    fold_deltas = {fold: [] for fold in folds}
     wins = losses = ties = replacements = 0
     per_task = []
     for task_id, fids in sorted(by_task.items()):
@@ -112,6 +113,17 @@ def main() -> None:
         type=Path,
         default=ROOT / "referdino_train529_v1",
     )
+    parser.add_argument(
+        "--candidate-gain-threshold",
+        type=float,
+        default=0.0,
+    )
+    parser.add_argument(
+        "--gain-epsilon",
+        type=float,
+        default=1e-6,
+        help="Strict improvement margin used for positive candidate labels.",
+    )
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
@@ -125,6 +137,9 @@ def main() -> None:
         candidate_jfs = data["candidate_jfs"].astype(
             np.float32
         )
+        candidate_gains = data["gains"].astype(
+            np.float32
+        )
         gt_present_candidates = data[
             "gt_present"
         ].astype(bool)
@@ -132,8 +147,17 @@ def main() -> None:
             str
         ).tolist()
     # Candidate scorer is fit only on GT-present candidate rows.
+    candidate_positive_threshold = (
+        args.candidate_gain_threshold + args.gain_epsilon
+    )
+    candidate_binary_labels = (
+        candidate_gains > candidate_positive_threshold
+    ).astype(np.int64)
     candidate_oof = np.full(len(labels), np.nan, dtype=np.float64)
-    for fold in (1, 2, 3, 4):
+    candidate_folds = tuple(
+        int(value) for value in np.unique(folds).tolist()
+    )
+    for fold in candidate_folds:
         train = (
             (folds != fold)
             & gt_present_candidates
@@ -153,7 +177,10 @@ def main() -> None:
                 ),
             ]
         )
-        model.fit(X[train], labels[train])
+        model.fit(
+            X[train],
+            candidate_binary_labels[train],
+        )
         candidate_oof[test] = model.predict_proba(
             X[test]
         )[:, 1]
@@ -284,10 +311,13 @@ def main() -> None:
         frame_gains, dtype=np.float64
     )
     frame_folds = np.asarray(frame_folds, dtype=np.int64)
+    frame_fold_values = tuple(
+        int(value) for value in np.unique(frame_folds).tolist()
+    )
     regression_predictions = np.zeros(
         len(frame_gains), dtype=np.float64
     )
-    for fold in (1, 2, 3, 4):
+    for fold in frame_fold_values:
         train = frame_folds != fold
         test = frame_folds == fold
         model = Pipeline(
@@ -317,6 +347,7 @@ def main() -> None:
             predictions,
             selected_jf,
             threshold,
+            frame_fold_values,
         )
         for threshold in thresholds
     }
@@ -325,7 +356,8 @@ def main() -> None:
             "strictly_causal_k8": True,
             "candidate_model": (
                 "fold-OOF standardized LogisticRegression on "
-                "GT-present candidate rows"
+                "GT-present candidate rows; positive label is strict "
+                f"gain > {candidate_positive_threshold:g}"
             ),
             "frame_gate_model": (
                 "fold-OOF Ridge regression predicting top "
@@ -347,7 +379,7 @@ def main() -> None:
         ),
         "candidate_auc_oof": float(
             roc_auc_score(
-                labels[gt_present_candidates],
+                candidate_binary_labels[gt_present_candidates],
                 candidate_oof[
                     gt_present_candidates
                 ],

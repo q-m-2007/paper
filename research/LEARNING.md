@@ -19,3 +19,22 @@ to replace P1 (best frame AUROC about `0.58`). Future work must satisfy both
 candidate coverage and a learned/validated causal replacement gate; neither
 one alone is sufficient.
 
+## 2026-12-28: a large clip-level oracle still does not imply a deployable selector
+
+Across full529, strict-K8 sorted-union audit reached `59.83933` exact96
+GT-present task-macro for P1 and `83.12230` for the new-pool per-frame
+oracle. A 212,625-row, five-fold tracklet table then showed that candidate
+ranking is real (OOF AUROC `0.75961`, all folds `>0.749`), but five-fold
+selection remained at best `+0.05891` J&F (listwise MLP, two negative
+folds), while geometry+motion HGB was `+0.0055` and raw-token cross-attention
+was `-1.90291`.
+
+The useful lesson is that "which candidate is better than P1 on a frame"
+and "which current-clip tracklet should replace the whole committed P1 mask"
+are different statistical problems. The first has signal; the second still
+lacks a reliable cross-video decision boundary, especially under multi-target
+sets and absent/occluded targets. CLIP crop/patch similarity failed to solve
+the second problem, and top-k union made it worse. Any next route must first
+demonstrate a new *decision* signal under nested video-grouped validation,
+not merely another candidate-ranking feature.
+

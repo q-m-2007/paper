@@ -1,0 +1,637 @@
+{
+  "protocol": {
+    "strictly_causal_k8": true,
+    "clip_level_bidirectional": true,
+    "rows": "one row per current-clip tracklet",
+    "target": "sum of exact96 J&F gain over P1 for its eligible frames",
+    "features": "raw causal candidate features aggregated within each current clip plus clip context and current-clip relative ranks",
+    "selection": "at most one tracklet per current clip; P1 retained on all other frames and on every GT-empty frame",
+    "outer_oof": "video-grouped fold holdout",
+    "diagnostic_only": true,
+    "no_deployable_model_saved": true
+  },
+  "eval_tasks": 409,
+  "tasks_with_tracklets": 397,
+  "tracklet_rows": 165518,
+  "positive_tracklets": 6071,
+  "features": [
+    "clip_coverage",
+    "clip_full_cos",
+    "clip_full_diff",
+    "clip_full_p1_cos",
+    "clip_motion_cos",
+    "clip_motion_diff",
+    "clip_motion_p1_cos",
+    "clip_ref_boxfit_diff_loc",
+    "clip_ref_loc_valid",
+    "clip_ref_log_area_ratio_ref_p1",
+    "clip_ref_p1_quality_action",
+    "clip_ref_p1_quality_gap",
+    "clip_ref_p1_quality_max",
+    "clip_ref_p1_quality_mean",
+    "clip_ref_query_score_margin",
+    "clip_ref_ref_area_frac",
+    "clip_ref_ref_clip_stability",
+    "clip_ref_ref_clip_weighted_box_iou",
+    "clip_ref_top1_query_score",
+    "clip_reseed_tracklets",
+    "clip_score_available",
+    "clip_static_tracklets",
+    "clip_tracklets",
+    "eligible_frames",
+    "is_static",
+    "max_area_rank_norm",
+    "max_area_rel_median",
+    "max_area_stability_prev",
+    "max_area_stability_so_far",
+    "max_log_mask_area",
+    "max_logit_delta_mean_past",
+    "max_logit_margin_top",
+    "max_logit_mean_so_far",
+    "max_logit_rel_mean",
+    "max_logit_z",
+    "max_maskmem_cos_prev",
+    "max_obj_ptr_cos_prev",
+    "max_object_score_logit",
+    "max_p1_dice",
+    "max_p1_inter_over_p1",
+    "max_p1_iou",
+    "max_p1_iou_rank_norm",
+    "max_p1_proxy_logit_gap",
+    "max_prev_mask_iou",
+    "max_track_age_frames",
+    "max_track_gap_penalty",
+    "max_track_observation_ratio",
+    "mean_area_rank_norm",
+    "mean_area_rel_median",
+    "mean_area_stability_prev",
+    "mean_area_stability_so_far",
+    "mean_log_mask_area",
+    "mean_logit_delta_mean_past",
+    "mean_logit_margin_top",
+    "mean_logit_mean_so_far",
+    "mean_logit_rel_mean",
+    "mean_logit_z",
+    "mean_maskmem_cos_prev",
+    "mean_obj_ptr_cos_prev",
+    "mean_object_score_logit",
+    "mean_p1_dice",
+    "mean_p1_inter_over_p1",
+    "mean_p1_iou",
+    "mean_p1_iou_rank_norm",
+    "mean_p1_proxy_logit_gap",
+    "mean_prev_mask_iou",
+    "mean_ref_boxfit_diff_loc",
+    "mean_ref_loc_valid",
+    "mean_ref_log_area_ratio_ref_p1",
+    "mean_ref_p1_quality_action",
+    "mean_ref_p1_quality_gap",
+    "mean_ref_p1_quality_max",
+    "mean_ref_p1_quality_mean",
+    "mean_ref_query_score_margin",
+    "mean_ref_ref_area_frac",
+    "mean_ref_ref_clip_stability",
+    "mean_ref_ref_clip_weighted_box_iou",
+    "mean_ref_top1_query_score",
+    "mean_track_age_frames",
+    "mean_track_gap_penalty",
+    "mean_track_observation_ratio",
+    "min_area_rank_norm",
+    "min_area_rel_median",
+    "min_area_stability_prev",
+    "min_area_stability_so_far",
+    "min_log_mask_area",
+    "min_logit_delta_mean_past",
+    "min_logit_margin_top",
+    "min_logit_mean_so_far",
+    "min_logit_rel_mean",
+    "min_logit_z",
+    "min_maskmem_cos_prev",
+    "min_obj_ptr_cos_prev",
+    "min_object_score_logit",
+    "min_p1_dice",
+    "min_p1_inter_over_p1",
+    "min_p1_iou",
+    "min_p1_iou_rank_norm",
+    "min_p1_proxy_logit_gap",
+    "min_prev_mask_iou",
+    "min_track_age_frames",
+    "min_track_gap_penalty",
+    "min_track_observation_ratio",
+    "motion_direction_consistency",
+    "motion_max_speed",
+    "motion_mean_dx",
+    "motion_mean_dy",
+    "motion_mean_speed",
+    "motion_net_dx",
+    "motion_net_dy",
+    "motion_net_speed",
+    "motion_path_length",
+    "motion_straightness",
+    "object_id",
+    "online_clip",
+    "rank_clip_full_cos",
+    "rank_clip_full_diff",
+    "rank_clip_full_p1_cos",
+    "rank_clip_motion_cos",
+    "rank_clip_motion_diff",
+    "rank_clip_motion_p1_cos",
+    "rank_clip_score_available",
+    "rank_eligible_frames",
+    "rank_mean_log_mask_area",
+    "rank_mean_logit_z",
+    "rank_mean_maskmem_cos_prev",
+    "rank_mean_object_score_logit",
+    "rank_mean_p1_iou",
+    "rank_mean_prev_mask_iou",
+    "rank_mean_ref_boxfit_diff_loc",
+    "rank_mean_ref_top1_query_score",
+    "rank_motion_mean_speed",
+    "rank_motion_net_speed",
+    "rank_motion_straightness",
+    "std_area_rank_norm",
+    "std_area_rel_median",
+    "std_area_stability_prev",
+    "std_area_stability_so_far",
+    "std_log_mask_area",
+    "std_logit_delta_mean_past",
+    "std_logit_margin_top",
+    "std_logit_mean_so_far",
+    "std_logit_rel_mean",
+    "std_logit_z",
+    "std_maskmem_cos_prev",
+    "std_obj_ptr_cos_prev",
+    "std_object_score_logit",
+    "std_p1_dice",
+    "std_p1_inter_over_p1",
+    "std_p1_iou",
+    "std_p1_iou_rank_norm",
+    "std_p1_proxy_logit_gap",
+    "std_prev_mask_iou",
+    "std_track_age_frames",
+    "std_track_gap_penalty",
+    "std_track_observation_ratio",
+    "z_clip_full_cos",
+    "z_clip_full_diff",
+    "z_clip_full_p1_cos",
+    "z_clip_motion_cos",
+    "z_clip_motion_diff",
+    "z_clip_motion_p1_cos",
+    "z_clip_score_available",
+    "z_eligible_frames",
+    "z_mean_log_mask_area",
+    "z_mean_logit_z",
+    "z_mean_maskmem_cos_prev",
+    "z_mean_object_score_logit",
+    "z_mean_p1_iou",
+    "z_mean_prev_mask_iou",
+    "z_mean_ref_boxfit_diff_loc",
+    "z_mean_ref_top1_query_score",
+    "z_motion_mean_speed",
+    "z_motion_net_speed",
+    "z_motion_straightness"
+  ],
+  "target_summary": {
+    "mean": -315.6461181640625,
+    "p50": -256.0965270996094,
+    "p90": 0.0,
+    "p95": 0.0,
+    "p99": 76.35140991210938,
+    "max": 789.92138671875
+  },
+  "models": {
+    "ridge100": {
+      "mae": 161.39771024963713,
+      "corr": 0.6868800359445536,
+      "auc_target_gt_0": 0.6683690492499093,
+      "by_fold": {
+        "1": {
+          "rows": 44400,
+          "mae": 159.77777923388234,
+          "corr": 0.7174309915840434
+        },
+        "2": {
+          "rows": 37007,
+          "mae": 154.03201149503838,
+          "corr": 0.6929356021563707
+        },
+        "3": {
+          "rows": 43113,
+          "mae": 173.1348989151414,
+          "corr": 0.6321212197221278
+        },
+        "4": {
+          "rows": 40998,
+          "mae": 157.45805309502126,
+          "corr": 0.7153134290776482
+        }
+      },
+      "threshold_results": {
+        "-2.0": {
+          "threshold": -2.0,
+          "delta_jf": -1.6385490793306827,
+          "by_fold": {
+            "1": -1.6194337049629417,
+            "2": -1.855710825395821,
+            "3": -1.7261332765541484,
+            "4": -1.3829984730154474
+          },
+          "wins": 87,
+          "losses": 267,
+          "ties": 55,
+          "selected_clips": 1613,
+          "selected_frames": 3260,
+          "selected_mean_gain": -10.957133565799646,
+          "selected_positive_rate": 0.31104294478527605,
+          "selected_worst_gain": -100.0
+        },
+        "0.0": {
+          "threshold": 0.0,
+          "delta_jf": -1.6050979384391328,
+          "by_fold": {
+            "1": -1.5734890082571056,
+            "2": -1.8445157650621973,
+            "3": -1.6916072806657874,
+            "4": -1.344467504194726
+          },
+          "wins": 87,
+          "losses": 266,
+          "ties": 56,
+          "selected_clips": 1600,
+          "selected_frames": 3230,
+          "selected_mean_gain": -10.826847571625855,
+          "selected_positive_rate": 0.3111455108359133,
+          "selected_worst_gain": -100.0
+        },
+        "1.0": {
+          "threshold": 1.0,
+          "delta_jf": -1.5997980515531833,
+          "by_fold": {
+            "1": -1.562174523103897,
+            "2": -1.8445157650621973,
+            "3": -1.6898746912154954,
+            "4": -1.3375842544926917
+          },
+          "wins": 87,
+          "losses": 265,
+          "ties": 57,
+          "selected_clips": 1592,
+          "selected_frames": 3215,
+          "selected_mean_gain": -10.826968108100163,
+          "selected_positive_rate": 0.3110419906687403,
+          "selected_worst_gain": -100.0
+        },
+        "2.0": {
+          "threshold": 2.0,
+          "delta_jf": -1.572223983731513,
+          "by_fold": {
+            "1": -1.5273304146863236,
+            "2": -1.8403384205603146,
+            "3": -1.6883149856527364,
+            "4": -1.272198454132805
+          },
+          "wins": 87,
+          "losses": 263,
+          "ties": 59,
+          "selected_clips": 1582,
+          "selected_frames": 3200,
+          "selected_mean_gain": -10.673736026020451,
+          "selected_positive_rate": 0.3109375,
+          "selected_worst_gain": -100.0
+        },
+        "5.0": {
+          "threshold": 5.0,
+          "delta_jf": -1.5299121294452351,
+          "by_fold": {
+            "1": -1.4479177416794131,
+            "2": -1.8242141978925193,
+            "3": -1.601274721405708,
+            "4": -1.2900401710254323
+          },
+          "wins": 89,
+          "losses": 260,
+          "ties": 60,
+          "selected_clips": 1559,
+          "selected_frames": 3132,
+          "selected_mean_gain": -10.616708397939597,
+          "selected_positive_rate": 0.31226053639846746,
+          "selected_worst_gain": -100.0
+        },
+        "10.0": {
+          "threshold": 10.0,
+          "delta_jf": -1.4500261330101816,
+          "by_fold": {
+            "1": -1.3954347760867447,
+            "2": -1.7343069742567554,
+            "3": -1.5039333732882347,
+            "4": -1.2060286513742031
+          },
+          "wins": 90,
+          "losses": 256,
+          "ties": 63,
+          "selected_clips": 1512,
+          "selected_frames": 3015,
+          "selected_mean_gain": -10.396746183024868,
+          "selected_positive_rate": 0.3097844112769486,
+          "selected_worst_gain": -100.0
+        }
+      }
+    },
+    "hgb_l2": {
+      "mae": 143.12706217644325,
+      "corr": 0.7012001786894259,
+      "auc_target_gt_0": 0.6710515576775689,
+      "by_fold": {
+        "1": {
+          "rows": 44400,
+          "mae": 135.95188679185307,
+          "corr": 0.7385341224006323
+        },
+        "2": {
+          "rows": 37007,
+          "mae": 139.8218535318528,
+          "corr": 0.7005439403831901
+        },
+        "3": {
+          "rows": 43113,
+          "mae": 151.75413527764394,
+          "corr": 0.6568637140286561
+        },
+        "4": {
+          "rows": 40998,
+          "mae": 144.80896472715548,
+          "corr": 0.719552753287871
+        }
+      },
+      "threshold_results": {
+        "-2.0": {
+          "threshold": -2.0,
+          "delta_jf": -0.24875967411462932,
+          "by_fold": {
+            "1": -0.09384085874505183,
+            "2": -0.4873945776923135,
+            "3": -0.21773928365349718,
+            "4": -0.23581211693894208
+          },
+          "wins": 99,
+          "losses": 142,
+          "ties": 168,
+          "selected_clips": 667,
+          "selected_frames": 1934,
+          "selected_mean_gain": -3.1399452286762077,
+          "selected_positive_rate": 0.33712512926577043,
+          "selected_worst_gain": -98.57142639160156
+        },
+        "0.0": {
+          "threshold": 0.0,
+          "delta_jf": -0.22852731817190614,
+          "by_fold": {
+            "1": -0.08017571555498869,
+            "2": -0.4672648424643277,
+            "3": -0.16767873086912238,
+            "4": -0.23703441039389897
+          },
+          "wins": 95,
+          "losses": 139,
+          "ties": 175,
+          "selected_clips": 634,
+          "selected_frames": 1843,
+          "selected_mean_gain": -3.0485121035349327,
+          "selected_positive_rate": 0.3402061855670103,
+          "selected_worst_gain": -98.57142639160156
+        },
+        "1.0": {
+          "threshold": 1.0,
+          "delta_jf": -0.21600661583478947,
+          "by_fold": {
+            "1": -0.07064877051916502,
+            "2": -0.4498550156776666,
+            "3": -0.16758593773559866,
+            "4": -0.21363595761401977
+          },
+          "wins": 94,
+          "losses": 137,
+          "ties": 178,
+          "selected_clips": 616,
+          "selected_frames": 1782,
+          "selected_mean_gain": -2.9434510143156247,
+          "selected_positive_rate": 0.34062850729517397,
+          "selected_worst_gain": -98.57142639160156
+        },
+        "2.0": {
+          "threshold": 2.0,
+          "delta_jf": -0.1936932420002394,
+          "by_fold": {
+            "1": -0.07289384889630338,
+            "2": -0.3879702460265855,
+            "3": -0.16315455334186027,
+            "4": -0.18245012580945896
+          },
+          "wins": 97,
+          "losses": 129,
+          "ties": 183,
+          "selected_clips": 596,
+          "selected_frames": 1729,
+          "selected_mean_gain": -2.7537762248640028,
+          "selected_positive_rate": 0.34065934065934067,
+          "selected_worst_gain": -98.57142639160156
+        },
+        "5.0": {
+          "threshold": 5.0,
+          "delta_jf": -0.1645301239306756,
+          "by_fold": {
+            "1": -0.03170431730468183,
+            "2": -0.33296173880351526,
+            "3": -0.15382896938239865,
+            "4": -0.17014284542359612
+          },
+          "wins": 95,
+          "losses": 118,
+          "ties": 196,
+          "selected_clips": 558,
+          "selected_frames": 1642,
+          "selected_mean_gain": -2.529476888411725,
+          "selected_positive_rate": 0.3447015834348356,
+          "selected_worst_gain": -98.57142639160156
+        },
+        "10.0": {
+          "threshold": 10.0,
+          "delta_jf": -0.13728750877637488,
+          "by_fold": {
+            "1": -0.040356770946970065,
+            "2": -0.26927237160966405,
+            "3": -0.14524722551085437,
+            "4": -0.11819706955149224
+          },
+          "wins": 86,
+          "losses": 96,
+          "ties": 227,
+          "selected_clips": 462,
+          "selected_frames": 1332,
+          "selected_mean_gain": -2.739035130155765,
+          "selected_positive_rate": 0.32432432432432434,
+          "selected_worst_gain": -98.57142639160156
+        }
+      }
+    },
+    "hgb_l1": {
+      "mae": 134.9274373550555,
+      "corr": 0.6954813009071084,
+      "auc_target_gt_0": 0.6768187247387918,
+      "by_fold": {
+        "1": {
+          "rows": 44400,
+          "mae": 125.63471983257452,
+          "corr": 0.7300823454349367
+        },
+        "2": {
+          "rows": 37007,
+          "mae": 133.1493874602839,
+          "corr": 0.687037768654679
+        },
+        "3": {
+          "rows": 43113,
+          "mae": 145.1049949677246,
+          "corr": 0.6632287292734687
+        },
+        "4": {
+          "rows": 40998,
+          "mae": 135.89362861070128,
+          "corr": 0.7107197510970459
+        }
+      },
+      "threshold_results": {
+        "-2.0": {
+          "threshold": -2.0,
+          "delta_jf": -0.0789592601200454,
+          "by_fold": {
+            "1": 0.07479883711426555,
+            "2": -0.24624070444738025,
+            "3": -0.23164209461273888,
+            "4": 0.04876681045598348
+          },
+          "wins": 121,
+          "losses": 124,
+          "ties": 164,
+          "selected_clips": 747,
+          "selected_frames": 3078,
+          "selected_mean_gain": -0.9811643073473717,
+          "selected_positive_rate": 0.4363222871994802,
+          "selected_worst_gain": -98.63512420654297
+        },
+        "0.0": {
+          "threshold": 0.0,
+          "delta_jf": -0.06260956838294203,
+          "by_fold": {
+            "1": 0.08965263580240625,
+            "2": -0.18364726675088364,
+            "3": -0.2139787227119133,
+            "4": 0.0245707644036291
+          },
+          "wins": 119,
+          "losses": 111,
+          "ties": 179,
+          "selected_clips": 678,
+          "selected_frames": 2848,
+          "selected_mean_gain": -0.9632466834995326,
+          "selected_positive_rate": 0.43469101123595505,
+          "selected_worst_gain": -98.63512420654297
+        },
+        "1.0": {
+          "threshold": 1.0,
+          "delta_jf": -0.05727964874697551,
+          "by_fold": {
+            "1": 0.09134190846130383,
+            "2": -0.17838734186570804,
+            "3": -0.20055397448467174,
+            "4": 0.026134816408384554
+          },
+          "wins": 119,
+          "losses": 107,
+          "ties": 183,
+          "selected_clips": 656,
+          "selected_frames": 2782,
+          "selected_mean_gain": -0.9608589317190972,
+          "selected_positive_rate": 0.4352983465132998,
+          "selected_worst_gain": -98.63512420654297
+        },
+        "2.0": {
+          "threshold": 2.0,
+          "delta_jf": -0.06379028653176716,
+          "by_fold": {
+            "1": 0.08261651606427843,
+            "2": -0.1826035866112217,
+            "3": -0.19742909433719474,
+            "4": 0.010736018223034941
+          },
+          "wins": 117,
+          "losses": 106,
+          "ties": 186,
+          "selected_clips": 634,
+          "selected_frames": 2694,
+          "selected_mean_gain": -1.0275277857047815,
+          "selected_positive_rate": 0.4287305122494432,
+          "selected_worst_gain": -98.63512420654297
+        },
+        "5.0": {
+          "threshold": 5.0,
+          "delta_jf": -0.05913261000044847,
+          "by_fold": {
+            "1": 0.14896761855342522,
+            "2": -0.27914618730020724,
+            "3": -0.16310207559121373,
+            "4": 0.009356523115576477
+          },
+          "wins": 112,
+          "losses": 92,
+          "ties": 205,
+          "selected_clips": 547,
+          "selected_frames": 2383,
+          "selected_mean_gain": -1.0495326187179443,
+          "selected_positive_rate": 0.43054972723457824,
+          "selected_worst_gain": -98.63512420654297
+        },
+        "10.0": {
+          "threshold": 10.0,
+          "delta_jf": 0.0010156165468886778,
+          "by_fold": {
+            "1": 0.13590881995558923,
+            "2": -0.2022132896217639,
+            "3": 1.908721525960888e-05,
+            "4": 0.035186581118963514
+          },
+          "wins": 94,
+          "losses": 73,
+          "ties": 242,
+          "selected_clips": 416,
+          "selected_frames": 1904,
+          "selected_mean_gain": -0.7561044605681673,
+          "selected_positive_rate": 0.4170168067226891,
+          "selected_worst_gain": -93.94976806640625
+        }
+      }
+    }
+  },
+  "clip_top1_oracle": {
+    "threshold": 0.0,
+    "delta_jf": 10.65632227984817,
+    "by_fold": {
+      "1": 9.550262862670321,
+      "2": 13.15156031622088,
+      "3": 10.834095764507612,
+      "4": 9.479836379164169
+    },
+    "wins": 334,
+    "losses": 0,
+    "ties": 75,
+    "selected_clips": 1645,
+    "selected_frames": 10027,
+    "selected_mean_gain": 22.40750242958553,
+    "selected_positive_rate": 0.6961204747182607,
+    "selected_worst_gain": -95.74712371826172
+  },
+  "notes": {
+    "gt_policy": "gt_present is never used to construct tracklets, features, or select actions; GT is only used for offline labels and post-hoc evaluation buckets",
+    "p1_empty_policy": "frames with empty P1 stay at P1; this condition is runtime visible and independent of GT"
+  }
+}
