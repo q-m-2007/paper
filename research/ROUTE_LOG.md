@@ -4,11 +4,13 @@
   not establish reliable cross-domain gain.
 - Closed as valid online evidence: full-video default SAM3 point tracking
   (`max_obj_ptrs=min(total_frames,16)`).
-- Current active route: strict-K8 causal clip-start AMG+grid reseeding.
-  Passed 48-task mechanism MVP and prefix test; full 409 extraction running.
+- Archived route: strict-K8 causal clip-start AMG+grid reseeding. It passed
+  the 48-task mechanism MVP and prefix test, and the full529 candidate pool
+  is complete, but the selector gate closed without a qualifying A result.
 - G1 text-track re-identification remains closed until candidate coverage,
   identity linking, and replacement-gate evidence pass.
-- Two-consecutive-no-evidence rule: not triggered in current route.
+- Two-consecutive-no-evidence rule: triggered; the current route is closed
+  pending a new independent decision signal or supervision signal.
 
 ## 2026-12-28 five-fold closure
 
