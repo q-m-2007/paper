@@ -1,0 +1,318 @@
+{
+  "protocol": {
+    "name": "samwise_native_full793_dev32_v1",
+    "split": "MeViS valid_u/full793 development subset",
+    "seed": 20261229,
+    "selection": "one deterministic expression per video, then SHA256 order; no model outputs or GT metrics used",
+    "count": 32,
+    "purpose": "fast proof-of-effect only; remaining expressions are the confirmation split"
+  },
+  "expressions": [
+    {
+      "video": "e339e02b5b3c",
+      "exp_id": "11",
+      "exp": "The cow taking the lead in the herd.",
+      "anno_id": [
+        93
+      ],
+      "n_frames": 48
+    },
+    {
+      "video": "2fbec459efc2",
+      "exp_id": "30",
+      "exp": "The second vehicle making a left turn at the intersection.",
+      "anno_id": [
+        29
+      ],
+      "n_frames": 53
+    },
+    {
+      "video": "90cc34e3926f",
+      "exp_id": "6",
+      "exp": "little girl holding a grass and feeding the rabbits",
+      "anno_id": [
+        194
+      ],
+      "n_frames": 188
+    },
+    {
+      "video": "7cf6ec02d710",
+      "exp_id": "4",
+      "exp": "The sea turtle using its mouth to dig into the sand.",
+      "anno_id": [
+        190
+      ],
+      "n_frames": 36
+    },
+    {
+      "video": "8e0e9c0c9ee1",
+      "exp_id": "4",
+      "exp": "The two dogs playfully fighting.",
+      "anno_id": [
+        125,
+        126
+      ],
+      "n_frames": 60
+    },
+    {
+      "video": "c0ba63651c5c",
+      "exp_id": "2",
+      "exp": "Horse standing still",
+      "anno_id": [
+        133
+      ],
+      "n_frames": 36
+    },
+    {
+      "video": "7ca2e40c5af3",
+      "exp_id": "1",
+      "exp": "Turtle being pushed around",
+      "anno_id": [
+        188
+      ],
+      "n_frames": 60
+    },
+    {
+      "video": "963a498a493b",
+      "exp_id": "12",
+      "exp": "The lizard that was grabbed last and lifted up.",
+      "anno_id": [
+        203
+      ],
+      "n_frames": 150
+    },
+    {
+      "video": "3dde46eaaf53",
+      "exp_id": "11",
+      "exp": "The monkey exiting and re-entering the cave.",
+      "anno_id": [
+        13
+      ],
+      "n_frames": 41
+    },
+    {
+      "video": "e8d09effc9e0",
+      "exp_id": "2",
+      "exp": "lighter one of two fighting yaks",
+      "anno_id": [
+        54
+      ],
+      "n_frames": 29
+    },
+    {
+      "video": "410dae675d9a",
+      "exp_id": "32",
+      "exp": "The moving bicycle.",
+      "anno_id": [
+        45
+      ],
+      "n_frames": 53
+    },
+    {
+      "video": "a8f81143d09a",
+      "exp_id": "2",
+      "exp": "A procession of walking goats.",
+      "anno_id": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37
+      ],
+      "n_frames": 109
+    },
+    {
+      "video": "8a612caa0f89",
+      "exp_id": "5",
+      "exp": "The two battling brown bears, growling and roaring as they clash.",
+      "anno_id": [
+        137,
+        138
+      ],
+      "n_frames": 40
+    },
+    {
+      "video": "2be7a463bbbf",
+      "exp_id": "9",
+      "exp": "The person riding on the horse running next to the white fence.",
+      "anno_id": [
+        62
+      ],
+      "n_frames": 35
+    },
+    {
+      "video": "05d60d664d0d",
+      "exp_id": "0",
+      "exp": "Three turtles flapping their fins and swimming around",
+      "anno_id": [
+        184,
+        185,
+        186
+      ],
+      "n_frames": 160
+    },
+    {
+      "video": "6b9e77720852",
+      "exp_id": "1",
+      "exp": "fish stay still and is the final to move, then swim around",
+      "anno_id": [
+        166
+      ],
+      "n_frames": 120
+    },
+    {
+      "video": "6eac00b5f389",
+      "exp_id": "2",
+      "exp": "moving boy",
+      "anno_id": [
+        72
+      ],
+      "n_frames": 36
+    },
+    {
+      "video": "a9402f575b5c",
+      "exp_id": "17",
+      "exp": "The monkey sitting on the ground without changing its position.",
+      "anno_id": [
+        18
+      ],
+      "n_frames": 55
+    },
+    {
+      "video": "b4d6cf8c922c",
+      "exp_id": "11",
+      "exp": "The two tigers that have been consuming water without shifting positions.",
+      "anno_id": [
+        103,
+        104
+      ],
+      "n_frames": 73
+    },
+    {
+      "video": "4c18b41f0691",
+      "exp_id": "3",
+      "exp": "A dog confronting a monkey and shifting positions from side to side.",
+      "anno_id": [
+        106
+      ],
+      "n_frames": 52
+    },
+    {
+      "video": "f610df51c78a",
+      "exp_id": "23",
+      "exp": "The animal exhibiting subtle motion",
+      "anno_id": [
+        145,
+        144
+      ],
+      "n_frames": 72
+    },
+    {
+      "video": "f368f4f55d2f",
+      "exp_id": "0",
+      "exp": "Tiger moving around and clawing another tiger",
+      "anno_id": [
+        139,
+        140
+      ],
+      "n_frames": 64
+    },
+    {
+      "video": "7fd5537074bd",
+      "exp_id": "2",
+      "exp": "sheep eating food from bowl then eating food from human hand",
+      "anno_id": [
+        58
+      ],
+      "n_frames": 66
+    },
+    {
+      "video": "ed7d7148e132",
+      "exp_id": "8",
+      "exp": "Two bovines displaying dominance by butting heads.",
+      "anno_id": [
+        66,
+        67
+      ],
+      "n_frames": 30
+    },
+    {
+      "video": "69022e1f8fe3",
+      "exp_id": "0",
+      "exp": "two dogs fighting",
+      "anno_id": [
+        118,
+        119
+      ],
+      "n_frames": 65
+    },
+    {
+      "video": "9f542dded87c",
+      "exp_id": "0",
+      "exp": "Turtles swimming around",
+      "anno_id": [
+        115,
+        116,
+        117
+      ],
+      "n_frames": 60
+    },
+    {
+      "video": "e262e26da29e",
+      "exp_id": "0",
+      "exp": "Panda turning around and moving forward from leftmost to rightmost",
+      "anno_id": [
+        73
+      ],
+      "n_frames": 62
+    },
+    {
+      "video": "84bf89fe11fe",
+      "exp_id": "3",
+      "exp": "people move around",
+      "anno_id": [
+        38
+      ],
+      "n_frames": 46
+    },
+    {
+      "video": "d32e4f23eb40",
+      "exp_id": "10",
+      "exp": "The unmoving cow, swaying its head while staying in one spot.",
+      "anno_id": [
+        81
+      ],
+      "n_frames": 58
+    },
+    {
+      "video": "176441fee569",
+      "exp_id": "1",
+      "exp": "Two monkeys are fighting in the water.",
+      "anno_id": [
+        113,
+        114
+      ],
+      "n_frames": 30
+    },
+    {
+      "video": "eadb6189f332",
+      "exp_id": "6",
+      "exp": "The elephant that is being targeted and attacked by the other elephants.",
+      "anno_id": [
+        175
+      ],
+      "n_frames": 216
+    },
+    {
+      "video": "4fddcf8823f0",
+      "exp_id": "8",
+      "exp": "The bird that was the first to reach the cage floor.",
+      "anno_id": [
+        141
+      ],
+      "n_frames": 36
+    }
+  ]
+}

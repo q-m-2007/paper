@@ -1,0 +1,64 @@
+{
+  "status": "DEV32_ZERO_FIT_P1_NOT_POSITIVE",
+  "n_expressions": 32,
+  "n_frames": 2239,
+  "n_videos": 32,
+  "native": {
+    "J": 62.053429771923945,
+    "F": 63.47868953854989,
+    "JF": 62.766059655236916
+  },
+  "m_only": {
+    "J": 62.053429771923945,
+    "F": 63.47868953854989,
+    "JF": 62.766059655236916
+  },
+  "l_only": {
+    "J": 52.86752443044669,
+    "F": 53.999708613303184,
+    "JF": 53.43361652187494
+  },
+  "zero_fit_p1_utility": {
+    "J": 59.80164800442334,
+    "F": 61.23883937616816,
+    "JF": 60.52024369029574
+  },
+  "delta_vs_native": {
+    "J": -2.251781767500603,
+    "F": -2.239850162381728,
+    "JF": -2.2458159649411726
+  },
+  "policy_frame_choices": {
+    "M": 2058,
+    "L": 181
+  },
+  "policy_L_rate": 0.08083966056275123,
+  "policy_expression_delta": {
+    "wins": 10,
+    "losses": 3,
+    "ties": 19,
+    "worst": -40.839648205288796,
+    "best": 8.348361904676523,
+    "bootstrap95_ci": [
+      -6.257488583374715,
+      0.7502936153129809
+    ]
+  },
+  "oracle_expression_jf": 66.80617877373665,
+  "oracle_frame_jf": 67.83783816776449,
+  "oracle_clip_jf": 67.58503717840074,
+  "oracle_expression_gain": 4.040119118499732,
+  "oracle_frame_gain": 5.0717785125275725,
+  "oracle_clip_gain": 4.818977523163824,
+  "frame_coverage": {
+    "m_correct_j05": 1654,
+    "l_correct_j05": 1368,
+    "both_correct_j05": 1264,
+    "m_only_j05": 390,
+    "l_only_j05": 104,
+    "both_wrong_j05": 481,
+    "gt_empty_fill_m": 40,
+    "gt_empty_fill_l": 82,
+    "gt_empty_fill_native": 40
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "tag": "snapshot_smoke3",
+  "ckpt": "/mnt/data0/qiaomai/Documents/weights/samwise_mevis.pth",
+  "ckpt_md5": "ece2bd8188f9d6e7ef204ff8726435c3",
+  "argv": "/mnt/data0/qiaomai/Documents/code/SAMWISE/experiments/eval_checkpoint.py --ckpt /mnt/data0/qiaomai/Documents/weights/samwise_mevis.pth --limit 0 --win 8 --gate_bias 0 --only_list /mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_full793_dual_audit_v1/smoke3_only_list.txt --tag snapshot_smoke3 --out /mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_full793_dual_audit_v1/smoke/snapshot_eval_smoke3.json",
+  "n": 3,
+  "J": 74.91532399331122,
+  "F": 81.16962494317413,
+  "JF": 78.04247446824267,
+  "gate_decisions": 301,
+  "gate_switches": 4,
+  "switch_rate": 0.013289036544850499
+}

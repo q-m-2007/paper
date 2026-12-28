@@ -1,0 +1,680 @@
+{
+  "protocol": {
+    "name": "samwise_native_p1_train64_v1",
+    "split": "MeViS train529 only",
+    "seed": 20261230,
+    "fold_quotas": {
+      "0": 13,
+      "1": 13,
+      "2": 13,
+      "3": 13,
+      "4": 12
+    },
+    "selection": "deterministic SHA256 within each existing fold; no model output or GT metric used"
+  },
+  "selected": 64,
+  "expressions": [
+    {
+      "video": "14e59755ab1a",
+      "exp_id": "7",
+      "fold": 0,
+      "expression": "The left one of two vehicles waiting for a herd of elephants to cross the road",
+      "anno_id": [
+        2929
+      ],
+      "n_frames": 75
+    },
+    {
+      "video": "17ccc982801c",
+      "exp_id": "1",
+      "fold": 0,
+      "expression": "person wearing black trousers standing with hands on hips next to team member",
+      "anno_id": [
+        5710
+      ],
+      "n_frames": 90
+    },
+    {
+      "video": "29b6c8c4653d",
+      "exp_id": "29",
+      "fold": 0,
+      "expression": "The panda that the zookeeper is taking away in her arms.",
+      "anno_id": [
+        2807
+      ],
+      "n_frames": 21
+    },
+    {
+      "video": "62b9ca6db270",
+      "exp_id": "14",
+      "fold": 0,
+      "expression": "baby monkey jump tot the right-side",
+      "anno_id": [
+        78
+      ],
+      "n_frames": 35
+    },
+    {
+      "video": "6a58b18be359",
+      "exp_id": "4",
+      "fold": 0,
+      "expression": "a woman is trying to pull the cloth out from the dog's mouth",
+      "anno_id": [
+        4957
+      ],
+      "n_frames": 39
+    },
+    {
+      "video": "a389c07f2abc",
+      "exp_id": "0",
+      "fold": 0,
+      "expression": "kate is flying in the sky",
+      "anno_id": [
+        4455
+      ],
+      "n_frames": 40
+    },
+    {
+      "video": "afec3e0b0561",
+      "exp_id": "5",
+      "fold": 0,
+      "expression": "silver car move towards us then stop",
+      "anno_id": [
+        3816
+      ],
+      "n_frames": 40
+    },
+    {
+      "video": "b77eaec79121",
+      "exp_id": "16",
+      "fold": 0,
+      "expression": "Turtle on the back-side of another turtle",
+      "anno_id": [
+        2321
+      ],
+      "n_frames": 25
+    },
+    {
+      "video": "c608fa628a9f",
+      "exp_id": "1",
+      "fold": 0,
+      "expression": "tiger walk around",
+      "anno_id": [
+        1578
+      ],
+      "n_frames": 66
+    },
+    {
+      "video": "d39bae417c49",
+      "exp_id": "9",
+      "fold": 0,
+      "expression": "woman seated on the bed and smoking",
+      "anno_id": [
+        4020
+      ],
+      "n_frames": 40
+    },
+    {
+      "video": "eab5ab8f18a7",
+      "exp_id": "13",
+      "fold": 0,
+      "expression": "elephant shifting in the water",
+      "anno_id": [
+        1379,
+        1380,
+        1381,
+        1382,
+        1383
+      ],
+      "n_frames": 50
+    },
+    {
+      "video": "ed697110bdd8",
+      "exp_id": "4",
+      "fold": 0,
+      "expression": "adult come to the swing then sit on it, then walk away",
+      "anno_id": [
+        3905
+      ],
+      "n_frames": 35
+    },
+    {
+      "video": "edd63dcfbe20",
+      "exp_id": "26",
+      "fold": 0,
+      "expression": "boat operating towards right",
+      "anno_id": [
+        142
+      ],
+      "n_frames": 55
+    },
+    {
+      "video": "197b9dd9a0dd",
+      "exp_id": "58",
+      "fold": 1,
+      "expression": "human ride a bicycle carrying kids",
+      "anno_id": [
+        3191
+      ],
+      "n_frames": 34
+    },
+    {
+      "video": "3956e053aed3",
+      "exp_id": "4",
+      "fold": 1,
+      "expression": "man showing a peach and feasting peach",
+      "anno_id": [
+        4450,
+        4451
+      ],
+      "n_frames": 40
+    },
+    {
+      "video": "3b8f85e72746",
+      "exp_id": "4",
+      "fold": 1,
+      "expression": "a boy shoots football ",
+      "anno_id": [
+        6207
+      ],
+      "n_frames": 90
+    },
+    {
+      "video": "450202e0f4e6",
+      "exp_id": "3",
+      "fold": 1,
+      "expression": "little boy laying in the bed",
+      "anno_id": [
+        4925
+      ],
+      "n_frames": 40
+    },
+    {
+      "video": "48d6317b09eb",
+      "exp_id": "15",
+      "fold": 1,
+      "expression": "The second kitten to climb up the tree.",
+      "anno_id": [
+        1299
+      ],
+      "n_frames": 25
+    },
+    {
+      "video": "63c159bdcd70",
+      "exp_id": "3",
+      "fold": 1,
+      "expression": "red and white with black spots fish swim around",
+      "anno_id": [
+        4682
+      ],
+      "n_frames": 40
+    },
+    {
+      "video": "6a29f4b93a6d",
+      "exp_id": "11",
+      "fold": 1,
+      "expression": "talking then move forward to the door and back",
+      "anno_id": [
+        4365
+      ],
+      "n_frames": 40
+    },
+    {
+      "video": "7e6fa9cac05b",
+      "exp_id": "1",
+      "fold": 1,
+      "expression": "woman exercising in pink top",
+      "anno_id": [
+        5467
+      ],
+      "n_frames": 90
+    },
+    {
+      "video": "9f22b96fb50b",
+      "exp_id": "26",
+      "fold": 1,
+      "expression": "The avian creature jumping up the pole to go to a higher pole",
+      "anno_id": [
+        3277
+      ],
+      "n_frames": 59
+    },
+    {
+      "video": "ba09f9269b9d",
+      "exp_id": "16",
+      "fold": 1,
+      "expression": "The foremost warplane among the three in-flight, leading the formation.",
+      "anno_id": [
+        1542
+      ],
+      "n_frames": 50
+    },
+    {
+      "video": "dc2769244965",
+      "exp_id": "16",
+      "fold": 1,
+      "expression": "The fish that always faces in the left direction.",
+      "anno_id": [
+        1146
+      ],
+      "n_frames": 24
+    },
+    {
+      "video": "dc9833a63432",
+      "exp_id": "2",
+      "fold": 1,
+      "expression": "yellow school bus shift in front of us",
+      "anno_id": [
+        3710
+      ],
+      "n_frames": 38
+    },
+    {
+      "video": "f92efd830f55",
+      "exp_id": "3",
+      "fold": 1,
+      "expression": "turtle swim from right to left on the bottom of the water",
+      "anno_id": [
+        1858
+      ],
+      "n_frames": 118
+    },
+    {
+      "video": "16ad15f9d270",
+      "exp_id": "21",
+      "fold": 2,
+      "expression": "cars shifting forward",
+      "anno_id": [
+        3154,
+        3155,
+        3156
+      ],
+      "n_frames": 70
+    },
+    {
+      "video": "3a7632236da5",
+      "exp_id": "1",
+      "fold": 2,
+      "expression": "Stationary motorcycle",
+      "anno_id": [
+        2392,
+        2393
+      ],
+      "n_frames": 77
+    },
+    {
+      "video": "66dc530fff4b",
+      "exp_id": "4",
+      "fold": 2,
+      "expression": "The two giraffes that are currently fighting.",
+      "anno_id": [
+        3010,
+        3011
+      ],
+      "n_frames": 36
+    },
+    {
+      "video": "6bb76abb6f34",
+      "exp_id": "1",
+      "fold": 2,
+      "expression": "man lying down then sit up",
+      "anno_id": [
+        3967
+      ],
+      "n_frames": 32
+    },
+    {
+      "video": "78126ee6e67e",
+      "exp_id": "0",
+      "fold": 2,
+      "expression": "a man is play skateboard with different gestures",
+      "anno_id": [
+        3491
+      ],
+      "n_frames": 40
+    },
+    {
+      "video": "7dcf325c22b1",
+      "exp_id": "3",
+      "fold": 2,
+      "expression": "black rabbit eating then running right ",
+      "anno_id": [
+        1018
+      ],
+      "n_frames": 40
+    },
+    {
+      "video": "7f53e3a57d4c",
+      "exp_id": "12",
+      "fold": 2,
+      "expression": "The initial leaping cat.",
+      "anno_id": [
+        2690
+      ],
+      "n_frames": 36
+    },
+    {
+      "video": "976c642987e6",
+      "exp_id": "0",
+      "fold": 2,
+      "expression": "a boy playing kayaking in a pink boat",
+      "anno_id": [
+        4714
+      ],
+      "n_frames": 36
+    },
+    {
+      "video": "9c72ba5c17b9",
+      "exp_id": "2",
+      "fold": 2,
+      "expression": "working table",
+      "anno_id": [
+        5818
+      ],
+      "n_frames": 90
+    },
+    {
+      "video": "a13588182b0c",
+      "exp_id": "9",
+      "fold": 2,
+      "expression": "turtle swimming  towards us",
+      "anno_id": [
+        613
+      ],
+      "n_frames": 55
+    },
+    {
+      "video": "a905d92b79af",
+      "exp_id": "5",
+      "fold": 2,
+      "expression": "a man riding a motorized-bicycle in circles ",
+      "anno_id": [
+        3846
+      ],
+      "n_frames": 29
+    },
+    {
+      "video": "b01a8464fdfb",
+      "exp_id": "2",
+      "fold": 2,
+      "expression": "two ladies supporting the girl on a horse",
+      "anno_id": [
+        4048,
+        4049
+      ],
+      "n_frames": 40
+    },
+    {
+      "video": "c4b1e8c55716",
+      "exp_id": "6",
+      "fold": 2,
+      "expression": "a moving giraffe",
+      "anno_id": [
+        4045
+      ],
+      "n_frames": 38
+    },
+    {
+      "video": "26fbc7a3490d",
+      "exp_id": "13",
+      "fold": 3,
+      "expression": "The tiger with its forelimbs on the back of another tiger.",
+      "anno_id": [
+        357
+      ],
+      "n_frames": 55
+    },
+    {
+      "video": "2aff44a2eb45",
+      "exp_id": "5",
+      "fold": 3,
+      "expression": "man carrying someone else's foot",
+      "anno_id": [
+        6068
+      ],
+      "n_frames": 90
+    },
+    {
+      "video": "3bf12aec65d2",
+      "exp_id": "24",
+      "fold": 3,
+      "expression": "car shift backward",
+      "anno_id": [
+        1290
+      ],
+      "n_frames": 50
+    },
+    {
+      "video": "3ebac6857221",
+      "exp_id": "0",
+      "fold": 3,
+      "expression": "a lady is checking a vacuum cleaner and then take out a blanket",
+      "anno_id": [
+        4834
+      ],
+      "n_frames": 32
+    },
+    {
+      "video": "532fa0fd8356",
+      "exp_id": "3",
+      "fold": 3,
+      "expression": "lady in black t-shirt stick out her tongue",
+      "anno_id": [
+        4692
+      ],
+      "n_frames": 40
+    },
+    {
+      "video": "63296944c0c5",
+      "exp_id": "7",
+      "fold": 3,
+      "expression": "Four giraffes standing in the distance without moving position",
+      "anno_id": [
+        282,
+        283,
+        284,
+        285
+      ],
+      "n_frames": 40
+    },
+    {
+      "video": "7f2b9e88c473",
+      "exp_id": "1",
+      "fold": 3,
+      "expression": "dancing",
+      "anno_id": [
+        4810,
+        4811,
+        4812
+      ],
+      "n_frames": 40
+    },
+    {
+      "video": "93efeb02d03b",
+      "exp_id": "1",
+      "fold": 3,
+      "expression": "eating toast while walking to another room, then sit down on the bed",
+      "anno_id": [
+        4417
+      ],
+      "n_frames": 31
+    },
+    {
+      "video": "9afd5c15f555",
+      "exp_id": "3",
+      "fold": 3,
+      "expression": "sitting without changing position ",
+      "anno_id": [
+        4931
+      ],
+      "n_frames": 37
+    },
+    {
+      "video": "ab1e43a7117e",
+      "exp_id": "11",
+      "fold": 3,
+      "expression": "man staying next the woman in red",
+      "anno_id": [
+        6046
+      ],
+      "n_frames": 90
+    },
+    {
+      "video": "da1fc3363c94",
+      "exp_id": "17",
+      "fold": 3,
+      "expression": "Three dogs running around together.",
+      "anno_id": [
+        1500,
+        1501,
+        1502
+      ],
+      "n_frames": 66
+    },
+    {
+      "video": "dfaa47510861",
+      "exp_id": "3",
+      "fold": 3,
+      "expression": "a man in colorful clothes takes a cloth and attracts the cow",
+      "anno_id": [
+        4460
+      ],
+      "n_frames": 39
+    },
+    {
+      "video": "f567859f429e",
+      "exp_id": "1",
+      "fold": 3,
+      "expression": "a boy is looking down and sitting",
+      "anno_id": [
+        3757
+      ],
+      "n_frames": 32
+    },
+    {
+      "video": "0f4b414fb2b2",
+      "exp_id": "1",
+      "fold": 4,
+      "expression": "shark swimming ",
+      "anno_id": [
+        4900
+      ],
+      "n_frames": 40
+    },
+    {
+      "video": "2747cbdf1d43",
+      "exp_id": "1",
+      "fold": 4,
+      "expression": "sitting in the chair and then pick up phone, then walk to the shelf",
+      "anno_id": [
+        3552
+      ],
+      "n_frames": 31
+    },
+    {
+      "video": "609929367f43",
+      "exp_id": "27",
+      "fold": 4,
+      "expression": "zebras shifting from far right-side to far left-side",
+      "anno_id": [
+        148,
+        149,
+        150,
+        151
+      ],
+      "n_frames": 55
+    },
+    {
+      "video": "7979d205e53c",
+      "exp_id": "17",
+      "fold": 4,
+      "expression": "airplane shifting from right-side to left-side",
+      "anno_id": [
+        1781
+      ],
+      "n_frames": 27
+    },
+    {
+      "video": "7d1eeb926135",
+      "exp_id": "1",
+      "fold": 4,
+      "expression": "moving green ball",
+      "anno_id": [
+        5444
+      ],
+      "n_frames": 90
+    },
+    {
+      "video": "81c938c462ce",
+      "exp_id": "4",
+      "fold": 4,
+      "expression": "three people are frolicking on the snow",
+      "anno_id": [
+        4686,
+        4687,
+        4688
+      ],
+      "n_frames": 20
+    },
+    {
+      "video": "a00f6865f36b",
+      "exp_id": "21",
+      "fold": 4,
+      "expression": "The one seated on the right of the two watching the horse fight",
+      "anno_id": [
+        1865
+      ],
+      "n_frames": 90
+    },
+    {
+      "video": "aba4e44c5964",
+      "exp_id": "13",
+      "fold": 4,
+      "expression": "black horse jogging forward",
+      "anno_id": [
+        878
+      ],
+      "n_frames": 36
+    },
+    {
+      "video": "acbe9a2d3dc9",
+      "exp_id": "2",
+      "fold": 4,
+      "expression": "bear stand, then walk around",
+      "anno_id": [
+        1833
+      ],
+      "n_frames": 75
+    },
+    {
+      "video": "e4edace38a55",
+      "exp_id": "23",
+      "fold": 4,
+      "expression": "Sitting woman in a yellow helmet carrying the handle of a boat with her two hands",
+      "anno_id": [
+        1793
+      ],
+      "n_frames": 40
+    },
+    {
+      "video": "edcf8d435049",
+      "exp_id": "1",
+      "fold": 4,
+      "expression": "hand pointing at the notebook",
+      "anno_id": [
+        4899
+      ],
+      "n_frames": 40
+    },
+    {
+      "video": "f53306ade50a",
+      "exp_id": "12",
+      "fold": 4,
+      "expression": "The turtle that is being climbed on by another turtle.",
+      "anno_id": [
+        1728
+      ],
+      "n_frames": 30
+    }
+  ]
+}

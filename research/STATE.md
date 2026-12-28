@@ -362,3 +362,25 @@ Updated: 2026-12-28 15:26 CST
   aggregation, weights, or thresholds. Artifacts are under
   `experiments/samwise_native_identity_binding_small_v1/`.
 
+## 2026-12-29 full793 P1 scope and dev32 proof
+
+- Correct final source target is native SAMWISE full793 (`valid_u`,
+  793 expressions / 49,836 expression-frames) `57.1 -> >=61.5`
+  (`+4.4 J&F`); official hidden valid remains `>=51.5`. Do not substitute
+  train529 exact96 metrics for the full793 source gate.
+- Full793 was not run. Built a frozen 32-expression / 32-video dev slice
+  (2,239 expression-frames) and verified the same-forward observer against
+  the original eval script with the frozen baseline snapshot: J/F/J&F
+  differences `0.0 / 1.4e-14 / 0.0`.
+- Dev32 native/M `J&F=62.7661`; expression/frame/clip fixed-replay
+  oracles `66.8062 / 67.8378 / 67.5850` (`+4.040 / +5.072 / +4.819`).
+- Frozen-output internal P1 gates all lost actual dev32 J&F: zero-fit
+  branch utility `-2.2458`; dev32-LOVO weighted logistic `-1.8731`;
+  enhanced feature/pointer/temporal LOVO `-2.3540`; train64-fit and
+  dev32-held-out `-3.1485`. Train64 video-grouped OOF was `-0.3340`.
+- Conclusion: the dual branch has enough mathematical headroom, but a
+  small glue gate over frozen M/L summary outputs is not effective and
+  should not be taken to full793. Continue P1 only by training the
+  baseline-internal representation/decision path itself; do not add
+  external candidates or old P1/P2 architecture.
+

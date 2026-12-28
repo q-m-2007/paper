@@ -310,6 +310,24 @@
   average or new hard gate. Full529 natural deployment gain and external
   generalization remain unverified.
 
+## 2026-12-29 | Full793 scope fixed; dev32 frozen-output P1 gate rejected
+
+- User fixed the source objective at native full793 `57.1 -> >=61.5`
+  (`+4.4`); internal P1 must remain inside SAMWISE and cannot reuse old
+  external P1/P2 architecture.
+- Built deterministic 32-video dev32 slice and verified output-neutral
+  same-forward M/L capture against original `eval_checkpoint.py` with the
+  frozen baseline snapshot (J/F/J&F exact).
+- Native/M dev32 `62.7661`; expression/frame/clip oracles
+  `66.8062 / 67.8378 / 67.5850`, so headroom exists.
+- Zero-fit branch utility, simple weighted logistic, enhanced
+  feature/pointer/temporal logistic, and train64-fit/dev32-held-out
+  logistic all failed actual dev32 J&F (`-2.246 / -1.873 / -2.354 /
+  -3.148`). No full793 run.
+- Stop the "freeze baseline + glue gate" P1 implementation. Keep the
+  internal dual-branch route open only for a trained baseline-internal
+  representation/decision mechanism; no old external architecture.
+
 ## 2026-12-28 19:23 | Internal pooled text-instance binding MVP failed
 
 - Frozen manifest: 20 unseen-video pairs (40 real queries), four per fold;

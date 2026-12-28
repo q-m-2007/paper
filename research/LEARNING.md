@@ -215,3 +215,15 @@ pooled cosine cannot substitute for the learned attention/decoder
 interaction or identity supervision. Keep the frozen gate and close
 this pooling implementation instead of scanning cosine variants.
 
+## 2026-12-29: oracle headroom is not a gate
+
+On the 32-video full793 development slice, the native memory/no-memory
+branches have `+4.04` expression-oracle J&F headroom, but every frozen
+output glue gate tested loses `1.87–3.15` J&F. L is better on 527 frames
+and worse on 1,493; simple confidence and mask/pointer consistency are
+too weak to avoid costly false switches. The target `57.1 -> 61.5`
+therefore requires changing/training the baseline's internal
+text-instance decision representation, not merely attaching a small
+classifier to frozen branch summaries. Stop before full793 until such an
+internal trained mechanism shows positive held-out development J&F.
+
