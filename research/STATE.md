@@ -201,3 +201,26 @@ Updated: 2026-12-28 15:26 CST
   and a new predeclared stability/decoder-adaptation contract; do not scan
   epochs or thresholds on this invalid setup.
 
+## 2026-12-28 15:45 SSA joint-alignment pre-audit blocked
+
+- Located and read the new official taskbook
+  `DOT_SSA_MVP_TASKBOOK_2026-12-28.md` (SHA256
+  `3f3cbc500f6f6464b3bdb474628f1a440b7b41214a23d44f997535d7b4fc03e1`);
+  no same-mechanism SSA job is running and GPU1-3 remain idle.
+- Official SSA code checked at `Tavarich/SSA` commit
+  `02f404674bae3a88099cae9509b1b7826e8f86b1`: `ClipStageAdapterV2`
+  runs sequentially at res2/res3/res4/res5 and uses dual sentence/word
+  branches plus visual residual/gate.
+- Pre-audit contract v3 and asset provenance were written under
+  `experiments/upstream_candidate_recovery_v1/ssa_joint_alignment_mvp_v1/`.
+  It fixes preprocessing/padding, current-clip mask mapping, short clips,
+  branch-compute matching, raw scoring, no-text semantics, S0/S1 split
+  isolation, S1 decision policy and quantitative gates.
+- Independent audit verdict: **BLOCKED_ASSET_AND_ADAPTER_SOURCE**.
+  `open_clip_torch` and exact `convnext_large_d_320` LAION weights are
+  absent; `hf-mirror.com` HEAD is reachable but nothing was downloaded or
+  installed. LAION weights do not supply trained SSA adapters, and a
+  random-init frozen adapter is not admissible as SSA evidence.
+- No SSA S0/S1 experiment, feature extraction, full529, external, or
+  official evaluation was launched. Sealed splits and GPU0 untouched.
+

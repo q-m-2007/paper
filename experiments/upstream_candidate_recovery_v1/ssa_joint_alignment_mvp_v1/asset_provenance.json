@@ -1,0 +1,63 @@
+{
+  "taskbook": {
+    "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/DOT_SSA_MVP_TASKBOOK_2026-12-28.md",
+    "sha256": "3f3cbc500f6f6464b3bdb474628f1a440b7b41214a23d44f997535d7b4fc03e1"
+  },
+  "official_ssa": {
+    "repository": "https://github.com/Tavarich/SSA",
+    "commit": "02f404674bae3a88099cae9509b1b7826e8f86b1",
+    "config": "configs/mevis/ssa_clip_bs8.yaml",
+    "clip_model_name": "convnext_large_d_320",
+    "semantic_module": "mask2former/modeling/backbone/clip_attention.py::ClipStageAdapterV2",
+    "language_dim": 768,
+    "visual_path": "ordered stem -> res2 -> res3 -> res4 -> res5, ClipStageAdapterV2 at all four stages",
+    "visual_stage_resolution": "res2/res3/res4/res5 channels 192/384/768/1536; S0 score uses res4 after four-stage forward"
+  },
+  "adapter_source": {
+    "status": "UNRESOLVED_BLOCKER",
+    "official_ssa_checkpoint": "not found; target-lineage must be audited before use",
+    "random_initialized_frozen_adapter_admissible": false,
+    "option_2_folds_2_4_recipe_approved": false
+  },
+  "required_assets": {
+    "open_clip_package": {
+      "present_in_samwise_env": false,
+      "import_error": "No module named 'open_clip'"
+    },
+    "detectron2_package": {
+      "present_in_samwise_env": false,
+      "note": "not required for a standalone minimal S0 extractor, but official full SSA environment would need it"
+    },
+    "convnext_large_d320_weights": {
+      "expected_path": "open_clip_model/open_clip_pytorch_model.bin",
+      "expected_source": "https://huggingface.co/laion/CLIP-convnext_large_d_320.laion2B-s29B-b131K-ft-soup",
+      "present_on_server": false,
+      "reachable_via": "https://hf-mirror.com/laion/CLIP-convnext_large_d_320.laion2B-s29B-b131K-ft-soup/resolve/main/open_clip_pytorch_model.bin",
+      "head_content_length": 1407305235,
+      "head_etag": "1fb0b06f91c55a004d98b944e9c4baf0867b8021a2927316b694c4cdecda7b56",
+      "download_performed": false,
+      "search_scope": "/mnt/data0/qiaomai/Documents",
+      "huggingface_reachable_local": false,
+      "huggingface_reachable_remote": false,
+      "last_error": "direct huggingface.co timed out; hf-mirror HEAD succeeded; download intentionally deferred pending audit",
+      "open_clip_pypi_reachable": true
+    }
+  },
+  "non_admissible_assets": {
+    "old_local_ssa_checkpoint": {
+      "path": "/mnt/data0/qiaomai/Documents/output/ssa_L3_3000_e3/ssa_final.pth",
+      "sha256": "ec4921495fab4b72e4bdc200c77c970b4dcb84949893918124c1bd2500d17fc2",
+      "reason": "old local SSA-style adapter, not official CVPR25 SSA FC-CLIP checkpoint"
+    },
+    "openai_clip_vit_base_patch32": {
+      "reason": "ViT-B/32 may be used only for an explicitly labeled implementation smoke; cannot satisfy the official SSA mechanism gate"
+    }
+  },
+  "dedup": {
+    "existing_ssa_joint_alignment_directory": false,
+    "running_ssa_process": false,
+    "gpu0_reserved_for_fevos": true,
+    "gpu1_3_idle_at_check": true
+  },
+  "decision": "BLOCKED_ASSET_AND_ADAPTER_SOURCE_PENDING_INDEPENDENT_REVIEW"
+}

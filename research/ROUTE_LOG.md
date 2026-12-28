@@ -199,3 +199,20 @@
   the 464 verified moments, and a new predeclared contract. Do not scan
   epochs, thresholds, or module sizes on this run.
 
+## 2026-12-28 15:45 | SSA joint-alignment pre-audit: BLOCKED
+
+- Read `DOT_SSA_MVP_TASKBOOK_2026-12-28.md` and verified official
+  `Tavarich/SSA` commit `02f4046`: four ordered stage adapters are
+  required, not a single res4 adapter.
+- Wrote `PREREGISTRATION_DRAFT.md` v3 and `asset_provenance.json` with
+  exact input/resize/padding/mask mapping, matched four-stage branch
+  controls, S0/S1 leakage separation and fixed S1 scores/gates.
+- Independent audit returned `BLOCKED_ASSET_AND_ADAPTER_SOURCE`:
+  `open_clip_torch` is missing, exact ConvNeXt-Large FC-CLIP weights are
+  not downloaded/verified, and no admissible trained SSA adapter source
+  is selected. The hf-mirror HEAD is reachable but is not an asset gate.
+- No SSA GPU job or feature extraction was started. Next gate is asset
+  acquisition/hash verification plus a reviewer-approved adapter source
+  choice; until then, keep this route blocked rather than calling it
+  mechanism NO-GO.
+
