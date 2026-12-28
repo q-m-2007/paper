@@ -89,3 +89,14 @@ binding.  The next test must use mask-region dense visual tokens and full
 text tokens with identity contrastive supervision; further threshold or
 gate tuning cannot solve this representation gap.
 
+## 2026-12-28: phrase binding on generic visual tokens also fails the gate
+
+With caption-independent pre-CMT dense mask-region features and full
+RoBERTa tokens, token-to-track phrase binding reached only `0.4983`
+hard80 AUROC; shuffled text was `0.5187`, and the gain over a matched
+mean-pool ablation was `+0.0061` AUROC / `+6.43pp` Top-1.  The
+predeclared early gates all failed, so the route stops before swap,
+Oracle, or full529 evaluation.  The missing ingredient is not merely
+more epochs on generic pixel features; it is a genuinely pretrained
+cross-modal region representation.
+

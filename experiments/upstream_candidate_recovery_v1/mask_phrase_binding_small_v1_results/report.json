@@ -1,0 +1,210 @@
+{
+  "protocol": {
+    "small_probe_only": true,
+    "features": "/mnt/data0/qiaomai/Documents/reports/dervos_tais_pilot_v1/out/features_clean_v1/tais_features_v1.npz",
+    "train": "train80 video-isolated 5-fold OOF",
+    "test": "hard80 video-disjoint fixed holdout",
+    "epochs": 20,
+    "seed": 20261228,
+    "online_qwen": false,
+    "full529_run": false,
+    "swap_gate": "not run yet; early gates must pass first"
+  },
+  "results": {
+    "phrase": {
+      "parameters": 128130,
+      "train80_oof": {
+        "tasks": 41,
+        "top1_positive": 0.21951219512195122,
+        "top3_positive": 0.7073170731707317,
+        "within_task_pair_accuracy": 0.4251968503937008,
+        "within_task_pairs": 127,
+        "balanced_track_auc": 0.48320895522388063
+      },
+      "hard80_original": {
+        "tasks": 56,
+        "top1_positive": 0.2857142857142857,
+        "top3_positive": 0.7142857142857143,
+        "within_task_pair_accuracy": 0.507537688442211,
+        "within_task_pairs": 199,
+        "balanced_track_auc": 0.49828364950316173
+      },
+      "hard80_shuffled": {
+        "tasks": 56,
+        "top1_positive": 0.30357142857142855,
+        "top3_positive": 0.75,
+        "within_task_pair_accuracy": 0.5276381909547738,
+        "within_task_pairs": 199,
+        "balanced_track_auc": 0.5186991869918699
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "train_tasks": 33,
+          "val_tasks": 8,
+          "val": {
+            "tasks": 8,
+            "top1_positive": 0.125,
+            "top3_positive": 0.625,
+            "within_task_pair_accuracy": 0.3076923076923077,
+            "within_task_pairs": 26,
+            "balanced_track_auc": 0.46153846153846156
+          }
+        },
+        {
+          "fold": 1,
+          "train_tasks": 33,
+          "val_tasks": 8,
+          "val": {
+            "tasks": 8,
+            "top1_positive": 0.25,
+            "top3_positive": 1.0,
+            "within_task_pair_accuracy": 0.7241379310344828,
+            "within_task_pairs": 29,
+            "balanced_track_auc": 0.6637931034482758
+          }
+        },
+        {
+          "fold": 2,
+          "train_tasks": 36,
+          "val_tasks": 5,
+          "val": {
+            "tasks": 5,
+            "top1_positive": 0.6,
+            "top3_positive": 1.0,
+            "within_task_pair_accuracy": 0.6,
+            "within_task_pairs": 5,
+            "balanced_track_auc": 0.43999999999999995
+          }
+        },
+        {
+          "fold": 3,
+          "train_tasks": 30,
+          "val_tasks": 11,
+          "val": {
+            "tasks": 11,
+            "top1_positive": 0.18181818181818182,
+            "top3_positive": 0.5454545454545454,
+            "within_task_pair_accuracy": 0.3181818181818182,
+            "within_task_pairs": 44,
+            "balanced_track_auc": 0.40289256198347106
+          }
+        },
+        {
+          "fold": 4,
+          "train_tasks": 32,
+          "val_tasks": 9,
+          "val": {
+            "tasks": 9,
+            "top1_positive": 0.1111111111111111,
+            "top3_positive": 0.5555555555555556,
+            "within_task_pair_accuracy": 0.34782608695652173,
+            "within_task_pairs": 23,
+            "balanced_track_auc": 0.44583333333333336
+          }
+        }
+      ]
+    },
+    "mean": {
+      "parameters": 128130,
+      "train80_oof": {
+        "tasks": 41,
+        "top1_positive": 0.21951219512195122,
+        "top3_positive": 0.7804878048780488,
+        "within_task_pair_accuracy": 0.48031496062992124,
+        "within_task_pairs": 127,
+        "balanced_track_auc": 0.5001865671641792
+      },
+      "hard80_original": {
+        "tasks": 56,
+        "top1_positive": 0.21428571428571427,
+        "top3_positive": 0.6607142857142857,
+        "within_task_pair_accuracy": 0.4723618090452261,
+        "within_task_pairs": 199,
+        "balanced_track_auc": 0.4921409214092141
+      },
+      "hard80_shuffled": {
+        "tasks": 56,
+        "top1_positive": 0.30357142857142855,
+        "top3_positive": 0.7142857142857143,
+        "within_task_pair_accuracy": 0.5477386934673367,
+        "within_task_pairs": 199,
+        "balanced_track_auc": 0.5214995483288166
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "train_tasks": 33,
+          "val_tasks": 8,
+          "val": {
+            "tasks": 8,
+            "top1_positive": 0.125,
+            "top3_positive": 0.625,
+            "within_task_pair_accuracy": 0.3076923076923077,
+            "within_task_pairs": 26,
+            "balanced_track_auc": 0.4471153846153847
+          }
+        },
+        {
+          "fold": 1,
+          "train_tasks": 33,
+          "val_tasks": 8,
+          "val": {
+            "tasks": 8,
+            "top1_positive": 0.25,
+            "top3_positive": 1.0,
+            "within_task_pair_accuracy": 0.7586206896551724,
+            "within_task_pairs": 29,
+            "balanced_track_auc": 0.5646551724137931
+          }
+        },
+        {
+          "fold": 2,
+          "train_tasks": 36,
+          "val_tasks": 5,
+          "val": {
+            "tasks": 5,
+            "top1_positive": 0.2,
+            "top3_positive": 1.0,
+            "within_task_pair_accuracy": 0.2,
+            "within_task_pairs": 5,
+            "balanced_track_auc": 0.4
+          }
+        },
+        {
+          "fold": 3,
+          "train_tasks": 30,
+          "val_tasks": 11,
+          "val": {
+            "tasks": 11,
+            "top1_positive": 0.36363636363636365,
+            "top3_positive": 0.7272727272727273,
+            "within_task_pair_accuracy": 0.45454545454545453,
+            "within_task_pairs": 44,
+            "balanced_track_auc": 0.5227272727272727
+          }
+        },
+        {
+          "fold": 4,
+          "train_tasks": 32,
+          "val_tasks": 9,
+          "val": {
+            "tasks": 9,
+            "top1_positive": 0.1111111111111111,
+            "top3_positive": 0.6666666666666666,
+            "within_task_pair_accuracy": 0.43478260869565216,
+            "within_task_pairs": 23,
+            "balanced_track_auc": 0.4375
+          }
+        }
+      ]
+    }
+  },
+  "early_gate": {
+    "identity_auroc_ge_0_80": false,
+    "shuffle_drop_ge_0_10": false,
+    "phrase_vs_mean_auroc_gain_ge_0_05": false,
+    "phrase_vs_mean_top1_gain_ge_0_10": false
+  },
+  "early_decision": "STOP_REPRESENTATION_ROUTE"
+}

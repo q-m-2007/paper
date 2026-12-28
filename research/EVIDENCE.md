@@ -32,4 +32,5 @@
 | Raw SAM3 tracking tokens are not text-aligned identity | `115941`-row identity probe: real text clip Top-1 `21.4%` = random text `21.4%`; track-only `17.9%`; random chance `3.9%` | `pure_identity_probe_v1/head_v1/report.json` | accepted C; stop raw-token route |
 | Single-candidate generic VLM overlay fails typical identity errors | correct candidates rank `34/37`, `15/36`, `17/39`, `8/18` | `single_candidate_identity_probe_v1/report.json` | accepted B/C |
 | Next hypothesis: mask-region phrase-to-track binding | Existing token/geometry features have no pixel-text association; test frozen dense mask-region visual tokens + full text tokens | `CANDIDATE_SELECTION_DIAGNOSIS_2026-12-28.md` | pending small pre-gate |
+| Available pre-CMT mask-region phrase binding fails small gates | hard80 AUROC `0.4983`; shuffled `0.5187`; phrase-vs-mean AUROC `+0.0061`, Top1 `+6.43pp`; all four early gates FAILED | `mask_phrase_binding_small_v1/report.json` | accepted B; STOP_REPRESENTATION_ROUTE |
 

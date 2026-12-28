@@ -134,3 +134,16 @@
   swap-reversal>=80%, shuffled-text drop>=0.10, pixel-vs-mean ablation,
   and Top1+Oracle-gate>=+1.8 gates.
 
+### 2026-12-28 14:15 mask-region phrase binding small gate
+
+- Ran the predeclared small probe on 155 tasks (train80 5-fold OOF,
+  hard80 fixed holdout) with caption-independent dense mask-region visual
+  features and full RoBERTa tokens; phrase-token binding vs matched mean
+  ablation.
+- Hard80 phrase AUROC `0.4983` (gate >=0.80), shuffled AUROC `0.5187`
+  (no drop), phrase-minus-mean AUROC `+0.0061` (gate >=0.05), Top1
+  `+6.43pp` (gate >=10pp).  All early gates fail.
+- Predeclared decision: `STOP_REPRESENTATION_ROUTE`.  No exchange-text
+  or Oracle-gate test, no full529 run.  This rejects the available
+  SAMWISE pre-CMT feature cache, not all pretrained cross-modal encoders.
+

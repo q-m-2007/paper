@@ -129,4 +129,9 @@ Updated: 2026-12-28 13:55 CST
   must test a mask-region phrase-to-track binding head on frozen dense
   visual features with full text tokens, not another raw-token or
   multi-candidate VLM variant.
+- Mask-region phrase binding small gate COMPLETED and FAILED:
+  hard80 identity AUROC `0.4983` (required >=0.80), shuffled-caption
+  AUROC `0.5187` (no 0.10 drop), phrase vs mean AUROC gain `+0.0061`
+  (required >=0.05), Top-1 gain `+6.43pp` (required >=10pp).  Decision:
+  STOP_REPRESENTATION_ROUTE; no swap gate, Oracle gate, or full529 run.
 
