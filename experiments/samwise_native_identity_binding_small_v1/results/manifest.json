@@ -1,0 +1,47 @@
+{
+  "experiment": "samwise_native_identity_binding_small_v1",
+  "manifest": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/identity_binding_small20_manifest.json",
+  "manifest_sha256": "d0f10a14907dcf5ef23d135e1998a4dcd73488879744620cf04bed1463c6cd60",
+  "checkpoint_sha256": "92f2c48ecc9695ce87abb12cbf5bb073c5e5aa516e810af35477ba5324e195e7",
+  "samwise_py_sha256": "50ab6736523ce9ebbd11933f27284163815769358098e64d036fe936441255a4",
+  "cme_py_sha256": "bb626bf7a08515a8e2053a6e310e1907093aaf48035e957ad7dfa0840378e177",
+  "scorer_sha256": "f0a437e93846d7de5d0e38f6fb762f0b3bfe7020783a45ca6d9322b149e990de",
+  "devices": {
+    "GPU0": "untouched",
+    "authorized": [
+      "GPU1",
+      "GPU2",
+      "GPU3"
+    ]
+  },
+  "strict_causal_k8": true,
+  "training": false,
+  "sealed_sets_untouched": [
+    "valid793",
+    "v4",
+    "extra223",
+    "official"
+  ],
+  "gate": {
+    "real_auroc_ge_0.80": false,
+    "real_minus_shuffled_auroc_ge_0.10": false,
+    "swap_reversal_ge_0.80": false,
+    "bidirectional_top1_ge_0.65": false,
+    "real_gt_swapped": false,
+    "real_gt_neutral": false,
+    "baseline_comparison": {
+      "support_native": {
+        "delta_auroc": -0.3860959494398162,
+        "delta_bidirectional_top1": -0.35,
+        "pass": false
+      },
+      "s_mean": {
+        "delta_auroc": -0.05056018385521399,
+        "delta_bidirectional_top1": 0.0,
+        "pass": false
+      }
+    },
+    "parity_pass": true,
+    "pass": false
+  }
+}

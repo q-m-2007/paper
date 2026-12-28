@@ -340,3 +340,25 @@ Updated: 2026-12-28 15:26 CST
   disagreement as secondary evidence; do not simply average branches or
   trust the current CME arbitration. No selector integration is claimed.
 
+## 2026-12-28 19:23 SAMWISE internal identity-binding small MVP
+
+- Frozen 20-pair / 40-query video-disjoint sample (`4` pairs per fold),
+  excluding all videos from fixed100, natural32/its excluded tasks, and
+  conflict17. Strict causal K=8 from frame 0; no training or threshold
+  tuning; GPU0 untouched.
+- Captured both decoder-branch pixel features and all three CMT `ca_V2T`
+  pre/post response maps plus projected full text tokens for real,
+  same-video swapped, neutral, and cross-video shuffled captions.
+- Engineering parity: `80/80` role-runs exact on all-frame binary masks,
+  raw max diff `0.0`, bank state, and gate statistics.
+- Pre-registered zero-fit internal score failed decisively: real
+  hard-negative AUROC `0.46596`, swap reversal `2/20`, bidirectional
+  top-1 `0/20`; swapped AUROC `0.53404`; neutral/shuffled `0.500`.
+  Components were all weak (`s_mem 0.433`, `s_nomem 0.529`,
+  `s_cmt 0.439`). Same-candidate native mask support was `0.85205`
+  hard-negative AUROC, `13/20` swap reversal, `7/20` bidirectional.
+- Decision: **STOP this pooled-cosine text-instance binding
+  representation**. Do not expand to train529 OOF and do not tune token
+  aggregation, weights, or thresholds. Artifacts are under
+  `experiments/samwise_native_identity_binding_small_v1/`.
+

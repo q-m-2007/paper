@@ -310,3 +310,27 @@
   average or new hard gate. Full529 natural deployment gain and external
   generalization remain unverified.
 
+## 2026-12-28 19:23 | Internal pooled text-instance binding MVP failed
+
+- Frozen manifest: 20 unseen-video pairs (40 real queries), four per fold;
+  video-disjoint from fixed100, natural32/excluded diagnostics, and
+  conflict17. Manifest SHA256:
+  `d0f10a14907dcf5ef23d135e1998a4d73488879744620cf04bed1463c6cd60`.
+- Same-forward extraction captured memory/no-memory `pix_feat`, all three
+  CMT `ca_V2T` pre/post maps, projected full CMT tokens, and final branch
+  masks. All 80 role-runs passed hook/plain binary, raw, bank, and gate
+  parity.
+- Frozen score equal-averaged top-3 token cosine from mask-pooled memory,
+  no-memory, and finest-CMT features. It failed every substantive gate:
+  hard-negative AUROC `0.46596` (<0.80), real-minus-shuffled `-0.03404`,
+  swap reversal `2/20`, bidirectional top-1 `0/20`, and was worse than
+  native mask support (`0.85205`, `13/20`, `7/20`).
+- Component diagnostics also failed (`s_mem 0.433`, `s_nomem 0.529`,
+  `s_cmt 0.439`, history difference `0.425`). This is valid B evidence
+  against direct cosine pooling in the captured 256-d spaces, not a
+  claim that internal cross-attention itself is useless.
+- Decision: close this representation without weight/threshold search;
+  no train529 OOF expansion. Next work requires a genuinely different
+  pretrained interaction/supervision mechanism, not another pooled-cosine
+  variant of these tensors.
+

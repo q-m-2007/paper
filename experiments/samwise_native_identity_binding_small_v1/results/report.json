@@ -1,0 +1,530 @@
+{
+  "status": "FAIL_H_IB1_SMALL_SAMPLE",
+  "evidence_class": "B_rejects_small_sample_mechanism",
+  "manifest_sha256": "d0f10a14907dcf5ef23d135e1998a4dcd73488879744620cf04bed1463c6cd60",
+  "pairs": 20,
+  "real_queries": 40,
+  "parity": {
+    "role_runs": 80,
+    "all_pass": true,
+    "max_raw_abs_diff": 0.0
+  },
+  "gate": {
+    "real_auroc_ge_0.80": false,
+    "real_minus_shuffled_auroc_ge_0.10": false,
+    "swap_reversal_ge_0.80": false,
+    "bidirectional_top1_ge_0.65": false,
+    "real_gt_swapped": false,
+    "real_gt_neutral": false,
+    "baseline_comparison": {
+      "support_native": {
+        "delta_auroc": -0.3860959494398162,
+        "delta_bidirectional_top1": -0.35,
+        "pass": false
+      },
+      "s_mean": {
+        "delta_auroc": -0.05056018385521399,
+        "delta_bidirectional_top1": 0.0,
+        "pass": false
+      }
+    },
+    "parity_pass": true,
+    "pass": false
+  },
+  "evaluations": {
+    "real": {
+      "internal": {
+        "hard_negative_auroc": 0.4659580580293019,
+        "all_negative_auroc": 0.6031341179556109,
+        "positive_count": 59,
+        "hard_negative_count": 59,
+        "all_negative_count": 2585,
+        "bidirectional_top1_count": 0,
+        "bidirectional_top1_rate": 0.0,
+        "swap_reversal_count": 2,
+        "swap_reversal_rate": 0.1,
+        "top1_tie_queries": 0
+      },
+      "s_mem": {
+        "hard_negative_auroc": 0.4332088480321747,
+        "all_negative_auroc": 0.5493230174081238,
+        "positive_count": 59,
+        "hard_negative_count": 59,
+        "all_negative_count": 2585,
+        "bidirectional_top1_count": 0,
+        "bidirectional_top1_rate": 0.0,
+        "swap_reversal_count": 2,
+        "swap_reversal_rate": 0.1,
+        "top1_tie_queries": 0
+      },
+      "s_nomem": {
+        "hard_negative_auroc": 0.5288710140764148,
+        "all_negative_auroc": 0.5542471232337803,
+        "positive_count": 59,
+        "hard_negative_count": 59,
+        "all_negative_count": 2585,
+        "bidirectional_top1_count": 0,
+        "bidirectional_top1_rate": 0.0,
+        "swap_reversal_count": 2,
+        "swap_reversal_rate": 0.1,
+        "top1_tie_queries": 0
+      },
+      "s_cmt": {
+        "hard_negative_auroc": 0.43895432347026714,
+        "all_negative_auroc": 0.597364193685867,
+        "positive_count": 59,
+        "hard_negative_count": 59,
+        "all_negative_count": 2585,
+        "bidirectional_top1_count": 0,
+        "bidirectional_top1_rate": 0.0,
+        "swap_reversal_count": 1,
+        "swap_reversal_rate": 0.05,
+        "top1_tie_queries": 0
+      },
+      "s_diff": {
+        "hard_negative_auroc": 0.4248779086469405,
+        "all_negative_auroc": 0.5276923581287086,
+        "positive_count": 59,
+        "hard_negative_count": 59,
+        "all_negative_count": 2585,
+        "bidirectional_top1_count": 0,
+        "bidirectional_top1_rate": 0.0,
+        "swap_reversal_count": 1,
+        "swap_reversal_rate": 0.05,
+        "top1_tie_queries": 0
+      },
+      "s_cmt_resp": {
+        "hard_negative_auroc": 0.4510198218902614,
+        "all_negative_auroc": 0.6288758482772187,
+        "positive_count": 59,
+        "hard_negative_count": 59,
+        "all_negative_count": 2585,
+        "bidirectional_top1_count": 0,
+        "bidirectional_top1_rate": 0.0,
+        "swap_reversal_count": 0,
+        "swap_reversal_rate": 0.0,
+        "top1_tie_queries": 0
+      },
+      "s_mean": {
+        "hard_negative_auroc": 0.5165182418845159,
+        "all_negative_auroc": 0.4720191456578042,
+        "positive_count": 59,
+        "hard_negative_count": 59,
+        "all_negative_count": 2585,
+        "bidirectional_top1_count": 0,
+        "bidirectional_top1_rate": 0.0,
+        "swap_reversal_count": 0,
+        "swap_reversal_rate": 0.0,
+        "top1_tie_queries": 40
+      },
+      "support_native": {
+        "hard_negative_auroc": 0.8520540074691181,
+        "all_negative_auroc": 0.9303084942464676,
+        "positive_count": 59,
+        "hard_negative_count": 59,
+        "all_negative_count": 2585,
+        "bidirectional_top1_count": 7,
+        "bidirectional_top1_rate": 0.35,
+        "swap_reversal_count": 13,
+        "swap_reversal_rate": 0.65,
+        "top1_tie_queries": 2
+      },
+      "support_memory": {
+        "hard_negative_auroc": 0.8520540074691181,
+        "all_negative_auroc": 0.9303084942464676,
+        "positive_count": 59,
+        "hard_negative_count": 59,
+        "all_negative_count": 2585,
+        "bidirectional_top1_count": 7,
+        "bidirectional_top1_rate": 0.35,
+        "swap_reversal_count": 13,
+        "swap_reversal_rate": 0.65,
+        "top1_tie_queries": 2
+      },
+      "support_nomem": {
+        "hard_negative_auroc": 0.8106865843148521,
+        "all_negative_auroc": 0.9499393502278465,
+        "positive_count": 59,
+        "hard_negative_count": 59,
+        "all_negative_count": 2585,
+        "bidirectional_top1_count": 6,
+        "bidirectional_top1_rate": 0.3,
+        "swap_reversal_count": 12,
+        "swap_reversal_rate": 0.6,
+        "top1_tie_queries": 0
+      }
+    },
+    "swapped": {
+      "internal": {
+        "hard_negative_auroc": 0.5340419419706981,
+        "all_negative_auroc": 0.6234206471494607,
+        "positive_count": 59,
+        "hard_negative_count": 59,
+        "all_negative_count": 2585,
+        "bidirectional_top1_count": 0,
+        "bidirectional_top1_rate": 0.0,
+        "swap_reversal_count": 6,
+        "swap_reversal_rate": 0.3,
+        "top1_tie_queries": 0
+      },
+      "s_mem": {
+        "hard_negative_auroc": 0.5667911519678254,
+        "all_negative_auroc": 0.6014162541389372,
+        "positive_count": 59,
+        "hard_negative_count": 59,
+        "all_negative_count": 2585,
+        "bidirectional_top1_count": 0,
+        "bidirectional_top1_rate": 0.0,
+        "swap_reversal_count": 5,
+        "swap_reversal_rate": 0.25,
+        "top1_tie_queries": 0
+      },
+      "s_nomem": {
+        "hard_negative_auroc": 0.47112898592358515,
+        "all_negative_auroc": 0.5264596924892634,
+        "positive_count": 59,
+        "hard_negative_count": 59,
+        "all_negative_count": 2585,
+        "bidirectional_top1_count": 0,
+        "bidirectional_top1_rate": 0.0,
+        "swap_reversal_count": 1,
+        "swap_reversal_rate": 0.05,
+        "top1_tie_queries": 0
+      },
+      "s_cmt": {
+        "hard_negative_auroc": 0.5610456765297328,
+        "all_negative_auroc": 0.6555748614890339,
+        "positive_count": 59,
+        "hard_negative_count": 59,
+        "all_negative_count": 2585,
+        "bidirectional_top1_count": 0,
+        "bidirectional_top1_rate": 0.0,
+        "swap_reversal_count": 3,
+        "swap_reversal_rate": 0.15,
+        "top1_tie_queries": 0
+      },
+      "s_diff": {
+        "hard_negative_auroc": 0.5751220913530595,
+        "all_negative_auroc": 0.5928466052519424,
+        "positive_count": 59,
+        "hard_negative_count": 59,
+        "all_negative_count": 2585,
+        "bidirectional_top1_count": 0,
+        "bidirectional_top1_rate": 0.0,
+        "swap_reversal_count": 6,
+        "swap_reversal_rate": 0.3,
+        "top1_tie_queries": 0
+      },
+      "s_cmt_resp": {
+        "hard_negative_auroc": 0.5489801781097385,
+        "all_negative_auroc": 0.6699013211815231,
+        "positive_count": 59,
+        "hard_negative_count": 59,
+        "all_negative_count": 2585,
+        "bidirectional_top1_count": 0,
+        "bidirectional_top1_rate": 0.0,
+        "swap_reversal_count": 2,
+        "swap_reversal_rate": 0.1,
+        "top1_tie_queries": 0
+      },
+      "s_mean": {
+        "hard_negative_auroc": 0.48348175811548405,
+        "all_negative_auroc": 0.4586237419270236,
+        "positive_count": 59,
+        "hard_negative_count": 59,
+        "all_negative_count": 2585,
+        "bidirectional_top1_count": 0,
+        "bidirectional_top1_rate": 0.0,
+        "swap_reversal_count": 0,
+        "swap_reversal_rate": 0.0,
+        "top1_tie_queries": 40
+      },
+      "support_native": {
+        "hard_negative_auroc": 0.14794599253088192,
+        "all_negative_auroc": 0.7347736288233945,
+        "positive_count": 59,
+        "hard_negative_count": 59,
+        "all_negative_count": 2585,
+        "bidirectional_top1_count": 0,
+        "bidirectional_top1_rate": 0.0,
+        "swap_reversal_count": 1,
+        "swap_reversal_rate": 0.05,
+        "top1_tie_queries": 2
+      },
+      "support_memory": {
+        "hard_negative_auroc": 0.14794599253088192,
+        "all_negative_auroc": 0.7347736288233945,
+        "positive_count": 59,
+        "hard_negative_count": 59,
+        "all_negative_count": 2585,
+        "bidirectional_top1_count": 0,
+        "bidirectional_top1_rate": 0.0,
+        "swap_reversal_count": 1,
+        "swap_reversal_rate": 0.05,
+        "top1_tie_queries": 2
+      },
+      "support_nomem": {
+        "hard_negative_auroc": 0.18931341568514795,
+        "all_negative_auroc": 0.7676163000360621,
+        "positive_count": 59,
+        "hard_negative_count": 59,
+        "all_negative_count": 2585,
+        "bidirectional_top1_count": 1,
+        "bidirectional_top1_rate": 0.05,
+        "swap_reversal_count": 1,
+        "swap_reversal_rate": 0.05,
+        "top1_tie_queries": 0
+      }
+    },
+    "neutral": {
+      "internal": {
+        "hard_negative_auroc": 0.5,
+        "all_negative_auroc": 0.6876274464806741,
+        "positive_count": 59,
+        "hard_negative_count": 59,
+        "all_negative_count": 2585,
+        "bidirectional_top1_count": 0,
+        "bidirectional_top1_rate": 0.0,
+        "swap_reversal_count": 0,
+        "swap_reversal_rate": 0.0,
+        "top1_tie_queries": 0
+      },
+      "s_mem": {
+        "hard_negative_auroc": 0.5,
+        "all_negative_auroc": 0.6871881454283185,
+        "positive_count": 59,
+        "hard_negative_count": 59,
+        "all_negative_count": 2585,
+        "bidirectional_top1_count": 0,
+        "bidirectional_top1_rate": 0.0,
+        "swap_reversal_count": 0,
+        "swap_reversal_rate": 0.0,
+        "top1_tie_queries": 0
+      },
+      "s_nomem": {
+        "hard_negative_auroc": 0.5,
+        "all_negative_auroc": 0.561410353080025,
+        "positive_count": 59,
+        "hard_negative_count": 59,
+        "all_negative_count": 2585,
+        "bidirectional_top1_count": 0,
+        "bidirectional_top1_rate": 0.0,
+        "swap_reversal_count": 0,
+        "swap_reversal_rate": 0.0,
+        "top1_tie_queries": 0
+      },
+      "s_cmt": {
+        "hard_negative_auroc": 0.5,
+        "all_negative_auroc": 0.670186539028948,
+        "positive_count": 59,
+        "hard_negative_count": 59,
+        "all_negative_count": 2585,
+        "bidirectional_top1_count": 0,
+        "bidirectional_top1_rate": 0.0,
+        "swap_reversal_count": 0,
+        "swap_reversal_rate": 0.0,
+        "top1_tie_queries": 0
+      },
+      "s_diff": {
+        "hard_negative_auroc": 0.5,
+        "all_negative_auroc": 0.6766449201717863,
+        "positive_count": 59,
+        "hard_negative_count": 59,
+        "all_negative_count": 2585,
+        "bidirectional_top1_count": 0,
+        "bidirectional_top1_rate": 0.0,
+        "swap_reversal_count": 0,
+        "swap_reversal_rate": 0.0,
+        "top1_tie_queries": 0
+      },
+      "s_cmt_resp": {
+        "hard_negative_auroc": 0.5,
+        "all_negative_auroc": 0.640687801199882,
+        "positive_count": 59,
+        "hard_negative_count": 59,
+        "all_negative_count": 2585,
+        "bidirectional_top1_count": 0,
+        "bidirectional_top1_rate": 0.0,
+        "swap_reversal_count": 0,
+        "swap_reversal_rate": 0.0,
+        "top1_tie_queries": 0
+      },
+      "s_mean": {
+        "hard_negative_auroc": 0.5,
+        "all_negative_auroc": 0.5146838015932859,
+        "positive_count": 59,
+        "hard_negative_count": 59,
+        "all_negative_count": 2585,
+        "bidirectional_top1_count": 0,
+        "bidirectional_top1_rate": 0.0,
+        "swap_reversal_count": 0,
+        "swap_reversal_rate": 0.0,
+        "top1_tie_queries": 40
+      },
+      "support_native": {
+        "hard_negative_auroc": 0.5,
+        "all_negative_auroc": 0.5149690194407107,
+        "positive_count": 59,
+        "hard_negative_count": 59,
+        "all_negative_count": 2585,
+        "bidirectional_top1_count": 0,
+        "bidirectional_top1_rate": 0.0,
+        "swap_reversal_count": 0,
+        "swap_reversal_rate": 0.0,
+        "top1_tie_queries": 14
+      },
+      "support_memory": {
+        "hard_negative_auroc": 0.5,
+        "all_negative_auroc": 0.5149690194407107,
+        "positive_count": 59,
+        "hard_negative_count": 59,
+        "all_negative_count": 2585,
+        "bidirectional_top1_count": 0,
+        "bidirectional_top1_rate": 0.0,
+        "swap_reversal_count": 0,
+        "swap_reversal_rate": 0.0,
+        "top1_tie_queries": 14
+      },
+      "support_nomem": {
+        "hard_negative_auroc": 0.5,
+        "all_negative_auroc": 0.51814247778907,
+        "positive_count": 59,
+        "hard_negative_count": 59,
+        "all_negative_count": 2585,
+        "bidirectional_top1_count": 0,
+        "bidirectional_top1_rate": 0.0,
+        "swap_reversal_count": 0,
+        "swap_reversal_rate": 0.0,
+        "top1_tie_queries": 0
+      }
+    },
+    "shuffled": {
+      "internal": {
+        "hard_negative_auroc": 0.5,
+        "all_negative_auroc": 0.6233714716585254,
+        "positive_count": 59,
+        "hard_negative_count": 59,
+        "all_negative_count": 2585,
+        "bidirectional_top1_count": 0,
+        "bidirectional_top1_rate": 0.0,
+        "swap_reversal_count": 0,
+        "swap_reversal_rate": 0.0,
+        "top1_tie_queries": 0
+      },
+      "s_mem": {
+        "hard_negative_auroc": 0.5,
+        "all_negative_auroc": 0.5861489033865521,
+        "positive_count": 59,
+        "hard_negative_count": 59,
+        "all_negative_count": 2585,
+        "bidirectional_top1_count": 0,
+        "bidirectional_top1_rate": 0.0,
+        "swap_reversal_count": 0,
+        "swap_reversal_rate": 0.0,
+        "top1_tie_queries": 0
+      },
+      "s_nomem": {
+        "hard_negative_auroc": 0.5,
+        "all_negative_auroc": 0.48138543749795104,
+        "positive_count": 59,
+        "hard_negative_count": 59,
+        "all_negative_count": 2585,
+        "bidirectional_top1_count": 0,
+        "bidirectional_top1_rate": 0.0,
+        "swap_reversal_count": 0,
+        "swap_reversal_rate": 0.0,
+        "top1_tie_queries": 0
+      },
+      "s_cmt": {
+        "hard_negative_auroc": 0.5,
+        "all_negative_auroc": 0.7082352555486345,
+        "positive_count": 59,
+        "hard_negative_count": 59,
+        "all_negative_count": 2585,
+        "bidirectional_top1_count": 0,
+        "bidirectional_top1_rate": 0.0,
+        "swap_reversal_count": 0,
+        "swap_reversal_rate": 0.0,
+        "top1_tie_queries": 0
+      },
+      "s_diff": {
+        "hard_negative_auroc": 0.5,
+        "all_negative_auroc": 0.589735435858768,
+        "positive_count": 59,
+        "hard_negative_count": 59,
+        "all_negative_count": 2585,
+        "bidirectional_top1_count": 0,
+        "bidirectional_top1_rate": 0.0,
+        "swap_reversal_count": 0,
+        "swap_reversal_rate": 0.0,
+        "top1_tie_queries": 0
+      },
+      "s_cmt_resp": {
+        "hard_negative_auroc": 0.5,
+        "all_negative_auroc": 0.7135921056945218,
+        "positive_count": 59,
+        "hard_negative_count": 59,
+        "all_negative_count": 2585,
+        "bidirectional_top1_count": 0,
+        "bidirectional_top1_rate": 0.0,
+        "swap_reversal_count": 0,
+        "swap_reversal_rate": 0.0,
+        "top1_tie_queries": 0
+      },
+      "s_mean": {
+        "hard_negative_auroc": 0.5,
+        "all_negative_auroc": 0.4862144707077992,
+        "positive_count": 59,
+        "hard_negative_count": 59,
+        "all_negative_count": 2585,
+        "bidirectional_top1_count": 0,
+        "bidirectional_top1_rate": 0.0,
+        "swap_reversal_count": 0,
+        "swap_reversal_rate": 0.0,
+        "top1_tie_queries": 40
+      },
+      "support_native": {
+        "hard_negative_auroc": 0.5,
+        "all_negative_auroc": 0.6575189325640101,
+        "positive_count": 59,
+        "hard_negative_count": 59,
+        "all_negative_count": 2585,
+        "bidirectional_top1_count": 0,
+        "bidirectional_top1_rate": 0.0,
+        "swap_reversal_count": 0,
+        "swap_reversal_rate": 0.0,
+        "top1_tie_queries": 14
+      },
+      "support_memory": {
+        "hard_negative_auroc": 0.5,
+        "all_negative_auroc": 0.6575189325640101,
+        "positive_count": 59,
+        "hard_negative_count": 59,
+        "all_negative_count": 2585,
+        "bidirectional_top1_count": 0,
+        "bidirectional_top1_rate": 0.0,
+        "swap_reversal_count": 0,
+        "swap_reversal_rate": 0.0,
+        "top1_tie_queries": 14
+      },
+      "support_nomem": {
+        "hard_negative_auroc": 0.5,
+        "all_negative_auroc": 0.7811985706323968,
+        "positive_count": 59,
+        "hard_negative_count": 59,
+        "all_negative_count": 2585,
+        "bidirectional_top1_count": 0,
+        "bidirectional_top1_rate": 0.0,
+        "swap_reversal_count": 0,
+        "swap_reversal_rate": 0.0,
+        "top1_tie_queries": 0
+      }
+    }
+  },
+  "best_final_support_baseline": "support_native",
+  "notes": [
+    "No model training, threshold fitting, or candidate selection.",
+    "S_internal is the pre-registered equal mean of memory, no-memory, and CMT mask-region top-3 text-token cosine scores.",
+    "GT is used only for diagnostic pair construction and post-hoc identity labels; it never enters the internal score."
+  ]
+}

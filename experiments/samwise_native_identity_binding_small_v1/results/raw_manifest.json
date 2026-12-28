@@ -1,0 +1,706 @@
+{
+  "files": [
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0007_alternate.npz",
+      "name": "task0007_alternate.npz",
+      "kind": "full/raw",
+      "bytes": 210962582,
+      "sha256": "1bb42355cd2e447bfd8f0fa3b51727cfcfbf72e9090aaff533df1f79863af962"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0007_neutral.npz",
+      "name": "task0007_neutral.npz",
+      "kind": "full/raw",
+      "bytes": 210908807,
+      "sha256": "c67d79316d566edfb70660ef23b76b55e2513e70384fe32e41bf877ed50eedda"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0007_primary.npz",
+      "name": "task0007_primary.npz",
+      "kind": "full/raw",
+      "bytes": 210962582,
+      "sha256": "8f68ca0609bab1993ccb6b4972b2a230021533f07716f8af9321b755ccd751d5"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0007_shuffled.npz",
+      "name": "task0007_shuffled.npz",
+      "kind": "full/raw",
+      "bytes": 210937487,
+      "sha256": "cc75b229dfe91ebf860b8384eca63021be594218bf480c81af85454b0c6bf79e"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0051_alternate.npz",
+      "name": "task0051_alternate.npz",
+      "kind": "full/raw",
+      "bytes": 210915977,
+      "sha256": "10c0fe9e0d7214ee13daa3f9690929aa1407fd460e2ad3e2c4d4929a26862826"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0051_neutral.npz",
+      "name": "task0051_neutral.npz",
+      "kind": "full/raw",
+      "bytes": 210908807,
+      "sha256": "4cbb9b187d65976a1b19dbcac1a29d8bf2a2c19a90f62aeef12c729e30346e62"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0051_primary.npz",
+      "name": "task0051_primary.npz",
+      "kind": "full/raw",
+      "bytes": 210915977,
+      "sha256": "43c5f44ec73baff71b9b19249041f9a72eff3455278220029074c4e466956c67"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0051_shuffled.npz",
+      "name": "task0051_shuffled.npz",
+      "kind": "full/raw",
+      "bytes": 210919562,
+      "sha256": "1d09153d30fe94bf5566ffea0cc3d1a3132e7c4fc361dedbab5a6bf933fd2257"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0095_alternate.npz",
+      "name": "task0095_alternate.npz",
+      "kind": "full/raw",
+      "bytes": 210923227,
+      "sha256": "a31c672175abbd63a3fab6e5976f0b249a08cb3e6db2309abc82d03c28d6422f"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0095_neutral.npz",
+      "name": "task0095_neutral.npz",
+      "kind": "full/raw",
+      "bytes": 210908887,
+      "sha256": "cbb82a65f6710e0f3adfa73b72f94ae17860125386367a8ad03bb1fa5f25e848"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0095_primary.npz",
+      "name": "task0095_primary.npz",
+      "kind": "full/raw",
+      "bytes": 210919642,
+      "sha256": "bb443f9becd3fc812aeb23e82357b759ae289b1756f11892541a421f48d3d4ad"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0095_shuffled.npz",
+      "name": "task0095_shuffled.npz",
+      "kind": "full/raw",
+      "bytes": 210923227,
+      "sha256": "321913a47ea5772458c7add4cd4f9df024d1f9d0e3a7c9374f2114f686bfc407"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0108_alternate.npz",
+      "name": "task0108_alternate.npz",
+      "kind": "full/raw",
+      "bytes": 210933982,
+      "sha256": "c86782c8e31ae4a70feb0775559ebb7edbbc713b584c91c1c02f2ee56bb649a9"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0108_neutral.npz",
+      "name": "task0108_neutral.npz",
+      "kind": "full/raw",
+      "bytes": 210908887,
+      "sha256": "0351d3c2b8c559338204ebd976f4733829b32c3df6456b745cc2fb3125498e31"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0108_primary.npz",
+      "name": "task0108_primary.npz",
+      "kind": "full/raw",
+      "bytes": 210937567,
+      "sha256": "785f2151d6ecb3931f73a3826bb5680d989e1a03a1972f29e2bf87afe56a7bbc"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0108_shuffled.npz",
+      "name": "task0108_shuffled.npz",
+      "kind": "full/raw",
+      "bytes": 210919642,
+      "sha256": "6f228a9fbd86a2f3085c0e4e1ca45a317af4822e6be41556d8198e1c17c34d3c"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0125_alternate.npz",
+      "name": "task0125_alternate.npz",
+      "kind": "full/raw",
+      "bytes": 210919642,
+      "sha256": "96b83b64a1b9a16fef736c6a27409b2fafee88388bd7a803e012c3a1c5c1556b"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0125_neutral.npz",
+      "name": "task0125_neutral.npz",
+      "kind": "full/raw",
+      "bytes": 210908887,
+      "sha256": "930033a53c5d1eac926b3a9fb560c814abc3b4c0a97ca1a74462438954b533f7"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0125_primary.npz",
+      "name": "task0125_primary.npz",
+      "kind": "full/raw",
+      "bytes": 210916057,
+      "sha256": "4d4b7db131234f601d8a20012a895bcc8a3868138e6179713c320cb06ad6536b"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0125_shuffled.npz",
+      "name": "task0125_shuffled.npz",
+      "kind": "full/raw",
+      "bytes": 210937567,
+      "sha256": "4d24d4e2df8e8d510abda42fee016cc59ce085be6563a387482c401a649e4001"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0165_alternate.npz",
+      "name": "task0165_alternate.npz",
+      "kind": "full/raw",
+      "bytes": 210937487,
+      "sha256": "82106117dad84fc1e673ffe5199b5e0eb9dc28af3ddb327814889ac101fc47cd"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0165_neutral.npz",
+      "name": "task0165_neutral.npz",
+      "kind": "full/raw",
+      "bytes": 210908807,
+      "sha256": "826438fac1f1e4b3c9bc73575328587d83fccdf694c98e52e82ac3ec6f74c562"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0165_primary.npz",
+      "name": "task0165_primary.npz",
+      "kind": "full/raw",
+      "bytes": 210919562,
+      "sha256": "83ce70eb731df904d3dc0379cadc0ea9d9d226af5bb36a345e7f63fc598b590a"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0165_shuffled.npz",
+      "name": "task0165_shuffled.npz",
+      "kind": "full/raw",
+      "bytes": 210915977,
+      "sha256": "560274ec8f93a01bc9e283b1187569e6cf080bb1bfeb3e0d73191011ce8b9924"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0212_alternate.npz",
+      "name": "task0212_alternate.npz",
+      "kind": "full/raw",
+      "bytes": 210930397,
+      "sha256": "6212303b3c331eb0bc1b0ce6392be5589608d9938614ceca6c562daba8ceb9dd"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0212_neutral.npz",
+      "name": "task0212_neutral.npz",
+      "kind": "full/raw",
+      "bytes": 210908887,
+      "sha256": "e54210fbe435354c1c6d369706cdb9c7d2e1248124a8995976b579f2cf32e9ee"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0212_primary.npz",
+      "name": "task0212_primary.npz",
+      "kind": "full/raw",
+      "bytes": 210937567,
+      "sha256": "4644dd3cbc98ff99a00c55631b1a3220b96db7dae1093b9506e1263754b86219"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0212_shuffled.npz",
+      "name": "task0212_shuffled.npz",
+      "kind": "full/raw",
+      "bytes": 210962662,
+      "sha256": "1f500fd35899042bb30e0481a4f1b21008c0529469e14e57248ee93b31261e84"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0247_alternate.npz",
+      "name": "task0247_alternate.npz",
+      "kind": "full/raw",
+      "bytes": 210930397,
+      "sha256": "b20afe6037ff2b0b705ed4ea463eb11ba7f69dac817a80225f9885698aa30ef3"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0247_neutral.npz",
+      "name": "task0247_neutral.npz",
+      "kind": "full/raw",
+      "bytes": 210908887,
+      "sha256": "4f0756c0b5aa0a73d1883466472aac42154894bff196be0dd23f65ed3ffba6b0"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0247_primary.npz",
+      "name": "task0247_primary.npz",
+      "kind": "full/raw",
+      "bytes": 210923227,
+      "sha256": "3643faea9cebce383cb20c7a279710909a098288c58c3dd3a8201cc0a9a3ed6d"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0247_shuffled.npz",
+      "name": "task0247_shuffled.npz",
+      "kind": "full/raw",
+      "bytes": 210951907,
+      "sha256": "3de15df52895b8736dbac40b3b1908f45e22509fe8d166856866a97a7ff67a3c"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0255_alternate.npz",
+      "name": "task0255_alternate.npz",
+      "kind": "full/raw",
+      "bytes": 210933982,
+      "sha256": "305c0d151fcf73dfde9a34aa07f76792eea1b9c9b4efa06f2271ee4ab20682d8"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0255_neutral.npz",
+      "name": "task0255_neutral.npz",
+      "kind": "full/raw",
+      "bytes": 210908887,
+      "sha256": "03380cbd928bb4094516ee304969cdd6a0316f308046695506b45071cc75c513"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0255_primary.npz",
+      "name": "task0255_primary.npz",
+      "kind": "full/raw",
+      "bytes": 210944737,
+      "sha256": "ddc5876f13e8ecf5ec2e64fcb9601f1fa857bafa8331ce354245472159274683"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0255_shuffled.npz",
+      "name": "task0255_shuffled.npz",
+      "kind": "full/raw",
+      "bytes": 210937567,
+      "sha256": "ac51db61fa94ba30ee507dd48d2e64a890a12dd8fd12f729937ec65a5bbf9f0a"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0270_alternate.npz",
+      "name": "task0270_alternate.npz",
+      "kind": "full/raw",
+      "bytes": 210919642,
+      "sha256": "cb062901ad3fbc1980b60edfc0667b44814713b35039ad58435cba569867704f"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0270_neutral.npz",
+      "name": "task0270_neutral.npz",
+      "kind": "full/raw",
+      "bytes": 210908887,
+      "sha256": "a1bde78315689cd333b0d92a934f055eb57b0a0b82d05001f267820d5d6e8821"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0270_primary.npz",
+      "name": "task0270_primary.npz",
+      "kind": "full/raw",
+      "bytes": 210916057,
+      "sha256": "00d96e3e44dfbdbfd38c5c81ceab5005531cf74bcf914bc161253588ca2e2af4"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0270_shuffled.npz",
+      "name": "task0270_shuffled.npz",
+      "kind": "full/raw",
+      "bytes": 210916057,
+      "sha256": "b3beef4b944ab87442ed36863749a69380165f012b8699fcc51cc1bb61842420"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0292_alternate.npz",
+      "name": "task0292_alternate.npz",
+      "kind": "full/raw",
+      "bytes": 210980507,
+      "sha256": "7d20dabc8bb5686f0d5d2aa77750e9eeaa26e960202c2e9e8b8fe6d901f54bb8"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0292_neutral.npz",
+      "name": "task0292_neutral.npz",
+      "kind": "full/raw",
+      "bytes": 210908807,
+      "sha256": "fdd31f6e3168f5872becb75d7a065004d9dff256f09faafa3f6dff619cb7e406"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0292_primary.npz",
+      "name": "task0292_primary.npz",
+      "kind": "full/raw",
+      "bytes": 210991262,
+      "sha256": "f03be862677e427b6500e991d024d9b4f28827469a2b30d769e126f6ccf5a95e"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0292_shuffled.npz",
+      "name": "task0292_shuffled.npz",
+      "kind": "full/raw",
+      "bytes": 210944657,
+      "sha256": "9bd64fc79cabc4230fa4db6ad35b81b4669764a31d4f5d656f48ea0fdcb9497f"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0327_alternate.npz",
+      "name": "task0327_alternate.npz",
+      "kind": "full/raw",
+      "bytes": 210919642,
+      "sha256": "fe19a3c83506fa9f9f46d21d68f046a4b1e8bd6754e5a27eee832ad980c4cbd8"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0327_neutral.npz",
+      "name": "task0327_neutral.npz",
+      "kind": "full/raw",
+      "bytes": 210908887,
+      "sha256": "292d9dab9b68ed7d8c55b394127f1f8ff520665553f18032be170ecf02887e3b"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0327_primary.npz",
+      "name": "task0327_primary.npz",
+      "kind": "full/raw",
+      "bytes": 210923227,
+      "sha256": "6adaa717f81b5e3ab4b5a9722ec68ca49250e7d9f6b0d2d0fe2e7fb2ff249ac0"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0327_shuffled.npz",
+      "name": "task0327_shuffled.npz",
+      "kind": "full/raw",
+      "bytes": 210959077,
+      "sha256": "ca208f7cc4e5b7c5edd4a267a04dfd25db6e6421930190dd5bc0d79272f2067d"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0355_alternate.npz",
+      "name": "task0355_alternate.npz",
+      "kind": "full/raw",
+      "bytes": 210944657,
+      "sha256": "a720472657ed38cf91aa3a552364f7a68ffaa3b19678767bac5c4bcc07b7f7e7"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0355_neutral.npz",
+      "name": "task0355_neutral.npz",
+      "kind": "full/raw",
+      "bytes": 210908807,
+      "sha256": "3d79694bc60e1d867081502184494ff06e7c429a888d519960ffb492ac08494f"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0355_primary.npz",
+      "name": "task0355_primary.npz",
+      "kind": "full/raw",
+      "bytes": 210923147,
+      "sha256": "647aeee8e026ab0114f91877719c0607b6db22d2528b89be39168d1f3d293cd5"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0355_shuffled.npz",
+      "name": "task0355_shuffled.npz",
+      "kind": "full/raw",
+      "bytes": 210923147,
+      "sha256": "02cc455b190198436d5c1250e755fadf566818fd62bb44e0caf08d122e4c0b13"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0386_alternate.npz",
+      "name": "task0386_alternate.npz",
+      "kind": "full/raw",
+      "bytes": 210955492,
+      "sha256": "fe0723e337d447106278c30272b7f6a1987676fd9478b260eb711c0b18887789"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0386_neutral.npz",
+      "name": "task0386_neutral.npz",
+      "kind": "full/raw",
+      "bytes": 210908887,
+      "sha256": "255dc15ae31b0c92318cf1ec22b0b15911e563d84b7b44f68903135d55790920"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0386_primary.npz",
+      "name": "task0386_primary.npz",
+      "kind": "full/raw",
+      "bytes": 210959077,
+      "sha256": "f41fb820373be5e49f0cad10a88f094c2be9639b1fffe9e08dac4b351996007d"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0386_shuffled.npz",
+      "name": "task0386_shuffled.npz",
+      "kind": "full/raw",
+      "bytes": 210991342,
+      "sha256": "0263ed695992a8199740e143a4257edf7ef624825f9053d82801a23930e275f5"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0402_alternate.npz",
+      "name": "task0402_alternate.npz",
+      "kind": "full/raw",
+      "bytes": 210926812,
+      "sha256": "3fa5bba600df61926cb01f03899c1890e66ff9c9bdd54d2363d79a7c3ebb3e9b"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0402_neutral.npz",
+      "name": "task0402_neutral.npz",
+      "kind": "full/raw",
+      "bytes": 210908887,
+      "sha256": "71bc0aa9be7699e45b9f14518b62b8bf8b96e605292bde0e1666f1ac2fc378fa"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0402_primary.npz",
+      "name": "task0402_primary.npz",
+      "kind": "full/raw",
+      "bytes": 210919642,
+      "sha256": "789190fbee92051e42b49850b6c3308045d33ab4a02a179a360531e17a0585b0"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0402_shuffled.npz",
+      "name": "task0402_shuffled.npz",
+      "kind": "full/raw",
+      "bytes": 210923227,
+      "sha256": "5f5beda4de3ada15d2a6c41222e4686440e31b1794b262a18aae62e301feb140"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0412_alternate.npz",
+      "name": "task0412_alternate.npz",
+      "kind": "full/raw",
+      "bytes": 210941152,
+      "sha256": "142dd934146197519ae0d0677d603d09904b5c425be59052903755a00771f981"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0412_neutral.npz",
+      "name": "task0412_neutral.npz",
+      "kind": "full/raw",
+      "bytes": 210908887,
+      "sha256": "c2f9f99e53cc2320065d08e7840399468c352c31f8b00ab7ced13249dfce9966"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0412_primary.npz",
+      "name": "task0412_primary.npz",
+      "kind": "full/raw",
+      "bytes": 210937567,
+      "sha256": "f2703aa6067b7511d5ccd0c866820c61797fca94edbfcfd20acb26ac5b4c4ada"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0412_shuffled.npz",
+      "name": "task0412_shuffled.npz",
+      "kind": "full/raw",
+      "bytes": 210916057,
+      "sha256": "a572bc1bd2e62dcf6a4d050ade4491200c1dc4ea47d02c126575493df0e27f14"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0425_alternate.npz",
+      "name": "task0425_alternate.npz",
+      "kind": "full/raw",
+      "bytes": 210933982,
+      "sha256": "c60d87cd33cec2dc91c83375a3a23769421523cab1575e49865cbca4542b5ef0"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0425_neutral.npz",
+      "name": "task0425_neutral.npz",
+      "kind": "full/raw",
+      "bytes": 210908887,
+      "sha256": "0d9e1b8b864ea878540da048798d77e743da24f3114642978c3b52c78e440333"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0425_primary.npz",
+      "name": "task0425_primary.npz",
+      "kind": "full/raw",
+      "bytes": 210951907,
+      "sha256": "5f02b11415689ed22aad73f69cd56c1d83d51c68a3eadfcb8ca59c8b6ccfe1c4"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0425_shuffled.npz",
+      "name": "task0425_shuffled.npz",
+      "kind": "full/raw",
+      "bytes": 210930397,
+      "sha256": "ef6995997b37e119fea878d6f60f2dbcb12a332af2f1b508c11dedb85d7e72c3"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0438_alternate.npz",
+      "name": "task0438_alternate.npz",
+      "kind": "full/raw",
+      "bytes": 210923227,
+      "sha256": "7998c10fdee046a38e5f4e4abda950cef6e16b80035de815005aea685237d720"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0438_neutral.npz",
+      "name": "task0438_neutral.npz",
+      "kind": "full/raw",
+      "bytes": 210908887,
+      "sha256": "380e92e2a942216cd46ec4c992c9c8bdde8bc26e41e6b13ff3bedd23d8dbd604"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0438_primary.npz",
+      "name": "task0438_primary.npz",
+      "kind": "full/raw",
+      "bytes": 210923227,
+      "sha256": "bec71abdbd024ac182882e9306c2bc5997d52fe3c16cad41707bf1899b21ddb8"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0438_shuffled.npz",
+      "name": "task0438_shuffled.npz",
+      "kind": "full/raw",
+      "bytes": 210941152,
+      "sha256": "72d001bf3424771bd56a22d7e0351bcf9450958a1c032c297df50a32066f7594"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0454_alternate.npz",
+      "name": "task0454_alternate.npz",
+      "kind": "full/raw",
+      "bytes": 210941152,
+      "sha256": "aeb29f303580e6c2434569f9a2a8861c1b234204baba5087d8eb7736e6944bba"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0454_neutral.npz",
+      "name": "task0454_neutral.npz",
+      "kind": "full/raw",
+      "bytes": 210908887,
+      "sha256": "4d71b06de220eeaabf24607c5339c70c1995d39ecf8c8059a8ce8b1a06438a5a"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0454_primary.npz",
+      "name": "task0454_primary.npz",
+      "kind": "full/raw",
+      "bytes": 210941152,
+      "sha256": "6a7a33a6819990330c957b71f825270927a629fe33e8bf2f5e2fc1ede79b4272"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0454_shuffled.npz",
+      "name": "task0454_shuffled.npz",
+      "kind": "full/raw",
+      "bytes": 210923227,
+      "sha256": "5e2748cc773e65da6e6f9b9d978407d84b52296e7cc5378e12e065d53aac6ddc"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0493_alternate.npz",
+      "name": "task0493_alternate.npz",
+      "kind": "full/raw",
+      "bytes": 210948322,
+      "sha256": "dd5434bae7b1273085abcbb70b926fbdda738bd877a16f37500bb8b1c8f3f5a5"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0493_neutral.npz",
+      "name": "task0493_neutral.npz",
+      "kind": "full/raw",
+      "bytes": 210908887,
+      "sha256": "2e6ee5e994cc755df503e2f3e0680ca5a405c58a84baa10b77f33202dd6f53a2"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0493_primary.npz",
+      "name": "task0493_primary.npz",
+      "kind": "full/raw",
+      "bytes": 210930397,
+      "sha256": "ceb520bde7ef8468114482e65d3d3e1f3854afa9bfe7b88791b0a00328560061"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/raw/task0493_shuffled.npz",
+      "name": "task0493_shuffled.npz",
+      "kind": "full/raw",
+      "bytes": 210919642,
+      "sha256": "4ab5191e6d387bacf6f911b64077dd5dee90685322b2ca111e10007935e12510"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/candidates/task0007_clip1.npz",
+      "name": "task0007_clip1.npz",
+      "kind": "full/candidates",
+      "bytes": 5973976,
+      "sha256": "e14186a0a3c7f1f95fbefd2f5bf599bf779170e1e8eb84845ab1af949e2c33a2"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/candidates/task0051_clip1.npz",
+      "name": "task0051_clip1.npz",
+      "kind": "full/candidates",
+      "bytes": 4278048,
+      "sha256": "dbd4c964629d798dc5796e134c8a690d5e127af827615e0f7784b5b5795ffa99"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/candidates/task0095_clip4.npz",
+      "name": "task0095_clip4.npz",
+      "kind": "full/candidates",
+      "bytes": 5900240,
+      "sha256": "0a118213fcbc08a29ae824097c460fefb941e77380916f8ae3fda76c201bdbbd"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/candidates/task0108_clip7.npz",
+      "name": "task0108_clip7.npz",
+      "kind": "full/candidates",
+      "bytes": 4941672,
+      "sha256": "3dee7271cd6583df9a6f3f7a26fb3a9c29ad25b5d8a31f475bda2f07a3723365"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/candidates/task0125_clip5.npz",
+      "name": "task0125_clip5.npz",
+      "kind": "full/candidates",
+      "bytes": 5826504,
+      "sha256": "41eef479fbdfc34b4d9e1204428059c0430408c18f8980efd9c97d054dd965da"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/candidates/task0165_clip1.npz",
+      "name": "task0165_clip1.npz",
+      "kind": "full/candidates",
+      "bytes": 4351784,
+      "sha256": "17ad767a522422a0075b4830823376c3a3679663b93cb4f036b88dc2e40dbb4a"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/candidates/task0212_clip4.npz",
+      "name": "task0212_clip4.npz",
+      "kind": "full/candidates",
+      "bytes": 5457824,
+      "sha256": "8be3f157d7364ebf9deb0d2a4fa43389984c4e48e5ed61738013278d08a61e0b"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/candidates/task0247_clip5.npz",
+      "name": "task0247_clip5.npz",
+      "kind": "full/candidates",
+      "bytes": 4794200,
+      "sha256": "7b01b03ce5fa2337ebfe17e038f4f51b848727a41a6e1ec2fac397200b9fba83"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/candidates/task0255_clip3.npz",
+      "name": "task0255_clip3.npz",
+      "kind": "full/candidates",
+      "bytes": 5900240,
+      "sha256": "bc45e1727162e8b0e8bfc7ec0c3e619c79c801998d4ff98cf1beeba6ad721ce5"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/candidates/task0270_clip4.npz",
+      "name": "task0270_clip4.npz",
+      "kind": "full/candidates",
+      "bytes": 5089144,
+      "sha256": "0ea74ba301d63ca3f08521e603efe1cd8af9f9ea6088b3b43d71c765b25acb8b"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/candidates/task0292_clip1.npz",
+      "name": "task0292_clip1.npz",
+      "kind": "full/candidates",
+      "bytes": 5531560,
+      "sha256": "e105eae66927f479ce65a583ca43a3e76ddc40e72a9f79eb476a0f970450e004"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/candidates/task0327_clip10.npz",
+      "name": "task0327_clip10.npz",
+      "kind": "full/candidates",
+      "bytes": 4204312,
+      "sha256": "9dd5b1ff23548dfd8cad78652ba04d555a019a299b31ae4e7c0ecbdf02778b4b"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/candidates/task0355_clip1.npz",
+      "name": "task0355_clip1.npz",
+      "kind": "full/candidates",
+      "bytes": 5162880,
+      "sha256": "98fd50f19c74728a4dd97a61ee2fbec6abd09f942bb2026a5916e796805134d6"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/candidates/task0386_clip3.npz",
+      "name": "task0386_clip3.npz",
+      "kind": "full/candidates",
+      "bytes": 5089144,
+      "sha256": "dc460b4fff23ba32c4c2ac5b8634d5db88798411207bb33fe3cab82e60957c78"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/candidates/task0402_clip3.npz",
+      "name": "task0402_clip3.npz",
+      "kind": "full/candidates",
+      "bytes": 3835632,
+      "sha256": "8210c2ad3eed33768d596c64c080f0f0b4a84b1db43d1b005fcd242c91123797"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/candidates/task0412_clip10.npz",
+      "name": "task0412_clip10.npz",
+      "kind": "full/candidates",
+      "bytes": 4720464,
+      "sha256": "bb7f30ea458dbf38bf9af8fa741bbf5e3720af6ed363abf2864aa44513441bb6"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/candidates/task0425_clip8.npz",
+      "name": "task0425_clip8.npz",
+      "kind": "full/candidates",
+      "bytes": 5679032,
+      "sha256": "b00f9b9c695814d2ef7b81b5cef06dfbad7c6deb09d8be32e9405393098c2653"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/candidates/task0438_clip2.npz",
+      "name": "task0438_clip2.npz",
+      "kind": "full/candidates",
+      "bytes": 3614424,
+      "sha256": "102e1eb936c9f6afeb4f83864ec4282c68c24109c72cae2413b354f0ccbe4171"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/candidates/task0454_clip2.npz",
+      "name": "task0454_clip2.npz",
+      "kind": "full/candidates",
+      "bytes": 5826504,
+      "sha256": "7b3dc2e40c48363b4dabcda57f584b66f8dfd6d61f67a28d62fa8312ee0fb397"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/candidates/task0493_clip2.npz",
+      "name": "task0493_clip2.npz",
+      "kind": "full/candidates",
+      "bytes": 4941672,
+      "sha256": "af5fb7ce05427042a2c77d697d3e405cae69f88d23a465b1ed6c9c06b8b228e4"
+    }
+  ],
+  "count": 100,
+  "total_bytes": 16975406016
+}

@@ -1,0 +1,668 @@
+{
+  "protocol": {
+    "name": "build_manifest_v1",
+    "split": "MeViS train529 only",
+    "causal_scope": "full causal history to fixed target clip end; K8",
+    "selection": "video-disjoint from fixed100, natural32, their excluded tasks, and conflict17; deterministic alternate and SHA256 rank; GT used only to construct clean identity-discrimination pairs",
+    "seed": 2027,
+    "per_fold": 4,
+    "min_candidate_iou": 0.6,
+    "max_candidate_overlap": 0.1,
+    "min_co_present": 4,
+    "min_candidate_present_frac": 0.75,
+    "excluded_videos": 184,
+    "excluded_tasks": 184
+  },
+  "eligible_tasks_before_scan": 202,
+  "qualifying_pairs_before_quota": 118,
+  "selected_pairs": 20,
+  "selected_by_fold": {
+    "0": 4,
+    "1": 4,
+    "2": 4,
+    "3": 4,
+    "4": 4
+  },
+  "pairs": [
+    {
+      "pair_id": "0:2208afc4d14a:4:11",
+      "task": 386,
+      "fold": 0,
+      "video": "2208afc4d14a",
+      "primary": {
+        "exp_id": "4",
+        "anno_id": 6685,
+        "expression": "The large goose positioned as the fourth in the flying formation of the group."
+      },
+      "alternate": {
+        "exp_id": "11",
+        "anno_id": 6686,
+        "expression": "The third goose in the lineup of the soaring flock of geese."
+      },
+      "clip": {
+        "clip": 3,
+        "start": 24,
+        "end": 32,
+        "co_present_frames": 8,
+        "candidate_a_object_id": 32,
+        "candidate_b_object_id": 71,
+        "candidate_a_iou_target_a": 0.7710280373831776,
+        "candidate_b_iou_target_b": 0.9295774647887324,
+        "candidate_ab_overlap": 0.001639344262295082,
+        "candidate_a_present_co_present": 8,
+        "candidate_b_present_co_present": 8,
+        "quality_sum": 1.70060550217191,
+        "num_candidates_clip": 67
+      },
+      "qualifying_clips": 3
+    },
+    {
+      "pair_id": "0:621c92b3274f:5:3",
+      "task": 212,
+      "fold": 0,
+      "video": "621c92b3274f",
+      "primary": {
+        "exp_id": "5",
+        "anno_id": 4710,
+        "expression": "old man watching then shake hands with the lady"
+      },
+      "alternate": {
+        "exp_id": "3",
+        "anno_id": 4709,
+        "expression": "a girl is congratulating the lady"
+      },
+      "clip": {
+        "clip": 4,
+        "start": 32,
+        "end": 40,
+        "co_present_frames": 4,
+        "candidate_a_object_id": 147,
+        "candidate_b_object_id": 121,
+        "candidate_a_iou_target_a": 0.7753981328940143,
+        "candidate_b_iou_target_b": 0.6761408083441982,
+        "candidate_ab_overlap": 0.0,
+        "candidate_a_present_co_present": 4,
+        "candidate_b_present_co_present": 3,
+        "quality_sum": 1.4515389412382125,
+        "num_candidates_clip": 72
+      },
+      "qualifying_clips": 1
+    },
+    {
+      "pair_id": "0:649e82285384:2:1",
+      "task": 402,
+      "fold": 0,
+      "video": "649e82285384",
+      "primary": {
+        "exp_id": "2",
+        "anno_id": 4759,
+        "expression": "rabbit jump around"
+      },
+      "alternate": {
+        "exp_id": "1",
+        "anno_id": 4760,
+        "expression": "a squirrel is attacking a rabbit"
+      },
+      "clip": {
+        "clip": 3,
+        "start": 24,
+        "end": 32,
+        "co_present_frames": 8,
+        "candidate_a_object_id": 109,
+        "candidate_b_object_id": 3,
+        "candidate_a_iou_target_a": 0.8880546075085324,
+        "candidate_b_iou_target_b": 0.8972691807542262,
+        "candidate_ab_overlap": 0.0,
+        "candidate_a_present_co_present": 8,
+        "candidate_b_present_co_present": 8,
+        "quality_sum": 1.7853237882627586,
+        "num_candidates_clip": 50
+      },
+      "qualifying_clips": 4
+    },
+    {
+      "pair_id": "0:a788862e036d:1:3",
+      "task": 425,
+      "fold": 0,
+      "video": "a788862e036d",
+      "primary": {
+        "exp_id": "1",
+        "anno_id": 6401,
+        "expression": "man playing with his waist frantically bobbing his head up and down"
+      },
+      "alternate": {
+        "exp_id": "3",
+        "anno_id": 6400,
+        "expression": "human sitting on the far left-side"
+      },
+      "clip": {
+        "clip": 8,
+        "start": 64,
+        "end": 72,
+        "co_present_frames": 8,
+        "candidate_a_object_id": 6,
+        "candidate_b_object_id": 184,
+        "candidate_a_iou_target_a": 0.8995925597874225,
+        "candidate_b_iou_target_b": 0.9213569776407093,
+        "candidate_ab_overlap": 0.0,
+        "candidate_a_present_co_present": 8,
+        "candidate_b_present_co_present": 8,
+        "quality_sum": 1.820949537428132,
+        "num_candidates_clip": 75
+      },
+      "qualifying_clips": 8
+    },
+    {
+      "pair_id": "1:26ae45abf9ca:25:11",
+      "task": 125,
+      "fold": 1,
+      "video": "26ae45abf9ca",
+      "primary": {
+        "exp_id": "25",
+        "anno_id": 1447,
+        "expression": "staying goat"
+      },
+      "alternate": {
+        "exp_id": "11",
+        "anno_id": 1445,
+        "expression": "dog sitting on ground"
+      },
+      "clip": {
+        "clip": 5,
+        "start": 40,
+        "end": 48,
+        "co_present_frames": 8,
+        "candidate_a_object_id": 187,
+        "candidate_b_object_id": 114,
+        "candidate_a_iou_target_a": 0.8767123287671232,
+        "candidate_b_iou_target_b": 0.8483733539891557,
+        "candidate_ab_overlap": 0.0,
+        "candidate_a_present_co_present": 8,
+        "candidate_b_present_co_present": 8,
+        "quality_sum": 1.725085682756279,
+        "num_candidates_clip": 77
+      },
+      "qualifying_clips": 1
+    },
+    {
+      "pair_id": "1:715a98e14041:6:2",
+      "task": 51,
+      "fold": 1,
+      "video": "715a98e14041",
+      "primary": {
+        "exp_id": "6",
+        "anno_id": 270,
+        "expression": "girl stretching leg"
+      },
+      "alternate": {
+        "exp_id": "2",
+        "anno_id": 268,
+        "expression": "dog running ahead"
+      },
+      "clip": {
+        "clip": 1,
+        "start": 8,
+        "end": 16,
+        "co_present_frames": 8,
+        "candidate_a_object_id": 72,
+        "candidate_b_object_id": 28,
+        "candidate_a_iou_target_a": 0.8725314183123878,
+        "candidate_b_iou_target_b": 0.6,
+        "candidate_ab_overlap": 0.0,
+        "candidate_a_present_co_present": 8,
+        "candidate_b_present_co_present": 7,
+        "quality_sum": 1.4725314183123879,
+        "num_candidates_clip": 56
+      },
+      "qualifying_clips": 1
+    },
+    {
+      "pair_id": "1:dc2769244965:16:17",
+      "task": 454,
+      "fold": 1,
+      "video": "dc2769244965",
+      "primary": {
+        "exp_id": "16",
+        "anno_id": 1146,
+        "expression": "The fish that always faces in the left direction."
+      },
+      "alternate": {
+        "exp_id": "17",
+        "anno_id": 1147,
+        "expression": "The fish that stays still in the right corner."
+      },
+      "clip": {
+        "clip": 2,
+        "start": 16,
+        "end": 24,
+        "co_present_frames": 8,
+        "candidate_a_object_id": 104,
+        "candidate_b_object_id": 22,
+        "candidate_a_iou_target_a": 0.7064841697774091,
+        "candidate_b_iou_target_b": 0.8136752136752137,
+        "candidate_ab_overlap": 0.0,
+        "candidate_a_present_co_present": 7,
+        "candidate_b_present_co_present": 8,
+        "quality_sum": 1.5201593834526228,
+        "num_candidates_clip": 77
+      },
+      "qualifying_clips": 2
+    },
+    {
+      "pair_id": "1:ebb6a659f21c:11:1",
+      "task": 292,
+      "fold": 1,
+      "video": "ebb6a659f21c",
+      "primary": {
+        "exp_id": "11",
+        "anno_id": 6679,
+        "expression": "The tiger that runs from a distant point and reaches the side of the water pool, on the right-hand side."
+      },
+      "alternate": {
+        "exp_id": "1",
+        "anno_id": 6678,
+        "expression": "The tiger initially positioned at the extreme right, then turns and heads in the direction away from the pond."
+      },
+      "clip": {
+        "clip": 1,
+        "start": 8,
+        "end": 16,
+        "co_present_frames": 8,
+        "candidate_a_object_id": 32,
+        "candidate_b_object_id": 45,
+        "candidate_a_iou_target_a": 0.9284660766961652,
+        "candidate_b_iou_target_b": 0.956964892412231,
+        "candidate_ab_overlap": 0.0,
+        "candidate_a_present_co_present": 8,
+        "candidate_b_present_co_present": 8,
+        "quality_sum": 1.8854309691083961,
+        "num_candidates_clip": 73
+      },
+      "qualifying_clips": 8
+    },
+    {
+      "pair_id": "2:14e59755ab1a:7:6",
+      "task": 7,
+      "fold": 2,
+      "video": "14e59755ab1a",
+      "primary": {
+        "exp_id": "7",
+        "anno_id": 2929,
+        "expression": "The left one of two vehicles waiting for a herd of elephants to cross the road"
+      },
+      "alternate": {
+        "exp_id": "6",
+        "anno_id": 2928,
+        "expression": "The right one of two vehicles waiting for a herd of elephants to cross the road"
+      },
+      "clip": {
+        "clip": 1,
+        "start": 8,
+        "end": 16,
+        "co_present_frames": 8,
+        "candidate_a_object_id": 59,
+        "candidate_b_object_id": 61,
+        "candidate_a_iou_target_a": 0.9213973799126638,
+        "candidate_b_iou_target_b": 0.8820960698689956,
+        "candidate_ab_overlap": 0.0,
+        "candidate_a_present_co_present": 8,
+        "candidate_b_present_co_present": 8,
+        "quality_sum": 1.8034934497816595,
+        "num_candidates_clip": 79
+      },
+      "qualifying_clips": 2
+    },
+    {
+      "pair_id": "2:7f53e3a57d4c:12:3",
+      "task": 355,
+      "fold": 2,
+      "video": "7f53e3a57d4c",
+      "primary": {
+        "exp_id": "12",
+        "anno_id": 2690,
+        "expression": "The initial leaping cat."
+      },
+      "alternate": {
+        "exp_id": "3",
+        "anno_id": 2691,
+        "expression": "white cat walk in circles, then play with cat teaser"
+      },
+      "clip": {
+        "clip": 1,
+        "start": 8,
+        "end": 16,
+        "co_present_frames": 8,
+        "candidate_a_object_id": 1,
+        "candidate_b_object_id": 52,
+        "candidate_a_iou_target_a": 0.9384203480589023,
+        "candidate_b_iou_target_b": 0.9466666666666667,
+        "candidate_ab_overlap": 0.0,
+        "candidate_a_present_co_present": 8,
+        "candidate_b_present_co_present": 8,
+        "quality_sum": 1.885087014725569,
+        "num_candidates_clip": 68
+      },
+      "qualifying_clips": 5
+    },
+    {
+      "pair_id": "2:ac61a7f9af77:4:8",
+      "task": 493,
+      "fold": 2,
+      "video": "ac61a7f9af77",
+      "primary": {
+        "exp_id": "4",
+        "anno_id": 4722,
+        "expression": "standing then sit down into the tyre"
+      },
+      "alternate": {
+        "exp_id": "8",
+        "anno_id": 4721,
+        "expression": "push down the tyre then move towards us and hold another tyre"
+      },
+      "clip": {
+        "clip": 2,
+        "start": 16,
+        "end": 24,
+        "co_present_frames": 7,
+        "candidate_a_object_id": 16,
+        "candidate_b_object_id": 4,
+        "candidate_a_iou_target_a": 0.978721392093815,
+        "candidate_b_iou_target_b": 0.9722190724571947,
+        "candidate_ab_overlap": 0.0,
+        "candidate_a_present_co_present": 7,
+        "candidate_b_present_co_present": 7,
+        "quality_sum": 1.9509404645510098,
+        "num_candidates_clip": 65
+      },
+      "qualifying_clips": 2
+    },
+    {
+      "pair_id": "2:daa882aa3dbd:1:22",
+      "task": 412,
+      "fold": 2,
+      "video": "daa882aa3dbd",
+      "primary": {
+        "exp_id": "1",
+        "anno_id": 2996,
+        "expression": "panda on the roof fall down then fight"
+      },
+      "alternate": {
+        "exp_id": "22",
+        "anno_id": 2997,
+        "expression": "battling then step down from high to low"
+      },
+      "clip": {
+        "clip": 10,
+        "start": 80,
+        "end": 88,
+        "co_present_frames": 8,
+        "candidate_a_object_id": 267,
+        "candidate_b_object_id": 328,
+        "candidate_a_iou_target_a": 0.929318068690891,
+        "candidate_b_iou_target_b": 0.8992346938775511,
+        "candidate_ab_overlap": 0.0,
+        "candidate_a_present_co_present": 8,
+        "candidate_b_present_co_present": 8,
+        "quality_sum": 1.828552762568442,
+        "num_candidates_clip": 62
+      },
+      "qualifying_clips": 8
+    },
+    {
+      "pair_id": "3:7704edca2eed:1:4",
+      "task": 95,
+      "fold": 3,
+      "video": "7704edca2eed",
+      "primary": {
+        "exp_id": "1",
+        "anno_id": 883,
+        "expression": "white dog running ahead"
+      },
+      "alternate": {
+        "exp_id": "4",
+        "anno_id": 884,
+        "expression": "black sheep chasing white sheep"
+      },
+      "clip": {
+        "clip": 4,
+        "start": 32,
+        "end": 40,
+        "co_present_frames": 8,
+        "candidate_a_object_id": 153,
+        "candidate_b_object_id": 12,
+        "candidate_a_iou_target_a": 0.8864027538726333,
+        "candidate_b_iou_target_b": 0.9631849315068494,
+        "candidate_ab_overlap": 0.0010976948408342481,
+        "candidate_a_present_co_present": 8,
+        "candidate_b_present_co_present": 8,
+        "quality_sum": 1.8495876853794826,
+        "num_candidates_clip": 78
+      },
+      "qualifying_clips": 5
+    },
+    {
+      "pair_id": "3:ad38e811dc70:1:0",
+      "task": 327,
+      "fold": 3,
+      "video": "ad38e811dc70",
+      "primary": {
+        "exp_id": "1",
+        "anno_id": 5578,
+        "expression": "person who operates the instrument"
+      },
+      "alternate": {
+        "exp_id": "0",
+        "anno_id": 5577,
+        "expression": "white cloth with instrument"
+      },
+      "clip": {
+        "clip": 10,
+        "start": 80,
+        "end": 88,
+        "co_present_frames": 8,
+        "candidate_a_object_id": 1,
+        "candidate_b_object_id": 33,
+        "candidate_a_iou_target_a": 0.9727435897435898,
+        "candidate_b_iou_target_b": 0.8699858423784804,
+        "candidate_ab_overlap": 0.0,
+        "candidate_a_present_co_present": 8,
+        "candidate_b_present_co_present": 8,
+        "quality_sum": 1.8427294321220702,
+        "num_candidates_clip": 55
+      },
+      "qualifying_clips": 9
+    },
+    {
+      "pair_id": "3:bb2ce7f72805:17:10",
+      "task": 255,
+      "fold": 3,
+      "video": "bb2ce7f72805",
+      "primary": {
+        "exp_id": "17",
+        "anno_id": 3965,
+        "expression": "guy staying in the left-side frolicking guitar"
+      },
+      "alternate": {
+        "exp_id": "10",
+        "anno_id": 3961,
+        "expression": "a man carrying his ears and a guitar"
+      },
+      "clip": {
+        "clip": 3,
+        "start": 24,
+        "end": 32,
+        "co_present_frames": 8,
+        "candidate_a_object_id": 110,
+        "candidate_b_object_id": 18,
+        "candidate_a_iou_target_a": 0.8449438202247191,
+        "candidate_b_iou_target_b": 0.8833333333333333,
+        "candidate_ab_overlap": 0.0,
+        "candidate_a_present_co_present": 8,
+        "candidate_b_present_co_present": 8,
+        "quality_sum": 1.7282771535580523,
+        "num_candidates_clip": 78
+      },
+      "qualifying_clips": 2
+    },
+    {
+      "pair_id": "3:ca61dc9343e9:1:5",
+      "task": 108,
+      "fold": 3,
+      "video": "ca61dc9343e9",
+      "primary": {
+        "exp_id": "1",
+        "anno_id": 6687,
+        "expression": "That black car situated alongside the green vehicle."
+      },
+      "alternate": {
+        "exp_id": "5",
+        "anno_id": 6688,
+        "expression": "The car heading to the left side."
+      },
+      "clip": {
+        "clip": 7,
+        "start": 56,
+        "end": 64,
+        "co_present_frames": 8,
+        "candidate_a_object_id": 155,
+        "candidate_b_object_id": 27,
+        "candidate_a_iou_target_a": 0.8710280373831776,
+        "candidate_b_iou_target_b": 0.9817750777893021,
+        "candidate_ab_overlap": 0.0,
+        "candidate_a_present_co_present": 7,
+        "candidate_b_present_co_present": 8,
+        "quality_sum": 1.8528031151724798,
+        "num_candidates_clip": 65
+      },
+      "qualifying_clips": 6
+    },
+    {
+      "pair_id": "4:15be15225f57:7:15",
+      "task": 247,
+      "fold": 4,
+      "video": "15be15225f57",
+      "primary": {
+        "exp_id": "7",
+        "anno_id": 2701,
+        "expression": "dog sits on the ground"
+      },
+      "alternate": {
+        "exp_id": "15",
+        "anno_id": 2699,
+        "expression": "dog jumps up and plays with human"
+      },
+      "clip": {
+        "clip": 5,
+        "start": 40,
+        "end": 48,
+        "co_present_frames": 8,
+        "candidate_a_object_id": 148,
+        "candidate_b_object_id": 160,
+        "candidate_a_iou_target_a": 0.8833880107366537,
+        "candidate_b_iou_target_b": 0.9399736561500345,
+        "candidate_ab_overlap": 0.0,
+        "candidate_a_present_co_present": 8,
+        "candidate_b_present_co_present": 8,
+        "quality_sum": 1.8233616668866883,
+        "num_candidates_clip": 63
+      },
+      "qualifying_clips": 2
+    },
+    {
+      "pair_id": "4:540068688f95:16:18",
+      "task": 165,
+      "fold": 4,
+      "video": "540068688f95",
+      "primary": {
+        "exp_id": "16",
+        "anno_id": 2738,
+        "expression": "walking back and forth"
+      },
+      "alternate": {
+        "exp_id": "18",
+        "anno_id": 2739,
+        "expression": "The motorcycle remains stationary in its parking spot."
+      },
+      "clip": {
+        "clip": 1,
+        "start": 8,
+        "end": 16,
+        "co_present_frames": 8,
+        "candidate_a_object_id": 51,
+        "candidate_b_object_id": 33,
+        "candidate_a_iou_target_a": 0.7335869025963287,
+        "candidate_b_iou_target_b": 0.8790718210361067,
+        "candidate_ab_overlap": 0.0,
+        "candidate_a_present_co_present": 6,
+        "candidate_b_present_co_present": 8,
+        "quality_sum": 1.6126587236324355,
+        "num_candidates_clip": 57
+      },
+      "qualifying_clips": 1
+    },
+    {
+      "pair_id": "4:7d1eeb926135:1:7",
+      "task": 270,
+      "fold": 4,
+      "video": "7d1eeb926135",
+      "primary": {
+        "exp_id": "1",
+        "anno_id": 5444,
+        "expression": "moving green ball"
+      },
+      "alternate": {
+        "exp_id": "7",
+        "anno_id": 5445,
+        "expression": "shifting yellow ball"
+      },
+      "clip": {
+        "clip": 4,
+        "start": 32,
+        "end": 40,
+        "co_present_frames": 8,
+        "candidate_a_object_id": 57,
+        "candidate_b_object_id": 82,
+        "candidate_a_iou_target_a": 0.896,
+        "candidate_b_iou_target_b": 0.9220338983050848,
+        "candidate_ab_overlap": 0.0,
+        "candidate_a_present_co_present": 8,
+        "candidate_b_present_co_present": 8,
+        "quality_sum": 1.8180338983050848,
+        "num_candidates_clip": 67
+      },
+      "qualifying_clips": 7
+    },
+    {
+      "pair_id": "4:96be5c7a35ee:0:1",
+      "task": 438,
+      "fold": 4,
+      "video": "96be5c7a35ee",
+      "primary": {
+        "exp_id": "0",
+        "anno_id": 4696,
+        "expression": "kindle being switched on"
+      },
+      "alternate": {
+        "exp_id": "1",
+        "anno_id": 4697,
+        "expression": "hands switching on kindle"
+      },
+      "clip": {
+        "clip": 2,
+        "start": 16,
+        "end": 24,
+        "co_present_frames": 8,
+        "candidate_a_object_id": 29,
+        "candidate_b_object_id": 46,
+        "candidate_a_iou_target_a": 0.9865973018252359,
+        "candidate_b_iou_target_b": 0.9788884101680311,
+        "candidate_ab_overlap": 0.0,
+        "candidate_a_present_co_present": 8,
+        "candidate_b_present_co_present": 8,
+        "quality_sum": 1.965485711993267,
+        "num_candidates_clip": 47
+      },
+      "qualifying_clips": 3
+    }
+  ]
+}

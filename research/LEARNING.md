@@ -202,3 +202,16 @@ to test a light identity head on the no-memory internal features and
 measure natural five-fold deployment plus risk slices before claiming
 generalization.
 
+## 2026-12-28: feature alignment is not implied by shared tensor width
+
+Both SAMWISE decoder pixel features and projected prompt embeddings are
+256-d at the finest CMT stage, but their mask-region cosine has no
+identity-ordering signal on a fixed unseen-video sample: hard-negative
+AUROC `0.466`, swap reversal `2/20`, bidirectional top-1 `0/20`.
+Meanwhile final mask support on the same candidates reaches AUROC
+`0.852`, showing the candidate/label construction and harness are
+working. Matching dimensionality is not semantic alignment; direct
+pooled cosine cannot substitute for the learned attention/decoder
+interaction or identity supervision. Keep the frozen gate and close
+this pooling implementation instead of scanning cosine variants.
+

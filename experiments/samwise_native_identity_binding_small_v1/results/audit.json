@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "manifest_sha256": "d0f10a14907dcf5ef23d135e1998a4dcd73488879744620cf04bed1463c6cd60",
+  "expected_manifest_sha256": "d0f10a14907dcf5ef23d135e1998a4dcd73488879744620cf04bed1463c6cd60",
+  "actual_manifest_file_sha256": "d0f10a14907dcf5ef23d135e1998a4dcd73488879744620cf04bed1463c6cd60",
+  "manifest_hash_match": true,
+  "pair_count": 20,
+  "unique_videos": 20,
+  "fold_counts": {
+    "0": 4,
+    "1": 4,
+    "2": 4,
+    "3": 4,
+    "4": 4
+  },
+  "prohibited_video_overlap": [],
+  "parity_role_runs": 80,
+  "parity_all_pass": true,
+  "real_query_count": 40,
+  "real_positive_scores": 59,
+  "real_hard_negative_scores": 59,
+  "recomputed_hard_negative_auroc": 0.4659580580293019,
+  "reported_hard_negative_auroc": 0.4659580580293019,
+  "recomputed_bidirectional_top1_count": 0,
+  "reported_bidirectional_top1_count": 0,
+  "recomputed_swap_reversal_count": 2,
+  "reported_swap_reversal_count": 2,
+  "numeric_consistency": true,
+  "all_scores_finite": true,
+  "gate_pass_reported": false,
+  "scope": "Deterministic self-audit, not an independent agent review. Checks split exclusions, parity, finite values, and recomputes the primary small-sample metrics from perframe.jsonl."
+}

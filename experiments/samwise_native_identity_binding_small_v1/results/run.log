@@ -1,0 +1,140 @@
+===== shard0.log =====
+/mnt/data0/qiaomai/Documents/envs/samwise/lib/python3.10/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/mnt/data0/qiaomai/Documents/envs/samwise/lib/python3.10/site-packages/hydra/experimental/initialize.py:43: UserWarning: hydra.experimental.initialize() is no longer experimental. Use hydra.initialize()
+  deprecation_warning(message=message)
+/mnt/data0/qiaomai/Documents/envs/samwise/lib/python3.10/site-packages/hydra/experimental/initialize.py:45: UserWarning: 
+The version_base parameter is not specified.
+Please specify a compatability version level, or None.
+Will assume defaults for version 1.1
+  self.delegate = real_initialize(
+/mnt/data0/qiaomai/Documents/envs/samwise/lib/python3.10/site-packages/hydra/experimental/compose.py:25: UserWarning: hydra.experimental.compose() is no longer experimental. Use hydra.compose()
+  deprecation_warning(message=message)
+/mnt/data0/qiaomai/Documents/envs/samwise/lib/python3.10/site-packages/hydra/core/default_element.py:124: UserWarning: In 'config': Usage of deprecated keyword in package header '# @package _group_'.
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_package_header for more information
+  deprecation_warning(
+/mnt/data0/qiaomai/Documents/code/SAMWISE/fairseq/checkpoint_utils.py:450: UserWarning: 
+'config' is validated against ConfigStore schema with the same name.
+This behavior is deprecated in Hydra 1.1 and will be removed in Hydra 1.2.
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/automatic_schema_matching for migration instructions.
+  state = load_checkpoint_to_cpu(filename, arg_overrides)
+/mnt/data0/qiaomai/Documents/envs/samwise/lib/python3.10/site-packages/hydra/compose.py:56: UserWarning: 
+The strict flag in the compose API is deprecated.
+See https://hydra.cc/docs/1.2/upgrades/0.11_to_1.0/strict_mode_flag_deprecated for more info.
+
+  deprecation_warning(
+/mnt/data0/qiaomai/Documents/envs/samwise/lib/python3.10/site-packages/hydra/experimental/initialize.py:43: UserWarning: hydra.experimental.initialize() is no longer experimental. Use hydra.initialize()
+  deprecation_warning(message=message)
+/mnt/data0/qiaomai/Documents/envs/samwise/lib/python3.10/site-packages/hydra/experimental/initialize.py:45: UserWarning: 
+The version_base parameter is not specified.
+Please specify a compatability version level, or None.
+Will assume defaults for version 1.1
+  self.delegate = real_initialize(
+/mnt/data0/qiaomai/Documents/code/SAMWISE/fairseq/models/roberta/model.py:369: UserWarning: 
+'config' is validated against ConfigStore schema with the same name.
+This behavior is deprecated in Hydra 1.1 and will be removed in Hydra 1.2.
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/automatic_schema_matching for migration instructions.
+  x = hub_utils.from_pretrained(
+[ST_DEBUG] ok st.shape=(768,) dim=1
+[PRIOR_DEBUG] mode='0' text=(1, 768) pix=(1, 256, 64, 64)
+{"pair": "0:2208afc4d14a:4:11", "done": 1, "total": 7, "elapsed_s": 22.86}
+{"pair": "0:a788862e036d:1:3", "done": 2, "total": 7, "elapsed_s": 77.91}
+{"pair": "1:dc2769244965:16:17", "done": 3, "total": 7, "elapsed_s": 94.48}
+{"pair": "2:7f53e3a57d4c:12:3", "done": 4, "total": 7, "elapsed_s": 107.04}
+{"pair": "3:7704edca2eed:1:4", "done": 5, "total": 7, "elapsed_s": 137.61}
+{"pair": "3:ca61dc9343e9:1:5", "done": 6, "total": 7, "elapsed_s": 182.88}
+{"pair": "4:7d1eeb926135:1:7", "done": 7, "total": 7, "elapsed_s": 212.43}
+{"shard": 0, "pairs": 7, "elapsed_s": 212.43, "output": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/extract_shard0.json"}
+===== shard1.log =====
+/mnt/data0/qiaomai/Documents/envs/samwise/lib/python3.10/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/mnt/data0/qiaomai/Documents/envs/samwise/lib/python3.10/site-packages/hydra/experimental/initialize.py:43: UserWarning: hydra.experimental.initialize() is no longer experimental. Use hydra.initialize()
+  deprecation_warning(message=message)
+/mnt/data0/qiaomai/Documents/envs/samwise/lib/python3.10/site-packages/hydra/experimental/initialize.py:45: UserWarning: 
+The version_base parameter is not specified.
+Please specify a compatability version level, or None.
+Will assume defaults for version 1.1
+  self.delegate = real_initialize(
+/mnt/data0/qiaomai/Documents/envs/samwise/lib/python3.10/site-packages/hydra/experimental/compose.py:25: UserWarning: hydra.experimental.compose() is no longer experimental. Use hydra.compose()
+  deprecation_warning(message=message)
+/mnt/data0/qiaomai/Documents/envs/samwise/lib/python3.10/site-packages/hydra/core/default_element.py:124: UserWarning: In 'config': Usage of deprecated keyword in package header '# @package _group_'.
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_package_header for more information
+  deprecation_warning(
+/mnt/data0/qiaomai/Documents/code/SAMWISE/fairseq/checkpoint_utils.py:450: UserWarning: 
+'config' is validated against ConfigStore schema with the same name.
+This behavior is deprecated in Hydra 1.1 and will be removed in Hydra 1.2.
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/automatic_schema_matching for migration instructions.
+  state = load_checkpoint_to_cpu(filename, arg_overrides)
+/mnt/data0/qiaomai/Documents/envs/samwise/lib/python3.10/site-packages/hydra/compose.py:56: UserWarning: 
+The strict flag in the compose API is deprecated.
+See https://hydra.cc/docs/1.2/upgrades/0.11_to_1.0/strict_mode_flag_deprecated for more info.
+
+  deprecation_warning(
+/mnt/data0/qiaomai/Documents/envs/samwise/lib/python3.10/site-packages/hydra/experimental/initialize.py:43: UserWarning: hydra.experimental.initialize() is no longer experimental. Use hydra.initialize()
+  deprecation_warning(message=message)
+/mnt/data0/qiaomai/Documents/envs/samwise/lib/python3.10/site-packages/hydra/experimental/initialize.py:45: UserWarning: 
+The version_base parameter is not specified.
+Please specify a compatability version level, or None.
+Will assume defaults for version 1.1
+  self.delegate = real_initialize(
+/mnt/data0/qiaomai/Documents/code/SAMWISE/fairseq/models/roberta/model.py:369: UserWarning: 
+'config' is validated against ConfigStore schema with the same name.
+This behavior is deprecated in Hydra 1.1 and will be removed in Hydra 1.2.
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/automatic_schema_matching for migration instructions.
+  x = hub_utils.from_pretrained(
+[ST_DEBUG] ok st.shape=(768,) dim=1
+[PRIOR_DEBUG] mode='0' text=(1, 768) pix=(1, 256, 64, 64)
+{"pair": "0:621c92b3274f:5:3", "done": 1, "total": 7, "elapsed_s": 29.43}
+{"pair": "1:26ae45abf9ca:25:11", "done": 2, "total": 7, "elapsed_s": 70.05}
+{"pair": "1:ebb6a659f21c:11:1", "done": 3, "total": 7, "elapsed_s": 82.15}
+{"pair": "2:ac61a7f9af77:4:8", "done": 4, "total": 7, "elapsed_s": 100.37}
+{"pair": "3:ad38e811dc70:1:0", "done": 5, "total": 7, "elapsed_s": 171.91}
+{"pair": "4:15be15225f57:7:15", "done": 6, "total": 7, "elapsed_s": 206.98}
+{"pair": "4:96be5c7a35ee:0:1", "done": 7, "total": 7, "elapsed_s": 224.07}
+{"shard": 1, "pairs": 7, "elapsed_s": 224.07, "output": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/extract_shard1.json"}
+===== shard2.log =====
+/mnt/data0/qiaomai/Documents/envs/samwise/lib/python3.10/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/mnt/data0/qiaomai/Documents/envs/samwise/lib/python3.10/site-packages/hydra/experimental/initialize.py:43: UserWarning: hydra.experimental.initialize() is no longer experimental. Use hydra.initialize()
+  deprecation_warning(message=message)
+/mnt/data0/qiaomai/Documents/envs/samwise/lib/python3.10/site-packages/hydra/experimental/initialize.py:45: UserWarning: 
+The version_base parameter is not specified.
+Please specify a compatability version level, or None.
+Will assume defaults for version 1.1
+  self.delegate = real_initialize(
+/mnt/data0/qiaomai/Documents/envs/samwise/lib/python3.10/site-packages/hydra/experimental/compose.py:25: UserWarning: hydra.experimental.compose() is no longer experimental. Use hydra.compose()
+  deprecation_warning(message=message)
+/mnt/data0/qiaomai/Documents/envs/samwise/lib/python3.10/site-packages/hydra/core/default_element.py:124: UserWarning: In 'config': Usage of deprecated keyword in package header '# @package _group_'.
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_package_header for more information
+  deprecation_warning(
+/mnt/data0/qiaomai/Documents/code/SAMWISE/fairseq/checkpoint_utils.py:450: UserWarning: 
+'config' is validated against ConfigStore schema with the same name.
+This behavior is deprecated in Hydra 1.1 and will be removed in Hydra 1.2.
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/automatic_schema_matching for migration instructions.
+  state = load_checkpoint_to_cpu(filename, arg_overrides)
+/mnt/data0/qiaomai/Documents/envs/samwise/lib/python3.10/site-packages/hydra/compose.py:56: UserWarning: 
+The strict flag in the compose API is deprecated.
+See https://hydra.cc/docs/1.2/upgrades/0.11_to_1.0/strict_mode_flag_deprecated for more info.
+
+  deprecation_warning(
+/mnt/data0/qiaomai/Documents/envs/samwise/lib/python3.10/site-packages/hydra/experimental/initialize.py:43: UserWarning: hydra.experimental.initialize() is no longer experimental. Use hydra.initialize()
+  deprecation_warning(message=message)
+/mnt/data0/qiaomai/Documents/envs/samwise/lib/python3.10/site-packages/hydra/experimental/initialize.py:45: UserWarning: 
+The version_base parameter is not specified.
+Please specify a compatability version level, or None.
+Will assume defaults for version 1.1
+  self.delegate = real_initialize(
+/mnt/data0/qiaomai/Documents/code/SAMWISE/fairseq/models/roberta/model.py:369: UserWarning: 
+'config' is validated against ConfigStore schema with the same name.
+This behavior is deprecated in Hydra 1.1 and will be removed in Hydra 1.2.
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/automatic_schema_matching for migration instructions.
+  x = hub_utils.from_pretrained(
+[ST_DEBUG] ok st.shape=(768,) dim=1
+[PRIOR_DEBUG] mode='0' text=(1, 768) pix=(1, 256, 64, 64)
+{"pair": "0:649e82285384:2:1", "done": 1, "total": 6, "elapsed_s": 24.05}
+{"pair": "1:715a98e14041:6:2", "done": 2, "total": 6, "elapsed_s": 37.42}
+{"pair": "2:14e59755ab1a:7:6", "done": 3, "total": 6, "elapsed_s": 50.39}
+{"pair": "2:daa882aa3dbd:1:22", "done": 4, "total": 6, "elapsed_s": 121.85}
+{"pair": "3:bb2ce7f72805:17:10", "done": 5, "total": 6, "elapsed_s": 144.2}
+{"pair": "4:540068688f95:16:18", "done": 6, "total": 6, "elapsed_s": 156.02}
+{"shard": 2, "pairs": 6, "elapsed_s": 156.02, "output": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_identity_binding_small_v1/full/extract_shard2.json"}
