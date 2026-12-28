@@ -168,3 +168,20 @@ Two measurement lessons were also verified:
    even though an earlier uncorrected report showed misleading large
    positive numbers.
 
+## 2026-12-28: waiting is not evidence if the identity model is blind
+
+The delayed-commit diagnostic tested whether temporal patience could
+turn the frozen CCMF score into a better target selector. It cannot:
+`wait8`, same-branch `roll8`, and same-branch `persist2` all lost
+all529 J&F relative to immediate m0 (`-0.019`, `-0.044`, `-0.096`).
+The timing oracle found only `+0.390` all529 headroom from stopping
+before the first positive action, while `+0.724` came from removing
+negative actions generally.
+
+The decisive statistic is not the oracle: 117 tasks had a good candidate
+already present before the first correct commitment, with median
+recognition lag 15 frames, and 352 tasks never connected a present good
+candidate to a positive action. Waiting keeps P1 low during those
+frames. The missing thing is a causal identity/ranking signal, not more
+time.
+

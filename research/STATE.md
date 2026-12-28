@@ -284,3 +284,32 @@ Updated: 2026-12-28 15:26 CST
   Current safe deployment remains frozen P1; official and external
   confirmation remain unrun.
 
+## 2026-12-28 P1/P2 delayed target commitment diagnostic: negative timing signal
+
+- Read-only diagnostic on the exact old 217,036-row candidate pool,
+  frozen `min(v3,v5)` score, fixed K=8 cache, exact96 labels and train529
+  only. `m0` reproduced R0 `ccmf_only 1.364844875`, `a_only 1.107327854`,
+  and `b_only 0.257517021` exactly. No model fitting, threshold scan,
+  candidate change, or sealed split was used.
+- Fixed causal accumulation did not improve all529: `wait8 -0.018912`,
+  `roll8_same_branch -0.044311`, `persist2_same_branch -0.095693`
+  relative to `m0`. `roll8`/`persist2` had positive high-P1 relative
+  deltas (`+0.0695/+0.1793`) but lost overall and failed the positive
+  all529 bootstrap-lower-bound gate; `persist2` degraded natural32
+  (`-0.2504`).
+- GT-only oracle headroom: stop before first positive m0 action
+  `+0.390179` all529 / `+0.320129` high-P1; remove all negative actions
+  `+0.723999 / +0.540652`. The first oracle is positive but not
+  deployably realized; the larger all-negative oracle is ranking/filter
+  headroom, not timing.
+- 148 tasks had positive m0 actions; 146 first became positive after
+  frame 0 (median frame 18), but 117 already had a good candidate before
+  commit (median recognition lag 15 frames), and 352 had a good
+  candidate never committed. Late-positive prefix P1 J&F was 38.19,
+  prefix oracle gap 1.127/task, and 8.39 good-candidate frames were
+  present before commit. Waiting keeps a weak provisional P1 while the
+  target candidate is already available.
+- Verdict: `ORACLE_HEADROOM_NOT_CAUSALLY_OPERATIONALIZED`. Do not train
+  a delayed accumulator on these features. This is C evidence that
+  target identity/ranking, not waiting time, is the bottleneck.
+

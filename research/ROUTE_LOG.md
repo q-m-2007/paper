@@ -262,3 +262,27 @@
   or reopen threshold/epoch loops. R0 `full +1.827290` remains historical
   source-only evidence because natural32 and high-P1 already failed.
 
+## 2026-12-28 delayed target commitment diagnostic | no causal signal
+
+- Question: could delaying P1→candidate commitment while accumulating
+  K=8 evidence improve target selection without losing high-P1/natural
+  gains? Read-only diagnostic used frozen CCMF scores and exact96
+  train529 only; no training, no new threshold, no sealed splits.
+- Baseline reproduction was exact for R0 `ccmf_only`, `a_only`, `b_only`.
+  Fixed causal policies relative to m0 all529:
+  `wait8 -0.018912`, same-branch `roll8 -0.044311`, same-branch
+  `persist2 -0.095693`; no policy met the positive all529 criterion.
+- Oracle first-positive timing headroom was `+0.390179` all529 and
+  `+0.320129` high-P1, but it is non-deployable; all-negative-action
+  removal headroom was `+0.723999/+0.540652`, which measures ranking
+  filtering rather than waiting.
+- 117 tasks had a good candidate before first positive commit (median
+  recognition lag 15 frames), 352 tasks had a good candidate but never
+  connected to a positive commit, and late-positive prefix P1 J&F was
+  only 38.19. Waiting keeps a weak P1 while useful candidates are already
+  present.
+- Verdict: `ORACLE_HEADROOM_NOT_CAUSALLY_OPERATIONALIZED`. Stop the
+  delayed-accumulator idea for current P1/P2 features; do not add a wait
+  gate. Reopen only with a new identity/ranking signal, not more time or
+  another persistence threshold.
+

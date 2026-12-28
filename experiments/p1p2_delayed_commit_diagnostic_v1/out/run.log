@@ -1,0 +1,932 @@
+{
+  "version": "p1p2_delayed_commit_diagnostic_v1",
+  "hypothesis_id": "p1p2-delayed-commit-v1",
+  "scope": "read-only frozen-score K=8 timing diagnostic on train529; no model fitting or threshold selection",
+  "baseline_reproduction": {
+    "r0_ccmf_only_expected": 1.364844875081019,
+    "m0_all529_reproduced": 1.364844875081019,
+    "r0_a_only_expected": 1.107327853893506,
+    "m0_a_only_reproduced": 1.107327853893506,
+    "r0_b_only_expected": 0.257517021187513,
+    "m0_b_only_reproduced": 0.257517021187513,
+    "task_p1_jf_all529": 61.26771077677067
+  },
+  "slices": {
+    "all529": {
+      "tasks": 529,
+      "p1_jf": 61.26771077677067
+    },
+    "natural32": {
+      "tasks": 32,
+      "p1_jf": 66.87482007821465
+    },
+    "error24": {
+      "tasks": 24,
+      "p1_jf": 12.206309197660572
+    },
+    "high_p1_ge80": {
+      "tasks": 210,
+      "p1_jf": 91.84723365626276
+    }
+  },
+  "policies": {
+    "m0_frozen_immediate": {
+      "all529": {
+        "tasks": 529,
+        "delta_jf": 1.364844875081019,
+        "bootstrap": {
+          "mean": 1.364844875081019,
+          "ci95_low": 0.6983231816143746,
+          "ci95_high": 2.1081499864436952
+        },
+        "positive_tasks": 122,
+        "negative_tasks": 98,
+        "tie_tasks": 309,
+        "worst_task_delta": -27.91766815185547,
+        "action_frames": 2490,
+        "positive_action_frames": 1340,
+        "negative_action_frames": 678,
+        "improvement_vs_m0": {
+          "mean": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "delta_jf": 0.0
+        }
+      },
+      "natural32": {
+        "tasks": 32,
+        "delta_jf": 0.549407815014139,
+        "bootstrap": {
+          "mean": 0.549407815014139,
+          "ci95_low": -0.061234947144931426,
+          "ci95_high": 1.297043589517194
+        },
+        "positive_tasks": 8,
+        "negative_tasks": 5,
+        "tie_tasks": 19,
+        "worst_task_delta": -3.646280288696289,
+        "action_frames": 117,
+        "positive_action_frames": 49,
+        "negative_action_frames": 31,
+        "improvement_vs_m0": {
+          "mean": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "delta_jf": 0.0
+        }
+      },
+      "error24": {
+        "tasks": 24,
+        "delta_jf": 27.846928259509514,
+        "bootstrap": {
+          "mean": 27.846928259509514,
+          "ci95_low": 19.213930975309164,
+          "ci95_high": 37.01629345468153
+        },
+        "positive_tasks": 21,
+        "negative_tasks": 0,
+        "tie_tasks": 3,
+        "worst_task_delta": 0.0,
+        "action_frames": 677,
+        "positive_action_frames": 616,
+        "negative_action_frames": 31,
+        "improvement_vs_m0": {
+          "mean": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "delta_jf": 0.0
+        }
+      },
+      "high_p1_ge80": {
+        "tasks": 210,
+        "delta_jf": -0.4690603638219075,
+        "bootstrap": {
+          "mean": -0.4690603638219075,
+          "ci95_low": -0.8682921796107307,
+          "ci95_high": -0.1568158907162412
+        },
+        "positive_tasks": 19,
+        "negative_tasks": 32,
+        "tie_tasks": 159,
+        "worst_task_delta": -27.91766815185547,
+        "action_frames": 175,
+        "positive_action_frames": 38,
+        "negative_action_frames": 133,
+        "improvement_vs_m0": {
+          "mean": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "delta_jf": 0.0
+        }
+      }
+    },
+    "wait8": {
+      "all529": {
+        "tasks": 529,
+        "delta_jf": 1.3459326613853904,
+        "bootstrap": {
+          "mean": 1.3459326613853904,
+          "ci95_low": 0.6952356088812535,
+          "ci95_high": 2.0967172607119187
+        },
+        "positive_tasks": 117,
+        "negative_tasks": 89,
+        "tie_tasks": 323,
+        "worst_task_delta": -28.550874137878417,
+        "action_frames": 2397,
+        "positive_action_frames": 1307,
+        "negative_action_frames": 650,
+        "improvement_vs_m0": {
+          "mean": -0.018912213695628653,
+          "ci95_low": -0.05863681951662343,
+          "ci95_high": 0.021435857961843077,
+          "delta_jf": -0.018912213695628653
+        }
+      },
+      "natural32": {
+        "tasks": 32,
+        "delta_jf": 0.5074319347336198,
+        "bootstrap": {
+          "mean": 0.5074319347336198,
+          "ci95_low": -0.07227099979894337,
+          "ci95_high": 1.2269101546853114
+        },
+        "positive_tasks": 7,
+        "negative_tasks": 5,
+        "tie_tasks": 20,
+        "worst_task_delta": -3.646280288696289,
+        "action_frames": 112,
+        "positive_action_frames": 46,
+        "negative_action_frames": 30,
+        "improvement_vs_m0": {
+          "mean": -0.04197588028051916,
+          "ci95_low": -0.12532516444340733,
+          "ci95_high": 0.000115124384562168,
+          "delta_jf": -0.04197588028051916
+        }
+      },
+      "error24": {
+        "tasks": 24,
+        "delta_jf": 27.685357779253703,
+        "bootstrap": {
+          "mean": 27.685357779253703,
+          "ci95_low": 19.124375840394876,
+          "ci95_high": 36.81597596353154
+        },
+        "positive_tasks": 21,
+        "negative_tasks": 0,
+        "tie_tasks": 3,
+        "worst_task_delta": 0.0,
+        "action_frames": 670,
+        "positive_action_frames": 611,
+        "negative_action_frames": 31,
+        "improvement_vs_m0": {
+          "mean": -0.16157048025581258,
+          "ci95_low": -0.3626353501490219,
+          "ci95_high": -0.005220205734173788,
+          "delta_jf": -0.16157048025581258
+        }
+      },
+      "high_p1_ge80": {
+        "tasks": 210,
+        "delta_jf": -0.42687368240911144,
+        "bootstrap": {
+          "mean": -0.42687368240911144,
+          "ci95_low": -0.8446366053483343,
+          "ci95_high": -0.10907287789125981
+        },
+        "positive_tasks": 18,
+        "negative_tasks": 26,
+        "tie_tasks": 166,
+        "worst_task_delta": -28.550874137878417,
+        "action_frames": 159,
+        "positive_action_frames": 33,
+        "negative_action_frames": 123,
+        "improvement_vs_m0": {
+          "mean": 0.042186681412796107,
+          "ci95_low": -0.012023403282889778,
+          "ci95_high": 0.12208153933174037,
+          "delta_jf": 0.042186681412796107
+        }
+      }
+    },
+    "roll8_same_branch": {
+      "all529": {
+        "tasks": 529,
+        "delta_jf": 1.3205336410516963,
+        "bootstrap": {
+          "mean": 1.3205336410516963,
+          "ci95_low": 0.6684242840637463,
+          "ci95_high": 2.061836478525169
+        },
+        "positive_tasks": 86,
+        "negative_tasks": 64,
+        "tie_tasks": 379,
+        "worst_task_delta": -28.550874137878417,
+        "action_frames": 1935,
+        "positive_action_frames": 1123,
+        "negative_action_frames": 453,
+        "improvement_vs_m0": {
+          "mean": -0.04431123402932279,
+          "ci95_low": -0.11182670566969702,
+          "ci95_high": 0.024543586504725882,
+          "delta_jf": -0.04431123402932279
+        }
+      },
+      "natural32": {
+        "tasks": 32,
+        "delta_jf": 0.5523956785306197,
+        "bootstrap": {
+          "mean": 0.5523956785306197,
+          "ci95_low": -0.0758135994275411,
+          "ci95_high": 1.308372186716149
+        },
+        "positive_tasks": 5,
+        "negative_tasks": 3,
+        "tie_tasks": 24,
+        "worst_task_delta": -4.418000200059679,
+        "action_frames": 87,
+        "positive_action_frames": 40,
+        "negative_action_frames": 18,
+        "improvement_vs_m0": {
+          "mean": 0.00298786351648071,
+          "ci95_low": -0.07394287538897212,
+          "ci95_high": 0.07448421284048923,
+          "delta_jf": 0.00298786351648071
+        }
+      },
+      "error24": {
+        "tasks": 24,
+        "delta_jf": 26.992919957081767,
+        "bootstrap": {
+          "mean": 26.992919957081767,
+          "ci95_low": 18.068106098600282,
+          "ci95_high": 36.43631563983879
+        },
+        "positive_tasks": 19,
+        "negative_tasks": 0,
+        "tie_tasks": 5,
+        "worst_task_delta": 0.0,
+        "action_frames": 639,
+        "positive_action_frames": 588,
+        "negative_action_frames": 27,
+        "improvement_vs_m0": {
+          "mean": -0.8540083024277498,
+          "ci95_low": -1.487145818355035,
+          "ci95_high": -0.3022016302212366,
+          "delta_jf": -0.8540083024277498
+        }
+      },
+      "high_p1_ge80": {
+        "tasks": 210,
+        "delta_jf": -0.3995632814628752,
+        "bootstrap": {
+          "mean": -0.3995632814628752,
+          "ci95_low": -0.7931233381768621,
+          "ci95_high": -0.09921862199304649
+        },
+        "positive_tasks": 9,
+        "negative_tasks": 18,
+        "tie_tasks": 183,
+        "worst_task_delta": -28.550874137878417,
+        "action_frames": 96,
+        "positive_action_frames": 14,
+        "negative_action_frames": 81,
+        "improvement_vs_m0": {
+          "mean": 0.06949708235903243,
+          "ci95_low": 0.020075958625325907,
+          "ci95_high": 0.1344975836355217,
+          "delta_jf": 0.06949708235903243
+        }
+      }
+    },
+    "persist2_same_branch": {
+      "all529": {
+        "tasks": 529,
+        "delta_jf": 1.269151950508625,
+        "bootstrap": {
+          "mean": 1.269151950508625,
+          "ci95_low": 0.6586478682323118,
+          "ci95_high": 1.9665841494134286
+        },
+        "positive_tasks": 88,
+        "negative_tasks": 55,
+        "tie_tasks": 386,
+        "worst_task_delta": -27.56131782531738,
+        "action_frames": 1786,
+        "positive_action_frames": 1056,
+        "negative_action_frames": 410,
+        "improvement_vs_m0": {
+          "mean": -0.09569292457239403,
+          "ci95_low": -0.21258901341176595,
+          "ci95_high": 0.017953429999784738,
+          "delta_jf": -0.09569292457239403
+        }
+      },
+      "natural32": {
+        "tasks": 32,
+        "delta_jf": 0.2990388475943148,
+        "bootstrap": {
+          "mean": 0.2990388475943148,
+          "ci95_low": -0.04471425566557765,
+          "ci95_high": 0.7987491994255173
+        },
+        "positive_tasks": 4,
+        "negative_tasks": 4,
+        "tie_tasks": 24,
+        "worst_task_delta": -1.403012424045139,
+        "action_frames": 73,
+        "positive_action_frames": 32,
+        "negative_action_frames": 16,
+        "improvement_vs_m0": {
+          "mean": -0.2503689674198242,
+          "ci95_low": -0.6571171299892055,
+          "ci95_high": 0.10183080675877941,
+          "delta_jf": -0.2503689674198242
+        }
+      },
+      "error24": {
+        "tasks": 24,
+        "delta_jf": 25.561288490292593,
+        "bootstrap": {
+          "mean": 25.561288490292593,
+          "ci95_low": 17.236118514042452,
+          "ci95_high": 34.507344812614384
+        },
+        "positive_tasks": 21,
+        "negative_tasks": 0,
+        "tie_tasks": 3,
+        "worst_task_delta": 0.0,
+        "action_frames": 609,
+        "positive_action_frames": 565,
+        "negative_action_frames": 25,
+        "improvement_vs_m0": {
+          "mean": -2.2856397692169206,
+          "ci95_low": -3.47007850079878,
+          "ci95_high": -1.38577506798792,
+          "delta_jf": -2.2856397692169206
+        }
+      },
+      "high_p1_ge80": {
+        "tasks": 210,
+        "delta_jf": -0.28971679574560966,
+        "bootstrap": {
+          "mean": -0.28971679574560966,
+          "ci95_low": -0.6494040132512944,
+          "ci95_high": -0.05413249100087512
+        },
+        "positive_tasks": 8,
+        "negative_tasks": 10,
+        "tie_tasks": 192,
+        "worst_task_delta": -27.56131782531738,
+        "action_frames": 75,
+        "positive_action_frames": 12,
+        "negative_action_frames": 63,
+        "improvement_vs_m0": {
+          "mean": 0.17934356807629792,
+          "ci95_low": 0.0678004269558065,
+          "ci95_high": 0.3099427326899279,
+          "delta_jf": 0.17934356807629792
+        }
+      }
+    },
+    "oracle_first_positive": {
+      "all529": {
+        "tasks": 529,
+        "delta_jf": 1.755024083261865,
+        "bootstrap": {
+          "mean": 1.755024083261865,
+          "ci95_low": 1.1045269761599723,
+          "ci95_high": 2.5015918784661126
+        },
+        "positive_tasks": 129,
+        "negative_tasks": 19,
+        "tie_tasks": 381,
+        "worst_task_delta": -27.91766815185547,
+        "action_frames": 1828,
+        "positive_action_frames": 1340,
+        "negative_action_frames": 316,
+        "improvement_vs_m0": {
+          "mean": 0.39017920818084606,
+          "ci95_low": 0.2691093463897796,
+          "ci95_high": 0.5296572763308891,
+          "delta_jf": 0.39017920818084606
+        }
+      },
+      "natural32": {
+        "tasks": 32,
+        "delta_jf": 0.6131932866723089,
+        "bootstrap": {
+          "mean": 0.6131932866723089,
+          "ci95_low": -0.0024109881857292043,
+          "ci95_high": 1.3465065168412271
+        },
+        "positive_tasks": 9,
+        "negative_tasks": 2,
+        "tie_tasks": 21,
+        "worst_task_delta": -3.646280288696289,
+        "action_frames": 81,
+        "positive_action_frames": 49,
+        "negative_action_frames": 21,
+        "improvement_vs_m0": {
+          "mean": 0.06378547165816996,
+          "ci95_low": 0.0,
+          "ci95_high": 0.15579403984598267,
+          "delta_jf": 0.06378547165816996
+        }
+      },
+      "error24": {
+        "tasks": 24,
+        "delta_jf": 27.955843586090783,
+        "bootstrap": {
+          "mean": 27.955843586090783,
+          "ci95_low": 19.337693758697828,
+          "ci95_high": 37.12191160075442
+        },
+        "positive_tasks": 21,
+        "negative_tasks": 0,
+        "tie_tasks": 3,
+        "worst_task_delta": 0.0,
+        "action_frames": 667,
+        "positive_action_frames": 616,
+        "negative_action_frames": 26,
+        "improvement_vs_m0": {
+          "mean": 0.10891532658127419,
+          "ci95_low": 0.0,
+          "ci95_high": 0.31616404585942903,
+          "delta_jf": 0.10891532658127419
+        }
+      },
+      "high_p1_ge80": {
+        "tasks": 210,
+        "delta_jf": -0.1489318235030688,
+        "bootstrap": {
+          "mean": -0.1489318235030688,
+          "ci95_low": -0.5117443280669173,
+          "ci95_high": 0.08948834541735913
+        },
+        "positive_tasks": 19,
+        "negative_tasks": 3,
+        "tie_tasks": 188,
+        "worst_task_delta": -27.91766815185547,
+        "action_frames": 79,
+        "positive_action_frames": 38,
+        "negative_action_frames": 39,
+        "improvement_vs_m0": {
+          "mean": 0.3201285403188388,
+          "ci95_low": 0.152606759252116,
+          "ci95_high": 0.5138902403473453,
+          "delta_jf": 0.3201285403188388
+        }
+      }
+    },
+    "oracle_first_good_candidate": {
+      "all529": {
+        "tasks": 529,
+        "delta_jf": 1.4245780794448852,
+        "bootstrap": {
+          "mean": 1.4245780794448852,
+          "ci95_low": 0.762242270041918,
+          "ci95_high": 2.1642629880548436
+        },
+        "positive_tasks": 122,
+        "negative_tasks": 89,
+        "tie_tasks": 318,
+        "worst_task_delta": -27.91766815185547,
+        "action_frames": 2348,
+        "positive_action_frames": 1340,
+        "negative_action_frames": 652,
+        "improvement_vs_m0": {
+          "mean": 0.05973320436386614,
+          "ci95_low": 0.021547570665660775,
+          "ci95_high": 0.10835782789352885,
+          "delta_jf": 0.05973320436386614
+        }
+      },
+      "natural32": {
+        "tasks": 32,
+        "delta_jf": 0.549407815014139,
+        "bootstrap": {
+          "mean": 0.549407815014139,
+          "ci95_low": -0.061234947144931426,
+          "ci95_high": 1.297043589517194
+        },
+        "positive_tasks": 8,
+        "negative_tasks": 5,
+        "tie_tasks": 19,
+        "worst_task_delta": -3.646280288696289,
+        "action_frames": 97,
+        "positive_action_frames": 49,
+        "negative_action_frames": 31,
+        "improvement_vs_m0": {
+          "mean": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "delta_jf": 0.0
+        }
+      },
+      "error24": {
+        "tasks": 24,
+        "delta_jf": 27.846928259509514,
+        "bootstrap": {
+          "mean": 27.846928259509514,
+          "ci95_low": 19.213930975309164,
+          "ci95_high": 37.01629345468153
+        },
+        "positive_tasks": 21,
+        "negative_tasks": 0,
+        "tie_tasks": 3,
+        "worst_task_delta": 0.0,
+        "action_frames": 675,
+        "positive_action_frames": 616,
+        "negative_action_frames": 31,
+        "improvement_vs_m0": {
+          "mean": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "delta_jf": 0.0
+        }
+      },
+      "high_p1_ge80": {
+        "tasks": 210,
+        "delta_jf": -0.3925451886633452,
+        "bootstrap": {
+          "mean": -0.3925451886633452,
+          "ci95_low": -0.7957606036581545,
+          "ci95_high": -0.08754120523529343
+        },
+        "positive_tasks": 19,
+        "negative_tasks": 28,
+        "tie_tasks": 163,
+        "worst_task_delta": -27.91766815185547,
+        "action_frames": 167,
+        "positive_action_frames": 38,
+        "negative_action_frames": 125,
+        "improvement_vs_m0": {
+          "mean": 0.07651517515856236,
+          "ci95_low": 0.01186955871369136,
+          "ci95_high": 0.1604163054859442,
+          "delta_jf": 0.07651517515856236
+        }
+      }
+    },
+    "oracle_all_negative_removed": {
+      "all529": {
+        "tasks": 529,
+        "delta_jf": 2.088843525277234,
+        "bootstrap": {
+          "mean": 2.088843525277234,
+          "ci95_low": 1.4528880642251802,
+          "ci95_high": 2.8265075094079055
+        },
+        "positive_tasks": 148,
+        "negative_tasks": 0,
+        "tie_tasks": 381,
+        "worst_task_delta": 0.0,
+        "action_frames": 1340,
+        "positive_action_frames": 1340,
+        "negative_action_frames": 0,
+        "improvement_vs_m0": {
+          "mean": 0.7239986501962146,
+          "ci95_low": 0.5068929172159168,
+          "ci95_high": 0.959598465464613,
+          "delta_jf": 0.7239986501962146
+        }
+      },
+      "natural32": {
+        "tasks": 32,
+        "delta_jf": 0.8411306178030571,
+        "bootstrap": {
+          "mean": 0.8411306178030571,
+          "ci95_low": 0.28401685572398966,
+          "ci95_high": 1.522359098947927
+        },
+        "positive_tasks": 11,
+        "negative_tasks": 0,
+        "tie_tasks": 21,
+        "worst_task_delta": 0.0,
+        "action_frames": 49,
+        "positive_action_frames": 49,
+        "negative_action_frames": 0,
+        "improvement_vs_m0": {
+          "mean": 0.2917228027889181,
+          "ci95_low": 0.04022105020981331,
+          "ci95_high": 0.7126434577180925,
+          "delta_jf": 0.2917228027889181
+        }
+      },
+      "error24": {
+        "tasks": 24,
+        "delta_jf": 29.300768470717685,
+        "bootstrap": {
+          "mean": 29.300768470717685,
+          "ci95_low": 20.543492603092833,
+          "ci95_high": 38.4963325357543
+        },
+        "positive_tasks": 21,
+        "negative_tasks": 0,
+        "tie_tasks": 3,
+        "worst_task_delta": 0.0,
+        "action_frames": 616,
+        "positive_action_frames": 616,
+        "negative_action_frames": 0,
+        "improvement_vs_m0": {
+          "mean": 1.4538402112081723,
+          "ci95_low": 0.27213032998921033,
+          "ci95_high": 3.0053235177870947,
+          "delta_jf": 1.4538402112081723
+        }
+      },
+      "high_p1_ge80": {
+        "tasks": 210,
+        "delta_jf": 0.07159161056046412,
+        "bootstrap": {
+          "mean": 0.07159161056046412,
+          "ci95_low": 0.027568392484965426,
+          "ci95_high": 0.13266906995949498
+        },
+        "positive_tasks": 22,
+        "negative_tasks": 0,
+        "tie_tasks": 188,
+        "worst_task_delta": 0.0,
+        "action_frames": 38,
+        "positive_action_frames": 38,
+        "negative_action_frames": 0,
+        "improvement_vs_m0": {
+          "mean": 0.5406519743823718,
+          "ci95_low": 0.23130171031698857,
+          "ci95_high": 0.9390705379631586,
+          "delta_jf": 0.5406519743823718
+        }
+      }
+    }
+  },
+  "early8_vs_late8": {
+    "early8_task_macro_contribution": 0.018912213695628666,
+    "late8_task_macro_contribution": 1.3459326613853904,
+    "early8_bootstrap": {
+      "mean": 0.018912213695628666,
+      "ci95_low": -0.022045910162090933,
+      "ci95_high": 0.05896807029072615
+    },
+    "late8_bootstrap": {
+      "mean": 1.3459326613853904,
+      "ci95_low": 0.675996406917651,
+      "ci95_high": 2.0897510355292757
+    },
+    "early8_positive_action_frames": 33,
+    "early8_negative_action_frames": 28
+  },
+  "timing_structure": {
+    "all": {
+      "tasks": 529,
+      "tasks_with_action": 242,
+      "tasks_with_positive_action": 148,
+      "tasks_immediate_positive_at_frame0": 2,
+      "tasks_late_positive_after_frame0": 146,
+      "tasks_negative_only_actions": 94,
+      "tasks_no_action": 287,
+      "tasks_any_good_candidate": 500,
+      "tasks_good_candidate_before_commit": 117,
+      "tasks_good_candidate_at_commit": 31,
+      "tasks_good_candidate_never_committed": 352,
+      "action_frames": 2490,
+      "positive_action_frames": 1340,
+      "negative_action_frames": 678,
+      "first_positive_frame_quantiles": {
+        "n": 148,
+        "p10": 6.0,
+        "p25": 10.0,
+        "p50": 18.0,
+        "p75": 29.25,
+        "p90": 51.0
+      },
+      "first_positive_fraction_quantiles": {
+        "n": 148,
+        "p10": 0.11416763528348185,
+        "p25": 0.23076923076923078,
+        "p50": 0.39473684210526316,
+        "p75": 0.6038461538461538,
+        "p90": 0.8100252434186802
+      },
+      "first_good_candidate_frame_quantiles": {
+        "n": 500,
+        "p10": 0.0,
+        "p25": 0.0,
+        "p50": 1.0,
+        "p75": 9.0,
+        "p90": 20.0
+      },
+      "recognition_lag_frame_quantiles": {
+        "n": 117,
+        "p10": 2.0,
+        "p25": 6.0,
+        "p50": 15.0,
+        "p75": 25.0,
+        "p90": 44.80000000000001
+      },
+      "task_macro_early_false_loss_before_commit": 0.04915798299833399,
+      "task_macro_negative_loss_on_no_positive_action_tasks": 0.34102122518251204,
+      "task_macro_all_negative_action_loss": 0.7239986501962146,
+      "late_positive_prefix_oracle_gap_per_task": 1.1273497199224112,
+      "late_positive_prefix_p1_jf": 38.194118136749275,
+      "late_positive_post_prefix_p1_jf": 42.509392654508,
+      "late_positive_prefix_good_candidate_frames_mean": 8.39041095890411
+    },
+    "A": {
+      "tasks": 529,
+      "tasks_with_action": 46,
+      "tasks_with_positive_action": 35,
+      "tasks_immediate_positive_at_frame0": 0,
+      "tasks_late_positive_after_frame0": 35,
+      "tasks_negative_only_actions": 11,
+      "tasks_no_action": 483,
+      "tasks_any_good_candidate": 73,
+      "tasks_good_candidate_before_commit": 18,
+      "tasks_good_candidate_at_commit": 17,
+      "tasks_good_candidate_never_committed": 38,
+      "action_frames": 808,
+      "positive_action_frames": 644,
+      "negative_action_frames": 64,
+      "first_positive_frame_quantiles": {
+        "n": 35,
+        "p10": 7.0,
+        "p25": 13.0,
+        "p50": 20.0,
+        "p75": 37.0,
+        "p90": 51.6
+      },
+      "first_positive_fraction_quantiles": {
+        "n": 35,
+        "p10": 0.16664695446481373,
+        "p25": 0.29606741573033707,
+        "p50": 0.43333333333333335,
+        "p75": 0.5831796075800771,
+        "p90": 0.7753150803998263
+      },
+      "first_good_candidate_frame_quantiles": {
+        "n": 73,
+        "p10": 7.0,
+        "p25": 13.0,
+        "p50": 23.0,
+        "p75": 33.0,
+        "p90": 46.39999999999998
+      },
+      "recognition_lag_frame_quantiles": {
+        "n": 18,
+        "p10": 1.0,
+        "p25": 1.0,
+        "p50": 4.5,
+        "p75": 8.5,
+        "p90": 21.60000000000001
+      },
+      "task_macro_early_false_loss_before_commit": 0.004725897920604915,
+      "task_macro_negative_loss_on_no_positive_action_tasks": 0.1268252086978305,
+      "task_macro_all_negative_action_loss": 0.201398784844664,
+      "late_positive_prefix_oracle_gap_per_task": 2.499194317419187,
+      "late_positive_prefix_p1_jf": 31.580457367414535,
+      "late_positive_post_prefix_p1_jf": 21.77249425444984,
+      "late_positive_prefix_good_candidate_frames_mean": 3.085714285714286
+    },
+    "B": {
+      "tasks": 529,
+      "tasks_with_action": 219,
+      "tasks_with_positive_action": 127,
+      "tasks_immediate_positive_at_frame0": 2,
+      "tasks_late_positive_after_frame0": 125,
+      "tasks_negative_only_actions": 92,
+      "tasks_no_action": 310,
+      "tasks_any_good_candidate": 482,
+      "tasks_good_candidate_before_commit": 103,
+      "tasks_good_candidate_at_commit": 24,
+      "tasks_good_candidate_never_committed": 355,
+      "action_frames": 1682,
+      "positive_action_frames": 696,
+      "negative_action_frames": 614,
+      "first_positive_frame_quantiles": {
+        "n": 127,
+        "p10": 6.0,
+        "p25": 10.0,
+        "p50": 18.0,
+        "p75": 29.0,
+        "p90": 49.80000000000001
+      },
+      "first_positive_fraction_quantiles": {
+        "n": 127,
+        "p10": 0.11520778072502211,
+        "p25": 0.23076923076923078,
+        "p50": 0.41025641025641024,
+        "p75": 0.6153846153846154,
+        "p90": 0.8034042553191489
+      },
+      "first_good_candidate_frame_quantiles": {
+        "n": 482,
+        "p10": 0.0,
+        "p25": 0.0,
+        "p50": 1.0,
+        "p75": 8.0,
+        "p90": 20.0
+      },
+      "recognition_lag_frame_quantiles": {
+        "n": 103,
+        "p10": 3.0,
+        "p25": 6.5,
+        "p50": 15.0,
+        "p75": 25.5,
+        "p90": 43.599999999999994
+      },
+      "task_macro_early_false_loss_before_commit": 0.04443208507772907,
+      "task_macro_negative_loss_on_no_positive_action_tasks": 0.2475552959242457,
+      "task_macro_all_negative_action_loss": 0.5225998653515506,
+      "late_positive_prefix_oracle_gap_per_task": 0.6876576446930623,
+      "late_positive_prefix_p1_jf": 39.37217680093225,
+      "late_positive_post_prefix_p1_jf": 47.3528147833707,
+      "late_positive_prefix_good_candidate_frames_mean": 9.024
+    }
+  },
+  "causal_decisions": {
+    "roll8_same_branch": {
+      "all529_improvement": {
+        "mean": -0.04431123402932279,
+        "ci95_low": -0.11182670566969702,
+        "ci95_high": 0.024543586504725882,
+        "delta_jf": -0.04431123402932279
+      },
+      "natural32_improvement": 0.00298786351648071,
+      "high_p1_improvement": 0.06949708235903243,
+      "beats_m0_all529_with_positive_ci": false,
+      "natural_not_degraded": true,
+      "high_p1_not_degraded": true,
+      "beats_wait8_all529": false,
+      "beats_wait8_high_p1": true,
+      "passes_diagnostic_signal": false
+    },
+    "persist2_same_branch": {
+      "all529_improvement": {
+        "mean": -0.09569292457239403,
+        "ci95_low": -0.21258901341176595,
+        "ci95_high": 0.017953429999784738,
+        "delta_jf": -0.09569292457239403
+      },
+      "natural32_improvement": -0.2503689674198242,
+      "high_p1_improvement": 0.17934356807629792,
+      "beats_m0_all529_with_positive_ci": false,
+      "natural_not_degraded": false,
+      "high_p1_not_degraded": true,
+      "beats_wait8_all529": false,
+      "beats_wait8_high_p1": true,
+      "passes_diagnostic_signal": false
+    }
+  },
+  "oracle_headroom": {
+    "oracle_first_positive": {
+      "all529": {
+        "mean": 0.39017920818084606,
+        "ci95_low": 0.2691093463897796,
+        "ci95_high": 0.5296572763308891,
+        "delta_jf": 0.39017920818084606
+      },
+      "high_p1_ge80": {
+        "mean": 0.3201285403188388,
+        "ci95_low": 0.152606759252116,
+        "ci95_high": 0.5138902403473453,
+        "delta_jf": 0.3201285403188388
+      }
+    },
+    "oracle_first_good_candidate": {
+      "all529": {
+        "mean": 0.05973320436386614,
+        "ci95_low": 0.021547570665660775,
+        "ci95_high": 0.10835782789352885,
+        "delta_jf": 0.05973320436386614
+      },
+      "high_p1_ge80": {
+        "mean": 0.07651517515856236,
+        "ci95_low": 0.01186955871369136,
+        "ci95_high": 0.1604163054859442,
+        "delta_jf": 0.07651517515856236
+      }
+    },
+    "oracle_all_negative_removed": {
+      "all529": {
+        "mean": 0.7239986501962146,
+        "ci95_low": 0.5068929172159168,
+        "ci95_high": 0.959598465464613,
+        "delta_jf": 0.7239986501962146
+      },
+      "high_p1_ge80": {
+        "mean": 0.5406519743823718,
+        "ci95_low": 0.23130171031698857,
+        "ci95_high": 0.9390705379631586,
+        "delta_jf": 0.5406519743823718
+      }
+    }
+  },
+  "verdict": "ORACLE_HEADROOM_NOT_CAUSALLY_OPERATIONALIZED",
+  "artifacts": {
+    "per_task_csv": "/mnt/data0/qiaomai/Documents/reports/p1p2_delayed_commit_diagnostic_v1/per_task.csv",
+    "per_task_csv_sha256": "a8ba41a7dd4f8e65e6078a956a4740149f48974a0dea6cf8494bd01bf5eae9d6",
+    "diagnostic_arrays": "/mnt/data0/qiaomai/Documents/reports/p1p2_delayed_commit_diagnostic_v1/diagnostic_arrays.npz",
+    "diagnostic_arrays_sha256": "91f7389b2784b535de0d5a2b52a66577311e23578e5a66b3643ffdd63d0e10d5"
+  }
+}

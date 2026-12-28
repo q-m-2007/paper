@@ -66,3 +66,16 @@
 - Historical R0 full source replay (`+1.827290`) remains source-only
   and non-promoted because `natural32 +0.492611` and high-P1
   `-0.596397` fail. No official or external score is available.
+
+## Delayed target-commitment diagnostic (negative timing route)
+
+- The latest train529-only diagnostic did not promote any delayed
+  policy. `wait8`, same-branch `roll8`, and same-branch `persist2`
+  changed all529 ΔJ&F relative to m0 by `-0.0189`, `-0.0443`, and
+  `-0.0957`; no causal policy met the positive all529 gate.
+- The `oracle_first_positive` timing upper bound was `+0.3902` all529 /
+  `+0.3201` high-P1, while removing all negative actions was `+0.7240` /
+  `+0.5407`. The gap is a target ranking/filtering problem, not a
+  waiting-time problem.
+- The route is stopped for the current features. The next change needs a
+  new causal identity/ranking signal, not another temporal threshold.

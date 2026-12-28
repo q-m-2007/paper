@@ -1,0 +1,35 @@
+{
+  "version": "p1p2_delayed_commit_diagnostic_v1_manifest",
+  "script": "/mnt/data0/qiaomai/Documents/reports/p1p2_delayed_commit_diagnostic_v1/diagnose_delayed_commit_v1.py",
+  "script_sha256": "64cc9ad428323dc1b445820f2b349111fdb5670700f00502ceb43e8bc751ca27",
+  "contract_sha256": "b00684659edf45e9ea5b38ceabb65aea9135e04d8cb12e1fe996c39206695597",
+  "inputs": {
+    "candidate_dataset": {
+      "path": "/mnt/data0/qiaomai/Documents/reports/p2_identity_metric_v1/ccmf_candidate_dataset_v1/train529.npz",
+      "sha256": "e16b11b925646eb56d0980419a395eb15de53a50c0f1c3cec64baf4e4a028a38"
+    },
+    "ensemble_min": {
+      "path": "/mnt/data0/qiaomai/Documents/reports/p2_identity_metric_v1/ccmf_ensemble_v3_v5/min/train_oof_candidate_scores.npz",
+      "sha256": "c7e8e9910fc85ad46b43a1cc2e91eaba85500f42aba6428ccf6ab61eb36f6d97"
+    },
+    "exact96_labels": {
+      "path": "/mnt/data0/qiaomai/Documents/reports/p2_identity_metric_v1/k8_always_train529_v1/exact96_labels/exact96_jf.npz",
+      "sha256": "8167f9b3b33663997e6b60ebf51463836d63d1fa1d2bf5983ac2bf970df9f41d"
+    }
+  },
+  "outputs": {
+    "report": "/mnt/data0/qiaomai/Documents/reports/p1p2_delayed_commit_diagnostic_v1/report.json",
+    "report_sha256": "a1b56397663c96608d9f02c7bdb07e49c8dd091433143f5b368ab68b7fa98bbd",
+    "per_task_csv": "/mnt/data0/qiaomai/Documents/reports/p1p2_delayed_commit_diagnostic_v1/per_task.csv",
+    "per_task_csv_sha256": "a8ba41a7dd4f8e65e6078a956a4740149f48974a0dea6cf8494bd01bf5eae9d6",
+    "diagnostic_arrays": "/mnt/data0/qiaomai/Documents/reports/p1p2_delayed_commit_diagnostic_v1/diagnostic_arrays.npz",
+    "diagnostic_arrays_sha256": "91f7389b2784b535de0d5a2b52a66577311e23578e5a66b3643ffdd63d0e10d5"
+  },
+  "visibility": {
+    "train529_only": true,
+    "sealed_splits_read": [],
+    "gt_usage": "training-side diagnostic/oracle timing only",
+    "no_model_fitting": true,
+    "no_threshold_scan": true
+  }
+}
