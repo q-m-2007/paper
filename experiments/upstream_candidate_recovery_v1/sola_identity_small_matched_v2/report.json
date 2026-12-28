@@ -1,0 +1,102 @@
+{
+  "protocol": {
+    "small_probe_only": true,
+    "strictly_causal_k8": true,
+    "causal_scope": "selector consumes only current online_clip K=8 slots; upstream pure SAM3 prefix parity previously passed on fixed tasks 3/7/187 at prefixes 8/16/24",
+    "identity_labels": "track mean GT IoU >= 0.5; no gain labels",
+    "train_videos": 100,
+    "eval_videos": 9,
+    "train_clips": 429,
+    "eval_clips": 72,
+    "eval_positive_clips": 56,
+    "epochs": 12,
+    "seed": 20261228,
+    "dropout": 0.0,
+    "paired_initialization_and_epoch_order": true,
+    "only_variable": "temporal MHA over K=8 vs direct active-frame mean; all other modules and data are identical",
+    "primary_metric": "equal-weight clip-macro AUROC on clips with both positive and negative tracks; Top1 counts every clip",
+    "full529_run": false,
+    "swap_gate": "not run; early gates first"
+  },
+  "artifacts": {
+    "dataset_sha256": "ec7529d15887dcf976e928fab101209f5bfe0b78f48cb40d3c96dd43e7a11159",
+    "manifest_sha256": "5d1ec5fcd023cb3930a2303d408c14c2efc951c5c31beff2ed0414a2ba93dd11",
+    "text_cache_sha256": "e45c6e6403d8bd8b5abb4867063c2e9d9cc4e144c5f6a02af27a95115aa2750e",
+    "script_sha256": "849c163d8eb213b862f08d71808bd8e861acca5a6198bff69ae02ce56213b7a2",
+    "device": "NVIDIA GeForce RTX 4090",
+    "gpu_uuid": "771f3f97-3c75-9504-6df4-445f3772dd20",
+    "elapsed_seconds": 74.623
+  },
+  "results": {
+    "sequence": {
+      "parameters_total": 422401,
+      "temporal_module_parameters": 66048,
+      "temporal_module_used": true,
+      "real_text": {
+        "clips": 72,
+        "tasks": 9,
+        "top1_positive": 0.2777777777777778,
+        "top3_positive": 0.6111111111111112,
+        "task_macro_top1_positive": 0.3254208754208754,
+        "clip_macro_auc": 0.9229778769159651,
+        "clip_auc_clips": 56,
+        "task_macro_auc": 0.9070640281922684,
+        "pair_accuracy": 0.9213720316622691,
+        "pairs": 1895,
+        "track_pooled_auc": 0.9261397765497357
+      },
+      "shuffled_text": {
+        "clips": 72,
+        "tasks": 9,
+        "top1_positive": 0.2916666666666667,
+        "top3_positive": 0.6666666666666666,
+        "task_macro_top1_positive": 0.23872053872053872,
+        "clip_macro_auc": 0.9289632013013011,
+        "clip_auc_clips": 56,
+        "task_macro_auc": 0.902323473057077,
+        "pair_accuracy": 0.9255936675461741,
+        "pairs": 1895,
+        "track_pooled_auc": 0.9151774987986545
+      }
+    },
+    "mean": {
+      "parameters_total": 422401,
+      "temporal_module_parameters": 66048,
+      "temporal_module_used": false,
+      "real_text": {
+        "clips": 72,
+        "tasks": 9,
+        "top1_positive": 0.25,
+        "top3_positive": 0.4861111111111111,
+        "task_macro_top1_positive": 0.25875420875420874,
+        "clip_macro_auc": 0.84847420338756,
+        "clip_auc_clips": 56,
+        "task_macro_auc": 0.8545918009922583,
+        "pair_accuracy": 0.8649076517150396,
+        "pairs": 1895,
+        "track_pooled_auc": 0.8650363407015857
+      },
+      "shuffled_text": {
+        "clips": 72,
+        "tasks": 9,
+        "top1_positive": 0.08333333333333333,
+        "top3_positive": 0.3888888888888889,
+        "task_macro_top1_positive": 0.07037037037037036,
+        "clip_macro_auc": 0.8428771804090273,
+        "clip_auc_clips": 56,
+        "task_macro_auc": 0.7778799886760512,
+        "pair_accuracy": 0.8448548812664908,
+        "pairs": 1895,
+        "track_pooled_auc": 0.8470461917347429
+      }
+    }
+  },
+  "early_gate": {
+    "identity_auroc_ge_0_80": true,
+    "shuffle_auroc_drop_ge_0_10": false,
+    "pixel_sequence_vs_mean_auroc_gain_ge_0_05": true,
+    "pixel_sequence_vs_mean_top1_gain_ge_0_10": false,
+    "matched_control_only_temporal_aggregation": true
+  },
+  "early_decision": "STOP_REPRESENTATION_ROUTE"
+}

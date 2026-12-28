@@ -112,3 +112,19 @@ causal sequential selector with per-frame tokens, full text tokens and
 hard same-video negatives; if that fails the small gate, move to an
 end-to-end dense text-mask branch rather than tuning thresholds.
 
+## 2026-12-28: high identity AUROC can still be a visual-quality shortcut
+
+The matched SOLA-style probe reached `0.92298` clip-macro AUROC, and
+temporal attention genuinely improved that metric by `+0.07450` over a
+matched mean-pool control. However, replacing each caption with another
+held-out caption changed AUROC by `-0.00599`, and Top-1 over all 72 clips
+was only `27.78%`. The high AUROC mostly separates complete tracks from
+broken tracks, not the named target from same-scene distractors.
+
+The lesson is to pair identity supervision with a caption-swap
+sensitivity gate and a hard-negative, text-controllable decision metric.
+If a model scores `> 0.9` AUROC but ignores the caption, it has learned
+visual track quality rather than referring identity. The valid stop means
+we should not scan epochs or thresholds on these raw tokens; a new route
+must provide a genuinely text-conditioned dense visual representation.
+

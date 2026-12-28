@@ -1,6 +1,6 @@
 # ICME / RVOS Research State
 
-Updated: 2026-12-28 13:55 CST
+Updated: 2026-12-28 14:37 CST
 
 - Current route status: stopped at the five-fold selector gate. The
   full529 causal candidate pool and its audits are complete, but no causal
@@ -143,4 +143,30 @@ Updated: 2026-12-28 13:55 CST
   a SOLA-style causal sequential track selector on the language-agnostic
   pure candidate bank, with external train-only views only after the
   small gate.
+
+## 2026-12-28 14:37 SOLA-style causal identity small gate
+
+- Completed a matched small-sample SOLA-style probe on the pure
+  AMG+grid identity dataset: `100` training videos (`429` clips) and
+  `9` held-out videos (`72` clips, `56` positive). Labels are clip-mean
+  mask IoU `>= 0.5`, not J&F gain.
+- The first rerun was invalidated by independent review because its
+  nominal mean arm omitted shared modules and did not share random
+  initialization. It is retained only as an invalid artifact.
+- The repaired experiment changes only temporal MHA over K=8 versus
+  active-frame mean. Shared modules, initialization, epoch order,
+  object/text cross-attention and score head are matched; dropout is 0.
+- Sequence real-text clip-macro AUROC is `0.92298`; shuffled text is
+  `0.92896` (drop `-0.00599`, required `>= +0.10`). Sequence Top-1 on
+  all 72 clips is `0.27778`; matched mean is `0.25000` (`+2.78pp`,
+  required `>= +10pp`).
+- Temporal attention itself improves clip-macro AUROC by `+0.07450`
+  over mean pooling, but the score is invariant to caption replacement
+  and selects the target in only `35.71%` of the 56 positive clips.
+- Valid verdict: `STOP_REPRESENTATION_ROUTE`. No exchange-text,
+  Oracle-gate, or full529 run was started. Raw SAM3 pointer/memory tokens
+  with RoBERTa cannot bind captions to same-scene instances.
+- Artifacts and independent audit:
+  `experiments/upstream_candidate_recovery_v1/sola_identity_small_matched_v2/`.
+  Data and official sealed splits remain untouched; GPU0 untouched.
 

@@ -1,0 +1,62 @@
+{
+  "protocol": {
+    "small_probe_only": true,
+    "strictly_causal_k8": true,
+    "identity_labels": "track mean GT IoU >= 0.5; no gain labels",
+    "train_videos": 100,
+    "eval_videos": 9,
+    "train_clips": 429,
+    "eval_clips": 56,
+    "epochs": 12,
+    "seed": 20261228,
+    "full529_run": false,
+    "swap_gate": "not run; early gates first"
+  },
+  "results": {
+    "sequence": {
+      "parameters": 422402,
+      "real_text": {
+        "clips": 56,
+        "top1_positive": 0.3392857142857143,
+        "top3_positive": 0.6964285714285714,
+        "pair_accuracy": 0.9087071240105541,
+        "pairs": 1895,
+        "balanced_track_auc": 0.9276582183563287
+      },
+      "shuffled_text": {
+        "clips": 56,
+        "top1_positive": 0.25,
+        "top3_positive": 0.7321428571428571,
+        "pair_accuracy": 0.903957783641161,
+        "pairs": 1895,
+        "balanced_track_auc": 0.919241151769646
+      }
+    },
+    "mean": {
+      "parameters": 422402,
+      "real_text": {
+        "clips": 56,
+        "top1_positive": 0.39285714285714285,
+        "top3_positive": 0.5714285714285714,
+        "pair_accuracy": 0.8891820580474934,
+        "pairs": 1895,
+        "balanced_track_auc": 0.890868701259748
+      },
+      "shuffled_text": {
+        "clips": 56,
+        "top1_positive": 0.14285714285714285,
+        "top3_positive": 0.6785714285714286,
+        "pair_accuracy": 0.8902374670184696,
+        "pairs": 1895,
+        "balanced_track_auc": 0.8853666766646671
+      }
+    }
+  },
+  "early_gate": {
+    "identity_auroc_ge_0_80": true,
+    "shuffle_auroc_drop_ge_0_10": false,
+    "pixel_sequence_vs_mean_auroc_gain_ge_0_05": false,
+    "pixel_sequence_vs_mean_top1_gain_ge_0_10": false
+  },
+  "early_decision": "STOP_REPRESENTATION_ROUTE"
+}

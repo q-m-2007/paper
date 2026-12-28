@@ -160,3 +160,22 @@
 - No new experiment or full529 run was started from this literature-only
   round.
 
+## 2026-12-28 14:37 | SOLA-style raw-token small gate closed
+
+- First rerun was invalid: independent review found the nominal mean arm
+  did not share object attention, track-text attention, score head, or
+  paired random initialization. It is retained as invalid evidence only.
+- Repaired matched control: 100 training videos, 9 held-out videos, 72
+  clips, 2,145 tracks; identity labels are clip-mean mask IoU >= 0.5.
+  Sequence versus mean differs only in temporal MHA over K=8.
+- Result: sequence real/shuffled clip-macro AUROC `0.92298 / 0.92896`
+  (drop `-0.00599`), Top-1 on all 72 clips `27.78%`, and sequence versus
+  mean AUROC `+0.07450` but Top-1 only `+2.78pp`. Independent audit
+  confirmed the arithmetic and matched control.
+- The predeclared shuffle-drop and Top-1 gates fail. Decision:
+  `STOP_REPRESENTATION_ROUTE`; do not run exchange-text, Oracle-gate,
+  full529, or threshold/epoch scans on this representation.
+- Reopen condition: a new mechanism must supply a genuinely pretrained
+  text-conditioned dense visual/mask representation, not another head on
+  raw SAM3 pointer/memory plus RoBERTa.
+
