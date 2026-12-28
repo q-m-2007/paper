@@ -179,3 +179,23 @@
   text-conditioned dense visual/mask representation, not another head on
   raw SAM3 pointer/memory plus RoBERTa.
 
+## 2026-12-28 15:26 | Multi-semantic SAMWISE decoder prompt route: inconclusive
+
+- Built an independent process-local interface that captures full adapted
+  text tokens after CMT, leaves original state/CMT/memory unchanged, and
+  injects `[CLS,entity,action,relation]` into the shared mask decoder.
+- M0 untrained probe: 20 pairs, paired both baseline `60%`, repeat_cls4
+  `60%`, rule semantic `55%`, role-permuted `55%`; true/permuted margins
+  indistinguishable. No untrained role-prompt gain.
+- M1 naive run was invalid (semantic loss `5.24 -> 72.4 -> 93.6` and an
+  evaluation sign bug). M1b zero-init `out_proj` + final LayerNorm run was
+  measured after fixing current-clip mask filtering and identity AUROC:
+  baseline / repeat_cls4 / semantic paired both `65/65/55%`, AUROC
+  `0.8756/0.8525/0.8425`, target IoU `0.6032/0.5772/0.5193`.
+- Nominal gate FAIL. Because semantic training loss still spiked to
+  `41.63`, classify as engineering/optimization INCONCLUSIVE, not B/C
+  mechanism rejection. No full529 or external evaluation.
+- Reopen only with exact K8 clips, a stabilized/bounded interface using
+  the 464 verified moments, and a new predeclared contract. Do not scan
+  epochs, thresholds, or module sizes on this run.
+

@@ -128,3 +128,21 @@ visual track quality rather than referring identity. The valid stop means
 we should not scan epochs or thresholds on these raw tokens; a new route
 must provide a genuinely text-conditioned dense visual representation.
 
+## 2026-12-28: multiple decoder prompts need an interface trained for them
+
+SAMWISE already performs full-token vision-language interaction inside CMT
+(HSA/VTA/TVA), but the default decoder receives only the post-CMT CLS.
+Adding four untrained prompt tokens did not help: on 20 fixed
+counterfactual pairs, frozen CLS and repeated CLS both achieved `60%`
+paired both-correct, while rule-based entity/action/relation and permuted
+role prompts both fell to `55%` with essentially identical margins.
+
+Training a 397,056-parameter role-query adapter through the frozen K8
+decoder was numerically unstable: repeat_cls4 loss stayed near `1.5`, but
+the semantic branch spiked to `41.63` before recovering. The corrected
+held-out fold0 evaluation showed no gain (baseline/repeat/semantic paired
+both `65/65/55%`; target IoU `0.603/0.577/0.519`). This is an engineering
+failure, not proof that role prompts cannot work: the next test needs exact
+K8 clips, the verified 464 moment labels, and a bounded/stabilized decoder
+interface before any full529 claim.
+

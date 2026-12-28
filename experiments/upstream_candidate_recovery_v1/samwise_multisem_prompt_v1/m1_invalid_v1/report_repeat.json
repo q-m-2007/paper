@@ -1,0 +1,71 @@
+{
+  "protocol": {
+    "scope": "development-only full current-K8 SAMWISE probe on MeViS train529 fixed 100 counterfactual pairs; not a deployable online result",
+    "held_fold": 0,
+    "epochs": 4,
+    "learning_rate": 0.001,
+    "seed": 20261228,
+    "loss": "mask BCE + 0.5 Dice + 0.5 same-frame different-target margin ranking; no gain labels",
+    "train_scope": "folds != held_fold; video-disjoint",
+    "baseline": "frozen original [CLS]",
+    "matched_control": "same adapter class with repeat_cls4",
+    "artifact_warning": "GT masks and pair construction are diagnostic only; this cannot establish deployment J&F gain"
+  },
+  "results": {
+    "baseline_frozen_cls": {
+      "heldout": {
+        "pairs": 20,
+        "queries": 40,
+        "correct_primary_A": 0.75,
+        "correct_alternate_B": 0.1,
+        "paired_both_correct": 0.1,
+        "oriented_margin_mean": -0.04728397881212543,
+        "identity_auroc": 0.9375,
+        "target_mask_iou": 0.6032219422415688,
+        "adapter_prompt_applied": false
+      }
+    },
+    "repeat_cls4": {
+      "mode": "repeat_cls4",
+      "epochs": 4,
+      "learning_rate": 0.001,
+      "train_pairs": 80,
+      "role_sampling": "one random primary/alternate caption per pair per epoch",
+      "trainable_parameters": 396800,
+      "losses": [
+        {
+          "epoch": 1,
+          "loss": 5.218696391582489,
+          "elapsed_s": 89.99874845705926
+        },
+        {
+          "epoch": 2,
+          "loss": 1.4578909330070018,
+          "elapsed_s": 178.6716206499841
+        },
+        {
+          "epoch": 3,
+          "loss": 1.5694906376302242,
+          "elapsed_s": 267.80570057895966
+        },
+        {
+          "epoch": 4,
+          "loss": 1.4499887116253376,
+          "elapsed_s": 356.5596434380859
+        }
+      ],
+      "heldout": {
+        "pairs": 20,
+        "queries": 40,
+        "correct_primary_A": 0.75,
+        "correct_alternate_B": 0.1,
+        "paired_both_correct": 0.1,
+        "oriented_margin_mean": -0.03811545983732536,
+        "identity_auroc": 0.9,
+        "target_mask_iou": 0.4944826897418374,
+        "adapter_prompt_applied": true
+      }
+    }
+  },
+  "skipped_pairs": []
+}

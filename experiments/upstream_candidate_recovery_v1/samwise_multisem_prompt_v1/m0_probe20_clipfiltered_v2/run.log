@@ -1,0 +1,82 @@
+[ST_DEBUG] ok st.shape=(768,) dim=1
+[PRIOR_DEBUG] mode='0' text=(1, 768) pix=(1, 256, 64, 64)
+{"pair": 1, "total": 20, "elapsed_s": 4.16}
+{"pair": 2, "total": 20, "elapsed_s": 7.9}
+{"pair": 4, "total": 20, "elapsed_s": 15.62}
+{"pair": 6, "total": 20, "elapsed_s": 23.39}
+{"pair": 8, "total": 20, "elapsed_s": 31.35}
+{"pair": 10, "total": 20, "elapsed_s": 39.29}
+{"pair": 12, "total": 20, "elapsed_s": 47.16}
+{"pair": 14, "total": 20, "elapsed_s": 55.06}
+{"pair": 16, "total": 20, "elapsed_s": 62.81}
+{"pair": 18, "total": 20, "elapsed_s": 70.54}
+{"pair": 20, "total": 20, "elapsed_s": 78.69}
+{
+  "protocol": {
+    "pairs_requested": 20,
+    "pairs_per_fold": 4,
+    "modes": [
+      "baseline",
+      "repeat_cls4",
+      "semantic",
+      "role_permute"
+    ],
+    "scope": "current K8 clip only; no future frames",
+    "training": false,
+    "model": "/mnt/data0/qiaomai/Documents/weights/samwise_mevis.pth",
+    "anchor_mode": "clip",
+    "text_agg": "mean",
+    "role_parser": "spaCy en_core_web_sm, diagnostic only",
+    "warning": "rule-based role prompts are not the trained slot module; a negative M0 does not refute the learnable M1 interface"
+  },
+  "modes": {
+    "baseline": {
+      "pairs": 20,
+      "correct_primary_A": 0.7,
+      "correct_alternate_B": 0.85,
+      "paired_both_correct": 0.6,
+      "oriented_margin_mean": 0.4711340014368156,
+      "oriented_margin_median": 0.7028263487566923,
+      "mean_support_frames": 6.45,
+      "role_missing_total": {}
+    },
+    "repeat_cls4": {
+      "pairs": 20,
+      "correct_primary_A": 0.7,
+      "correct_alternate_B": 0.85,
+      "paired_both_correct": 0.6,
+      "oriented_margin_mean": 0.43913164355731793,
+      "oriented_margin_median": 0.6755944929736017,
+      "mean_support_frames": 6.45,
+      "role_missing_total": {}
+    },
+    "semantic": {
+      "pairs": 20,
+      "correct_primary_A": 0.7,
+      "correct_alternate_B": 0.8,
+      "paired_both_correct": 0.55,
+      "oriented_margin_mean": 0.4112812918757028,
+      "oriented_margin_median": 0.6421490224347508,
+      "mean_support_frames": 6.45,
+      "role_missing_total": {
+        "entity": 19,
+        "action": 1,
+        "relation": 9
+      }
+    },
+    "role_permute": {
+      "pairs": 20,
+      "correct_primary_A": 0.7,
+      "correct_alternate_B": 0.8,
+      "paired_both_correct": 0.55,
+      "oriented_margin_mean": 0.41128595191554246,
+      "oriented_margin_median": 0.6421484991697071,
+      "mean_support_frames": 6.45,
+      "role_missing_total": {
+        "entity": 1,
+        "action": 9,
+        "relation": 19
+      }
+    }
+  }
+}

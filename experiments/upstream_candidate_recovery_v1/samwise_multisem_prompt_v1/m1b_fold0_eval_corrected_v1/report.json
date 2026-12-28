@@ -1,0 +1,56 @@
+{
+  "protocol": {
+    "scope": "development-only full current-K8 SAMWISE probe on MeViS train529 fixed 100 counterfactual pairs; not a deployable online result",
+    "held_fold": 0,
+    "epochs": 4,
+    "learning_rate": 0.001,
+    "seed": 20261228,
+    "loss": "mask BCE + 0.5 Dice + 0.5 same-frame different-target margin ranking; no gain labels",
+    "train_scope": "folds != held_fold; video-disjoint",
+    "baseline": "frozen original [CLS]",
+    "matched_control": "same adapter class with repeat_cls4",
+    "artifact_warning": "GT masks and pair construction are diagnostic only; this cannot establish deployment J&F gain"
+  },
+  "results": {
+    "baseline_frozen_cls": {
+      "heldout": {
+        "pairs": 20,
+        "queries": 40,
+        "correct_primary_A": 0.75,
+        "correct_alternate_B": 0.9,
+        "paired_both_correct": 0.65,
+        "correct_margin_mean": 0.5496729392216996,
+        "identity_auroc": 0.8756250000000001,
+        "target_mask_iou": 0.6032219422415688,
+        "adapter_prompt_applied": false
+      }
+    },
+    "repeat_cls4": {
+      "heldout": {
+        "pairs": 20,
+        "queries": 40,
+        "correct_primary_A": 0.75,
+        "correct_alternate_B": 0.9,
+        "paired_both_correct": 0.65,
+        "correct_margin_mean": 0.4737346911376369,
+        "identity_auroc": 0.8525,
+        "target_mask_iou": 0.5771822676990803,
+        "adapter_prompt_applied": true
+      }
+    },
+    "semantic": {
+      "heldout": {
+        "pairs": 20,
+        "queries": 40,
+        "correct_primary_A": 0.7,
+        "correct_alternate_B": 0.85,
+        "paired_both_correct": 0.55,
+        "correct_margin_mean": 0.44659986750667874,
+        "identity_auroc": 0.8425,
+        "target_mask_iou": 0.519317514864542,
+        "adapter_prompt_applied": true
+      }
+    }
+  },
+  "skipped_pairs": []
+}

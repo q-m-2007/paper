@@ -1,0 +1,1262 @@
+{
+  "protocol": {
+    "scope": "development-only full current-K8 SAMWISE probe on MeViS train529 fixed 100 counterfactual pairs; not a deployable online result",
+    "held_fold": 0,
+    "epochs": 4,
+    "learning_rate": 0.001,
+    "seed": 20261228,
+    "loss": "mask BCE + 0.5 Dice + 0.5 same-frame different-target margin ranking; no gain labels",
+    "train_scope": "folds != held_fold; video-disjoint",
+    "baseline": "frozen original [CLS]",
+    "matched_control": "same adapter class with repeat_cls4",
+    "artifact_warning": "GT masks and pair construction are diagnostic only; this cannot establish deployment J&F gain"
+  },
+  "results": {
+    "baseline_frozen_cls": {
+      "heldout": {
+        "pairs": 20,
+        "queries": 40,
+        "correct_primary_A": 0.75,
+        "correct_alternate_B": 0.9,
+        "paired_both_correct": 0.65,
+        "correct_margin_mean": 0.5496729392216996,
+        "identity_auroc": 0.8756250000000001,
+        "target_mask_iou": 0.6032219422415688,
+        "adapter_prompt_applied": false,
+        "rows": [
+          {
+            "pair_id": "0:17ccc982801c:1:5",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.6797199845314026,
+            "other_support": 0.001009737723506987,
+            "margin": 0.6787102468078956,
+            "correct": true,
+            "target_iou": 0.45454545454545453
+          },
+          {
+            "pair_id": "0:17ccc982801c:1:5",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.471733033657074,
+            "other_support": 0.7401067018508911,
+            "margin": -0.26837366819381714,
+            "correct": false,
+            "target_iou": 0.2616822429906542
+          },
+          {
+            "pair_id": "0:198b02b00ed6:2:6",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 8.078969813141157e-07,
+            "other_support": 0.0020194207318127155,
+            "margin": -0.0020186128348314014,
+            "correct": false,
+            "target_iou": 0.0
+          },
+          {
+            "pair_id": "0:198b02b00ed6:2:6",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.3821006715297699,
+            "other_support": 3.8600715015491005e-06,
+            "margin": 0.38209681145826835,
+            "correct": true,
+            "target_iou": 0.009900990099009901
+          },
+          {
+            "pair_id": "0:29fa0e55d1e4:3:4",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.5723984837532043,
+            "other_support": 0.7873634696006775,
+            "margin": -0.21496498584747314,
+            "correct": false,
+            "target_iou": 0.2904761904761905
+          },
+          {
+            "pair_id": "0:29fa0e55d1e4:3:4",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.7804219126701355,
+            "other_support": 0.43418070673942566,
+            "margin": 0.34624120593070984,
+            "correct": true,
+            "target_iou": 0.45180722891566266
+          },
+          {
+            "pair_id": "0:32efa7ae9e47:4:3",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.9645123481750488,
+            "other_support": 0.0021157062146812677,
+            "margin": 0.9623966419603676,
+            "correct": true,
+            "target_iou": 0.9013377926421404
+          },
+          {
+            "pair_id": "0:32efa7ae9e47:4:3",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.9347087144851685,
+            "other_support": 0.0002386943087913096,
+            "margin": 0.9344700201763771,
+            "correct": true,
+            "target_iou": 0.8585972850678733
+          },
+          {
+            "pair_id": "0:35790acb8fe9:19:12",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.8671899437904358,
+            "other_support": 0.00141481077298522,
+            "margin": 0.8657751330174506,
+            "correct": true,
+            "target_iou": 0.8161157024793388
+          },
+          {
+            "pair_id": "0:35790acb8fe9:19:12",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.8547179102897644,
+            "other_support": 0.039265476167201996,
+            "margin": 0.8154524341225624,
+            "correct": true,
+            "target_iou": 0.460093896713615
+          },
+          {
+            "pair_id": "0:39d59448d1c0:4:2",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 7.141431979107438e-06,
+            "other_support": 0.3600206971168518,
+            "margin": -0.3600135556848727,
+            "correct": false,
+            "target_iou": 0.0
+          },
+          {
+            "pair_id": "0:39d59448d1c0:4:2",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.5855275392532349,
+            "other_support": 1.6368181832149276e-06,
+            "margin": 0.5855259024350516,
+            "correct": true,
+            "target_iou": 0.36
+          },
+          {
+            "pair_id": "0:3dcdcf97f005:7:0",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.7995561361312866,
+            "other_support": 0.0022099961061030626,
+            "margin": 0.7973461400251836,
+            "correct": true,
+            "target_iou": 0.8097826086956522
+          },
+          {
+            "pair_id": "0:3dcdcf97f005:7:0",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.9765165448188782,
+            "other_support": 0.001648036064580083,
+            "margin": 0.9748685087542981,
+            "correct": true,
+            "target_iou": 0.9547534316217591
+          },
+          {
+            "pair_id": "0:445814088730:12:10",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 1.7943011698662303e-06,
+            "other_support": 1.4911707694409415e-05,
+            "margin": -1.3117406524543185e-05,
+            "correct": false,
+            "target_iou": 0.5797101449275363
+          },
+          {
+            "pair_id": "0:445814088730:12:10",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.7416679859161377,
+            "other_support": 2.0709913783889533e-08,
+            "margin": 0.7416679652062239,
+            "correct": true,
+            "target_iou": 0.7286184210526315
+          },
+          {
+            "pair_id": "0:45dc6b931ea5:1:2",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.9101842641830444,
+            "other_support": 0.0013834278797730803,
+            "margin": 0.9088008363032714,
+            "correct": true,
+            "target_iou": 0.8546391752577319
+          },
+          {
+            "pair_id": "0:45dc6b931ea5:1:2",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.9641500115394592,
+            "other_support": 2.4012684662011452e-05,
+            "margin": 0.9641259988547972,
+            "correct": true,
+            "target_iou": 0.8679802955665025
+          },
+          {
+            "pair_id": "0:61d2d82ca94d:1:2",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.7503122091293335,
+            "other_support": 0.6009207963943481,
+            "margin": 0.14939141273498535,
+            "correct": true,
+            "target_iou": 0.45458663646659114
+          },
+          {
+            "pair_id": "0:61d2d82ca94d:1:2",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.7813975811004639,
+            "other_support": 0.7447794079780579,
+            "margin": 0.036618173122406006,
+            "correct": true,
+            "target_iou": 0.5498687664041995
+          },
+          {
+            "pair_id": "0:67579100be5f:7:6",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.8340444564819336,
+            "other_support": 1.6079133047242067e-06,
+            "margin": 0.8340428485686289,
+            "correct": true,
+            "target_iou": 0.7058823529411765
+          },
+          {
+            "pair_id": "0:67579100be5f:7:6",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.8767291903495789,
+            "other_support": 0.006628779228776693,
+            "margin": 0.8701004111208022,
+            "correct": true,
+            "target_iou": 0.8295454545454546
+          },
+          {
+            "pair_id": "0:6efdedffe48c:5:0",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.9064925312995911,
+            "other_support": 0.02182227373123169,
+            "margin": 0.8846702575683594,
+            "correct": true,
+            "target_iou": 0.8310077519379845
+          },
+          {
+            "pair_id": "0:6efdedffe48c:5:0",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.8029404282569885,
+            "other_support": 0.34612756967544556,
+            "margin": 0.45681285858154297,
+            "correct": true,
+            "target_iou": 0.8105747126436782
+          },
+          {
+            "pair_id": "0:8efdb105f6c0:14:4",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.9193471670150757,
+            "other_support": 0.005056850146502256,
+            "margin": 0.9142903168685734,
+            "correct": true,
+            "target_iou": 0.8900804289544236
+          },
+          {
+            "pair_id": "0:8efdb105f6c0:14:4",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.3593311905860901,
+            "other_support": 4.3773619836429134e-05,
+            "margin": 0.35928741696625366,
+            "correct": true,
+            "target_iou": 0.23939393939393938
+          },
+          {
+            "pair_id": "0:961d03ee3aae:3:4",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.9094406962394714,
+            "other_support": 0.00036378775257617235,
+            "margin": 0.9090769084868953,
+            "correct": true,
+            "target_iou": 0.771505376344086
+          },
+          {
+            "pair_id": "0:961d03ee3aae:3:4",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.9360052347183228,
+            "other_support": 0.05043744668364525,
+            "margin": 0.8855677880346775,
+            "correct": true,
+            "target_iou": 0.8309859154929577
+          },
+          {
+            "pair_id": "0:9ab382c375ea:1:9",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.9550843834877014,
+            "other_support": 4.046341200591996e-05,
+            "margin": 0.9550439200756955,
+            "correct": true,
+            "target_iou": 0.9285714285714286
+          },
+          {
+            "pair_id": "0:9ab382c375ea:1:9",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.658564567565918,
+            "other_support": 0.020221062004566193,
+            "margin": 0.6383435055613518,
+            "correct": true,
+            "target_iou": 0.9019073569482289
+          },
+          {
+            "pair_id": "0:be569165f84c:3:0",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.013412052765488625,
+            "other_support": 0.8340365886688232,
+            "margin": -0.8206245359033346,
+            "correct": false,
+            "target_iou": 0.0
+          },
+          {
+            "pair_id": "0:be569165f84c:3:0",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.8901450634002686,
+            "other_support": 0.000824670132715255,
+            "margin": 0.8893203932675533,
+            "correct": true,
+            "target_iou": 0.8479789103690686
+          },
+          {
+            "pair_id": "0:bfe77a5a6e0b:8:7",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.5997521281242371,
+            "other_support": 0.11236444860696793,
+            "margin": 0.48738767951726913,
+            "correct": true,
+            "target_iou": 0.6291989664082688
+          },
+          {
+            "pair_id": "0:bfe77a5a6e0b:8:7",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.8977596759796143,
+            "other_support": 0.009006992913782597,
+            "margin": 0.8887526830658317,
+            "correct": true,
+            "target_iou": 0.8771676300578035
+          },
+          {
+            "pair_id": "0:d91509d8146f:5:2",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.7942251563072205,
+            "other_support": 0.004988779779523611,
+            "margin": 0.7892363765276968,
+            "correct": true,
+            "target_iou": 0.870264064293915
+          },
+          {
+            "pair_id": "0:d91509d8146f:5:2",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.00962559599429369,
+            "other_support": 0.10126011073589325,
+            "margin": -0.09163451474159956,
+            "correct": false,
+            "target_iou": 0.0
+          },
+          {
+            "pair_id": "0:e56c455d3487:1:0",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.6580638289451599,
+            "other_support": 0.008577091619372368,
+            "margin": 0.6494867373257875,
+            "correct": true,
+            "target_iou": 0.7123287671232876
+          },
+          {
+            "pair_id": "0:e56c455d3487:1:0",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.8725718259811401,
+            "other_support": 0.004211060702800751,
+            "margin": 0.8683607652783394,
+            "correct": true,
+            "target_iou": 0.6862745098039216
+          },
+          {
+            "pair_id": "0:f8ea0be8e5d4:5:10",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.6597585678100586,
+            "other_support": 7.729599182937363e-09,
+            "margin": 0.6597585600804594,
+            "correct": true,
+            "target_iou": 0.4426229508196721
+          },
+          {
+            "pair_id": "0:f8ea0be8e5d4:5:10",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.661533772945404,
+            "other_support": 7.127053436306596e-08,
+            "margin": 0.6615337016748697,
+            "correct": true,
+            "target_iou": 0.6590909090909091
+          }
+        ]
+      }
+    },
+    "repeat_cls4": {
+      "heldout": {
+        "pairs": 20,
+        "queries": 40,
+        "correct_primary_A": 0.75,
+        "correct_alternate_B": 0.9,
+        "paired_both_correct": 0.65,
+        "correct_margin_mean": 0.4737346911376369,
+        "identity_auroc": 0.8525,
+        "target_mask_iou": 0.5771822676990803,
+        "adapter_prompt_applied": true,
+        "rows": [
+          {
+            "pair_id": "0:17ccc982801c:1:5",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.3200779855251312,
+            "other_support": 0.0014684846391901374,
+            "margin": 0.3186095008859411,
+            "correct": true,
+            "target_iou": 0.21428571428571427
+          },
+          {
+            "pair_id": "0:17ccc982801c:1:5",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.3615470826625824,
+            "other_support": 0.7199970483779907,
+            "margin": -0.3584499657154083,
+            "correct": false,
+            "target_iou": 0.19626168224299065
+          },
+          {
+            "pair_id": "0:198b02b00ed6:2:6",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 5.295986738929059e-06,
+            "other_support": 0.020760081708431244,
+            "margin": -0.020754785721692315,
+            "correct": false,
+            "target_iou": 0.0
+          },
+          {
+            "pair_id": "0:198b02b00ed6:2:6",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.24254567921161652,
+            "other_support": 4.295100734452717e-05,
+            "margin": 0.242502728204272,
+            "correct": true,
+            "target_iou": 0.0
+          },
+          {
+            "pair_id": "0:29fa0e55d1e4:3:4",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.45854243636131287,
+            "other_support": 0.6798107624053955,
+            "margin": -0.22126832604408264,
+            "correct": false,
+            "target_iou": 0.27638190954773867
+          },
+          {
+            "pair_id": "0:29fa0e55d1e4:3:4",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.6344851851463318,
+            "other_support": 0.3675653040409088,
+            "margin": 0.266919881105423,
+            "correct": true,
+            "target_iou": 0.4861111111111111
+          },
+          {
+            "pair_id": "0:32efa7ae9e47:4:3",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.9182125926017761,
+            "other_support": 0.04214556887745857,
+            "margin": 0.8760670237243176,
+            "correct": true,
+            "target_iou": 0.8998330550918197
+          },
+          {
+            "pair_id": "0:32efa7ae9e47:4:3",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.9025803208351135,
+            "other_support": 0.0020393419545143843,
+            "margin": 0.9005409788805991,
+            "correct": true,
+            "target_iou": 0.8605442176870748
+          },
+          {
+            "pair_id": "0:35790acb8fe9:19:12",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.8637334704399109,
+            "other_support": 0.005448382813483477,
+            "margin": 0.8582850876264274,
+            "correct": true,
+            "target_iou": 0.8181818181818182
+          },
+          {
+            "pair_id": "0:35790acb8fe9:19:12",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.8093481659889221,
+            "other_support": 0.03674564138054848,
+            "margin": 0.7726025246083736,
+            "correct": true,
+            "target_iou": 0.4199134199134199
+          },
+          {
+            "pair_id": "0:39d59448d1c0:4:2",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.0009348518215119839,
+            "other_support": 0.4136212170124054,
+            "margin": -0.4126863651908934,
+            "correct": false,
+            "target_iou": 0.0
+          },
+          {
+            "pair_id": "0:39d59448d1c0:4:2",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.1309102326631546,
+            "other_support": 0.002227223012596369,
+            "margin": 0.12868300965055823,
+            "correct": true,
+            "target_iou": 0.0029498525073746312
+          },
+          {
+            "pair_id": "0:3dcdcf97f005:7:0",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.874532163143158,
+            "other_support": 0.004509651567786932,
+            "margin": 0.870022511575371,
+            "correct": true,
+            "target_iou": 0.8357400722021661
+          },
+          {
+            "pair_id": "0:3dcdcf97f005:7:0",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.9712256789207458,
+            "other_support": 0.0033099090214818716,
+            "margin": 0.967915769899264,
+            "correct": true,
+            "target_iou": 0.9570193285859614
+          },
+          {
+            "pair_id": "0:445814088730:12:10",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 7.268004992511123e-06,
+            "other_support": 0.00012765899009536952,
+            "margin": -0.0001203909851028584,
+            "correct": false,
+            "target_iou": 0.5797101449275363
+          },
+          {
+            "pair_id": "0:445814088730:12:10",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.6919940114021301,
+            "other_support": 2.153031886109602e-07,
+            "margin": 0.6919937960989415,
+            "correct": true,
+            "target_iou": 0.6820428336079077
+          },
+          {
+            "pair_id": "0:45dc6b931ea5:1:2",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.876965343952179,
+            "other_support": 0.019584009423851967,
+            "margin": 0.857381334528327,
+            "correct": true,
+            "target_iou": 0.8441692466460269
+          },
+          {
+            "pair_id": "0:45dc6b931ea5:1:2",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.9555799961090088,
+            "other_support": 0.0002207367360824719,
+            "margin": 0.9553592593729263,
+            "correct": true,
+            "target_iou": 0.8762475049900199
+          },
+          {
+            "pair_id": "0:61d2d82ca94d:1:2",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.7330561876296997,
+            "other_support": 0.6144565343856812,
+            "margin": 0.11859965324401855,
+            "correct": true,
+            "target_iou": 0.4441034633932486
+          },
+          {
+            "pair_id": "0:61d2d82ca94d:1:2",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.6890860795974731,
+            "other_support": 0.6782448887825012,
+            "margin": 0.010841190814971924,
+            "correct": true,
+            "target_iou": 0.5421972803798835
+          },
+          {
+            "pair_id": "0:67579100be5f:7:6",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.5590816140174866,
+            "other_support": 0.00012833622167818248,
+            "margin": 0.5589532777958084,
+            "correct": true,
+            "target_iou": 0.4117647058823529
+          },
+          {
+            "pair_id": "0:67579100be5f:7:6",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.8470474481582642,
+            "other_support": 0.03830525651574135,
+            "margin": 0.8087421916425228,
+            "correct": true,
+            "target_iou": 0.8390804597701149
+          },
+          {
+            "pair_id": "0:6efdedffe48c:5:0",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.9036977291107178,
+            "other_support": 0.016507085412740707,
+            "margin": 0.8871906436979771,
+            "correct": true,
+            "target_iou": 0.821875
+          },
+          {
+            "pair_id": "0:6efdedffe48c:5:0",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.7287065982818604,
+            "other_support": 0.35233741998672485,
+            "margin": 0.3763691782951355,
+            "correct": true,
+            "target_iou": 0.8312678741658722
+          },
+          {
+            "pair_id": "0:8efdb105f6c0:14:4",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.9108585715293884,
+            "other_support": 0.012449651025235653,
+            "margin": 0.8984089205041528,
+            "correct": true,
+            "target_iou": 0.8877005347593583
+          },
+          {
+            "pair_id": "0:8efdb105f6c0:14:4",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.6034107208251953,
+            "other_support": 0.0013152874307706952,
+            "margin": 0.6020954333944246,
+            "correct": true,
+            "target_iou": 0.48297213622291024
+          },
+          {
+            "pair_id": "0:961d03ee3aae:3:4",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.8971279859542847,
+            "other_support": 0.0041451361030340195,
+            "margin": 0.8929828498512506,
+            "correct": true,
+            "target_iou": 0.7696476964769647
+          },
+          {
+            "pair_id": "0:961d03ee3aae:3:4",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.9165451526641846,
+            "other_support": 0.18110521137714386,
+            "margin": 0.7354399412870407,
+            "correct": true,
+            "target_iou": 0.8204930662557781
+          },
+          {
+            "pair_id": "0:9ab382c375ea:1:9",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.9485283493995667,
+            "other_support": 5.538322511711158e-05,
+            "margin": 0.9484729661744495,
+            "correct": true,
+            "target_iou": 0.9285714285714286
+          },
+          {
+            "pair_id": "0:9ab382c375ea:1:9",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.5851520299911499,
+            "other_support": 0.07969284057617188,
+            "margin": 0.505459189414978,
+            "correct": true,
+            "target_iou": 0.8996610169491526
+          },
+          {
+            "pair_id": "0:be569165f84c:3:0",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.006721217650920153,
+            "other_support": 0.8499862551689148,
+            "margin": -0.8432650375179946,
+            "correct": false,
+            "target_iou": 0.0
+          },
+          {
+            "pair_id": "0:be569165f84c:3:0",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.9182475209236145,
+            "other_support": 0.004843716975301504,
+            "margin": 0.913403803948313,
+            "correct": true,
+            "target_iou": 0.935908691834943
+          },
+          {
+            "pair_id": "0:bfe77a5a6e0b:8:7",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.588413655757904,
+            "other_support": 0.3336821496486664,
+            "margin": 0.25473150610923767,
+            "correct": true,
+            "target_iou": 0.6073903002309469
+          },
+          {
+            "pair_id": "0:bfe77a5a6e0b:8:7",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.7953528761863708,
+            "other_support": 0.12511104345321655,
+            "margin": 0.6702418327331543,
+            "correct": true,
+            "target_iou": 0.8237762237762237
+          },
+          {
+            "pair_id": "0:d91509d8146f:5:2",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.7587327361106873,
+            "other_support": 0.08398614078760147,
+            "margin": 0.6747465953230858,
+            "correct": true,
+            "target_iou": 0.8674285714285714
+          },
+          {
+            "pair_id": "0:d91509d8146f:5:2",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.05582126975059509,
+            "other_support": 0.166024312376976,
+            "margin": -0.11020304262638092,
+            "correct": false,
+            "target_iou": 0.0
+          },
+          {
+            "pair_id": "0:e56c455d3487:1:0",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.607992947101593,
+            "other_support": 0.024982301518321037,
+            "margin": 0.583010645583272,
+            "correct": true,
+            "target_iou": 0.658102766798419
+          },
+          {
+            "pair_id": "0:e56c455d3487:1:0",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.6739957928657532,
+            "other_support": 0.047061704099178314,
+            "margin": 0.6269340887665749,
+            "correct": true,
+            "target_iou": 0.6797671033478894
+          },
+          {
+            "pair_id": "0:f8ea0be8e5d4:5:10",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.6194633841514587,
+            "other_support": 3.12252197431917e-08,
+            "margin": 0.619463352926239,
+            "correct": true,
+            "target_iou": 0.38333333333333336
+          },
+          {
+            "pair_id": "0:f8ea0be8e5d4:5:10",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.5231673121452332,
+            "other_support": 2.420505552436225e-06,
+            "margin": 0.5231648916396807,
+            "correct": true,
+            "target_iou": 0.5028571428571429
+          }
+        ]
+      }
+    },
+    "semantic": {
+      "heldout": {
+        "pairs": 20,
+        "queries": 40,
+        "correct_primary_A": 0.7,
+        "correct_alternate_B": 0.85,
+        "paired_both_correct": 0.55,
+        "correct_margin_mean": 0.44659986750667874,
+        "identity_auroc": 0.8425,
+        "target_mask_iou": 0.519317514864542,
+        "adapter_prompt_applied": true,
+        "rows": [
+          {
+            "pair_id": "0:17ccc982801c:1:5",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.7551401853561401,
+            "other_support": 0.04855489358305931,
+            "margin": 0.7065852917730808,
+            "correct": true,
+            "target_iou": 0.625
+          },
+          {
+            "pair_id": "0:17ccc982801c:1:5",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.36860573291778564,
+            "other_support": 0.7645803689956665,
+            "margin": -0.39597463607788086,
+            "correct": false,
+            "target_iou": 0.17543859649122806
+          },
+          {
+            "pair_id": "0:198b02b00ed6:2:6",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 2.5078525140997954e-06,
+            "other_support": 0.08694332838058472,
+            "margin": -0.08694082052807062,
+            "correct": false,
+            "target_iou": 0.0
+          },
+          {
+            "pair_id": "0:198b02b00ed6:2:6",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.4566775858402252,
+            "other_support": 9.288352157454938e-05,
+            "margin": 0.45658470231865067,
+            "correct": true,
+            "target_iou": 0.029411764705882353
+          },
+          {
+            "pair_id": "0:29fa0e55d1e4:3:4",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.35971590876579285,
+            "other_support": 0.5379037857055664,
+            "margin": -0.17818787693977356,
+            "correct": false,
+            "target_iou": 0.18134715025906736
+          },
+          {
+            "pair_id": "0:29fa0e55d1e4:3:4",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.2912583649158478,
+            "other_support": 0.11365288496017456,
+            "margin": 0.17760547995567322,
+            "correct": true,
+            "target_iou": 0.15789473684210525
+          },
+          {
+            "pair_id": "0:32efa7ae9e47:4:3",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.5581064820289612,
+            "other_support": 0.6635477542877197,
+            "margin": -0.10544127225875854,
+            "correct": false,
+            "target_iou": 0.3047895500725689
+          },
+          {
+            "pair_id": "0:32efa7ae9e47:4:3",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.9103226661682129,
+            "other_support": 0.0006652848678641021,
+            "margin": 0.9096573813003488,
+            "correct": true,
+            "target_iou": 0.8603859250851306
+          },
+          {
+            "pair_id": "0:35790acb8fe9:19:12",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.8682226538658142,
+            "other_support": 0.0045322235673666,
+            "margin": 0.8636904302984476,
+            "correct": true,
+            "target_iou": 0.8198757763975155
+          },
+          {
+            "pair_id": "0:35790acb8fe9:19:12",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.8444523215293884,
+            "other_support": 0.02330140769481659,
+            "margin": 0.8211509138345718,
+            "correct": true,
+            "target_iou": 0.6086956521739131
+          },
+          {
+            "pair_id": "0:39d59448d1c0:4:2",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 4.829832323594019e-05,
+            "other_support": 0.2557823657989502,
+            "margin": -0.25573406747571426,
+            "correct": false,
+            "target_iou": 0.0
+          },
+          {
+            "pair_id": "0:39d59448d1c0:4:2",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.5036737322807312,
+            "other_support": 0.00046352206845767796,
+            "margin": 0.5032102102122735,
+            "correct": true,
+            "target_iou": 0.3333333333333333
+          },
+          {
+            "pair_id": "0:3dcdcf97f005:7:0",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.407717764377594,
+            "other_support": 0.15702824294567108,
+            "margin": 0.2506895214319229,
+            "correct": true,
+            "target_iou": 0.07414104882459313
+          },
+          {
+            "pair_id": "0:3dcdcf97f005:7:0",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.9776782393455505,
+            "other_support": 0.0029105471912771463,
+            "margin": 0.9747676921542734,
+            "correct": true,
+            "target_iou": 0.9560355781448538
+          },
+          {
+            "pair_id": "0:445814088730:12:10",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 2.7834283173433505e-05,
+            "other_support": 0.00018709443975239992,
+            "margin": -0.00015926015657896642,
+            "correct": false,
+            "target_iou": 0.5833333333333334
+          },
+          {
+            "pair_id": "0:445814088730:12:10",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.7781862616539001,
+            "other_support": 8.030115594692688e-08,
+            "margin": 0.7781861813527442,
+            "correct": true,
+            "target_iou": 0.7407407407407407
+          },
+          {
+            "pair_id": "0:45dc6b931ea5:1:2",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.9061739444732666,
+            "other_support": 0.03349698334932327,
+            "margin": 0.8726769611239433,
+            "correct": true,
+            "target_iou": 0.8497942386831275
+          },
+          {
+            "pair_id": "0:45dc6b931ea5:1:2",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.9598867893218994,
+            "other_support": 0.00031035771826282144,
+            "margin": 0.9595764316036366,
+            "correct": true,
+            "target_iou": 0.8783649052841476
+          },
+          {
+            "pair_id": "0:61d2d82ca94d:1:2",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.7755345702171326,
+            "other_support": 0.7038187980651855,
+            "margin": 0.07171577215194702,
+            "correct": true,
+            "target_iou": 0.42997228735877213
+          },
+          {
+            "pair_id": "0:61d2d82ca94d:1:2",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.7308673858642578,
+            "other_support": 0.7133457064628601,
+            "margin": 0.017521679401397705,
+            "correct": true,
+            "target_iou": 0.5390858607432721
+          },
+          {
+            "pair_id": "0:67579100be5f:7:6",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.7466011643409729,
+            "other_support": 0.0007790711242705584,
+            "margin": 0.7458220932167023,
+            "correct": true,
+            "target_iou": 0.6666666666666666
+          },
+          {
+            "pair_id": "0:67579100be5f:7:6",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.8496535420417786,
+            "other_support": 0.025326641276478767,
+            "margin": 0.8243269007652998,
+            "correct": true,
+            "target_iou": 0.8295454545454546
+          },
+          {
+            "pair_id": "0:6efdedffe48c:5:0",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.9264678955078125,
+            "other_support": 0.03582879528403282,
+            "margin": 0.8906391002237797,
+            "correct": true,
+            "target_iou": 0.8263473053892215
+          },
+          {
+            "pair_id": "0:6efdedffe48c:5:0",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.7817093729972839,
+            "other_support": 0.43564507365226746,
+            "margin": 0.3460642993450165,
+            "correct": true,
+            "target_iou": 0.7851129818342933
+          },
+          {
+            "pair_id": "0:8efdb105f6c0:14:4",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.8559895753860474,
+            "other_support": 0.02752900868654251,
+            "margin": 0.8284605666995049,
+            "correct": true,
+            "target_iou": 0.8488063660477454
+          },
+          {
+            "pair_id": "0:8efdb105f6c0:14:4",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.35137665271759033,
+            "other_support": 0.0019279866246506572,
+            "margin": 0.3494486660929397,
+            "correct": true,
+            "target_iou": 0.17857142857142858
+          },
+          {
+            "pair_id": "0:961d03ee3aae:3:4",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.894324779510498,
+            "other_support": 0.006012685596942902,
+            "margin": 0.8883120939135551,
+            "correct": true,
+            "target_iou": 0.7705802968960864
+          },
+          {
+            "pair_id": "0:961d03ee3aae:3:4",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.9431363940238953,
+            "other_support": 0.016511349007487297,
+            "margin": 0.926625045016408,
+            "correct": true,
+            "target_iou": 0.8294392523364486
+          },
+          {
+            "pair_id": "0:9ab382c375ea:1:9",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.9509602785110474,
+            "other_support": 0.0008122039143927395,
+            "margin": 0.9501480745966546,
+            "correct": true,
+            "target_iou": 0.9154929577464789
+          },
+          {
+            "pair_id": "0:9ab382c375ea:1:9",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.3642031252384186,
+            "other_support": 0.14946146309375763,
+            "margin": 0.21474166214466095,
+            "correct": true,
+            "target_iou": 0.17286501377410468
+          },
+          {
+            "pair_id": "0:be569165f84c:3:0",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.013307533226907253,
+            "other_support": 0.818083643913269,
+            "margin": -0.8047761106863618,
+            "correct": false,
+            "target_iou": 0.0
+          },
+          {
+            "pair_id": "0:be569165f84c:3:0",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.907379686832428,
+            "other_support": 0.0010343358153477311,
+            "margin": 0.9063453510170802,
+            "correct": true,
+            "target_iou": 0.9281961471103327
+          },
+          {
+            "pair_id": "0:bfe77a5a6e0b:8:7",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.548906147480011,
+            "other_support": 0.07507878541946411,
+            "margin": 0.4738273620605469,
+            "correct": true,
+            "target_iou": 0.5962314939434724
+          },
+          {
+            "pair_id": "0:bfe77a5a6e0b:8:7",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.8235049247741699,
+            "other_support": 0.0067571671679615974,
+            "margin": 0.8167477576062083,
+            "correct": true,
+            "target_iou": 0.8198324022346368
+          },
+          {
+            "pair_id": "0:d91509d8146f:5:2",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.5671203136444092,
+            "other_support": 0.19783808290958405,
+            "margin": 0.36928223073482513,
+            "correct": true,
+            "target_iou": 0.7508571428571429
+          },
+          {
+            "pair_id": "0:d91509d8146f:5:2",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.0731816440820694,
+            "other_support": 0.2969052493572235,
+            "margin": -0.2237236052751541,
+            "correct": false,
+            "target_iou": 0.0
+          },
+          {
+            "pair_id": "0:e56c455d3487:1:0",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.942028820514679,
+            "other_support": 0.002564682625234127,
+            "margin": 0.9394641378894448,
+            "correct": true,
+            "target_iou": 0.8209219858156028
+          },
+          {
+            "pair_id": "0:e56c455d3487:1:0",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.22076205909252167,
+            "other_support": 0.2920459806919098,
+            "margin": -0.07128392159938812,
+            "correct": false,
+            "target_iou": 0.0
+          },
+          {
+            "pair_id": "0:f8ea0be8e5d4:5:10",
+            "fold": 0,
+            "role": "primary",
+            "candidate_support": 0.634497344493866,
+            "other_support": 3.2743480460339924e-07,
+            "margin": 0.6344970170590614,
+            "correct": true,
+            "target_iou": 0.4166666666666667
+          },
+          {
+            "pair_id": "0:f8ea0be8e5d4:5:10",
+            "fold": 0,
+            "role": "alternate",
+            "candidate_support": 0.5178608298301697,
+            "other_support": 1.556585993967019e-05,
+            "margin": 0.51784526397023,
+            "correct": true,
+            "target_iou": 0.4689265536723164
+          }
+        ]
+      }
+    }
+  },
+  "skipped_pairs": []
+}

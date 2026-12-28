@@ -1,6 +1,6 @@
 # ICME / RVOS Research State
 
-Updated: 2026-12-28 14:37 CST
+Updated: 2026-12-28 15:26 CST
 
 - Current route status: stopped at the five-fold selector gate. The
   full529 causal candidate pool and its audits are complete, but no causal
@@ -169,4 +169,35 @@ Updated: 2026-12-28 14:37 CST
 - Artifacts and independent audit:
   `experiments/upstream_candidate_recovery_v1/sola_identity_small_matched_v2/`.
   Data and official sealed splits remain untouched; GPU0 untouched.
+
+## 2026-12-28 15:26 SAMWISE multi-semantic prompt interface
+
+- Implemented a process-local multi-token prompt interface around SAMWISE:
+  capture full adapted text tokens after CMT, preserve original state and
+  memory/CME paths, and inject a four-token
+  `[CLS,entity,action,relation]` sparse prompt into the frozen mask decoder.
+  The trainable adapter has `397,056` parameters; backbone/CMT/decoder
+  parameters are frozen.
+- M0 untrained rule-role probe on 20 fixed train529 pairs: frozen CLS and
+  repeated CLS both paired `60%`, rule semantic and role-permuted slots both
+  paired `55%`; true and permuted margins were numerically identical
+  (`0.4113`). Untrained role tokens do not help this decoder.
+- M1b trained fold0: 80 training pairs/4 epochs, 20 held-out fold0 pairs.
+  Corrected audited held-out metrics (baseline / repeat_cls4 / semantic):
+  primary `75/75/70%`, alternate `90/90/85%`, paired both `65/65/55%`,
+  identity AUROC `0.8756/0.8525/0.8425`, target IoU
+  `0.6032/0.5772/0.5193`.
+- Measurement and isolation audit: PASS; nominal gate: FAIL
+  (`paired_both` is `-10pp` vs repeat, IoU is `-8.39pp` vs baseline).
+  Semantic training loss still spiked to `41.63` at epoch 3 while repeat
+  stayed `1.46-1.86`, so the round is classified as
+  **INCONCLUSIVE / optimization failure**, not valid B/C evidence against
+  role prompts.
+- First M1 run was invalidated by loss divergence and an evaluation sign
+  bug; it is retained under `m1_invalid_v1/`. Corrected raw query rows are
+  in `m1b_fold0_eval_audited_v2/report.json`.
+- No full529, external-domain, or official evaluation was run. Next attempt
+  must use exact 8-frame clips, the 464 verified training moment labels,
+  and a new predeclared stability/decoder-adaptation contract; do not scan
+  epochs or thresholds on this invalid setup.
 

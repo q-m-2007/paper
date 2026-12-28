@@ -1,0 +1,78 @@
+{"loaded_pairs": 100, "skipped_pairs": 0, "skip_examples": [], "held_fold": 0}
+[ST_DEBUG] ok st.shape=(768,) dim=1
+[PRIOR_DEBUG] mode='0' text=(1, 768) pix=(1, 256, 64, 64)
+{"mode": "semantic", "epoch": 1, "loss": 1.755905655398965}
+{"mode": "semantic", "epoch": 2, "loss": 8.270545888319612}
+{"mode": "semantic", "epoch": 3, "loss": 41.63347275406122}
+{"mode": "semantic", "epoch": 4, "loss": 4.9584884606301785}
+{
+  "protocol": {
+    "scope": "development-only full current-K8 SAMWISE probe on MeViS train529 fixed 100 counterfactual pairs; not a deployable online result",
+    "held_fold": 0,
+    "epochs": 4,
+    "learning_rate": 0.001,
+    "seed": 20261228,
+    "loss": "mask BCE + 0.5 Dice + 0.5 same-frame different-target margin ranking; no gain labels",
+    "train_scope": "folds != held_fold; video-disjoint",
+    "baseline": "frozen original [CLS]",
+    "matched_control": "same adapter class with repeat_cls4",
+    "artifact_warning": "GT masks and pair construction are diagnostic only; this cannot establish deployment J&F gain"
+  },
+  "results": {
+    "baseline_frozen_cls": {
+      "heldout": {
+        "pairs": 20,
+        "queries": 40,
+        "correct_primary_A": 0.75,
+        "correct_alternate_B": 0.1,
+        "paired_both_correct": 0.1,
+        "oriented_margin_mean": -0.04728397881212543,
+        "identity_auroc": 0.9375,
+        "target_mask_iou": 0.6032219422415688,
+        "adapter_prompt_applied": false
+      }
+    },
+    "semantic": {
+      "mode": "semantic",
+      "epochs": 4,
+      "learning_rate": 0.001,
+      "train_pairs": 80,
+      "role_sampling": "one random primary/alternate caption per pair per epoch",
+      "trainable_parameters": 397056,
+      "losses": [
+        {
+          "epoch": 1,
+          "loss": 1.755905655398965,
+          "elapsed_s": 91.37029492482543
+        },
+        {
+          "epoch": 2,
+          "loss": 8.270545888319612,
+          "elapsed_s": 177.72373702400364
+        },
+        {
+          "epoch": 3,
+          "loss": 41.63347275406122,
+          "elapsed_s": 263.69444331899285
+        },
+        {
+          "epoch": 4,
+          "loss": 4.9584884606301785,
+          "elapsed_s": 349.9497265149839
+        }
+      ],
+      "heldout": {
+        "pairs": 20,
+        "queries": 40,
+        "correct_primary_A": 0.7,
+        "correct_alternate_B": 0.15,
+        "paired_both_correct": 0.15,
+        "oriented_margin_mean": -0.04387130525027079,
+        "identity_auroc": 0.905,
+        "target_mask_iou": 0.519317514864542,
+        "adapter_prompt_applied": true
+      }
+    }
+  },
+  "skipped_pairs": []
+}
