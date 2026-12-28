@@ -1,0 +1,26 @@
+{
+  "protocol": "direct_full_cmt_tokens_to_original_sam_mask_decoder_v1",
+  "text_tokens": 32,
+  "split": "train64",
+  "n_expressions": 64,
+  "n_expression_frames": 3134,
+  "baseline_JF": 49.86877082966865,
+  "full_token_JF": 42.72070703434245,
+  "delta_JF": -7.148063795326188,
+  "delta_J": -6.290388974044875,
+  "delta_F": -8.005738616607506,
+  "wins": 18,
+  "losses": 42,
+  "ties": 4,
+  "bootstrap_95ci": [-14.027270091526574, -0.3714230649657162],
+  "fold_delta_JF": {
+    "0": -11.66571398763084,
+    "1": -12.96556248657129,
+    "2": -1.4915114136533052,
+    "3": -7.780969107720295,
+    "4": -1.3939368298659638
+  },
+  "worst_expression_delta": -94.7614241523574,
+  "best_expression_delta": 69.86820554386405,
+  "status": "REJECTED_FULL_COVERAGE"
+}

@@ -24,6 +24,10 @@ os.environ.setdefault(
     "GPT2_BPE_DIR", "/mnt/data0/qiaomai/Documents/assets/gpt2_bpe"
 )
 os.environ["SAMWISE_GATE_STATS"] = "1"
+os.environ["SAMWISE_ANCHOR_MODE"] = "clip"
+os.environ.setdefault("SAMWISE_TEXT_TOKENS", "1")
+os.environ["SAMWISE_TEXT_SKIP_CLS"] = "0"
+os.environ["SAMWISE_TEXT_POOL"] = "0"
 
 import cv2  # noqa: E402
 import numpy as np  # noqa: E402
@@ -282,7 +286,7 @@ def load_baseline_model(device: str = "cuda"):
 
 
 class DualObserver:
-    def __init__(self, model):
+    def __init__(self, model, rescore_candidates=False):
         self.model = model
         self.masks: dict[int, dict] = {}
         self.meta: dict[int, dict] = {}
@@ -293,6 +297,9 @@ class DualObserver:
         self.originals = {}
         self.hook = None
         self._in_observation = False
+        self.clip_full_gpu = None
+        self.clip_valid_cpu = None
+        self.rescore_candidates = bool(rescore_candidates)
 
     def _capture(self, branch: str, frame: int, output) -> None:
         if output is None or output.masks is None:
@@ -342,14 +349,32 @@ class DualObserver:
 
     def __enter__(self):
         model = self.model
+        if not hasattr(model, "_cmc_allow_writes"):
+            model._cmc_allow_writes = {}
         self.originals = {
             "w": model.compute_decoder_out_w_mem,
             "n": model.compute_decoder_out_no_mem,
             "apply": model.apply_decision,
+            "early": model._early_fusion_stage,
         }
         original_w = self.originals["w"]
         original_n = self.originals["n"]
         original_apply = self.originals["apply"]
+        original_early = self.originals["early"]
+
+        def early_wrapper(T, samples, txt, attention_mask):
+            vis, state, full = original_early(
+                T, samples, txt, attention_mask
+            )
+            self.clip_full_gpu = (
+                full.detach() if torch.is_tensor(full) else None
+            )
+            self.clip_valid_cpu = (
+                (~attention_mask).detach().bool().cpu()
+                if torch.is_tensor(attention_mask)
+                else None
+            )
+            return vis, state, full
 
         def w_wrapper(
             backbone_out, idx, memory_idx, memory_bank, motion=None
@@ -362,6 +387,8 @@ class DualObserver:
                 motion=motion,
             )
             clip_frames = getattr(model, "_audit_clip_frames", None)
+            current_feats = backbone_out.get_current_feats(idx)
+            f0 = current_feats[-1].detach().float().clone()
             local_index = int(idx)
             if (
                 clip_frames is not None
@@ -373,14 +400,27 @@ class DualObserver:
             # The original baseline uses relative memory_idx=0 for T==1.
             # Preserve that behavior for the model, but key observations by
             # the real absolute frame id in the current clip.
+            self.masks.setdefault(audit_frame, {})["_raw_f0"] = f0
             model._last_audit_frame = audit_frame
             self._capture("m", audit_frame, out)
             state = backbone_out.state[idx]
             if torch.is_tensor(state):
                 with torch.no_grad():
-                    prompt = model.sam.sam_prompt_encoder._embed_text(
-                        state.detach().float().reshape(1, -1)
-                    )
+                    state_f = state.detach().float()
+                    if state_f.ndim <= 1:
+                        text_in = state_f.reshape(1, -1)
+                        prompt = model.sam.sam_prompt_encoder._embed_text(
+                            text_in
+                        ).reshape(-1)
+                    else:
+                        text_in = state_f.reshape(
+                            1, *state_f.shape
+                        )
+                        prompt = (
+                            model.sam.sam_prompt_encoder._embed_text(text_in)
+                            .mean(dim=1)
+                            .reshape(-1)
+                        )
                 self.meta[audit_frame]["prompt_cls"] = (
                     prompt.detach()
                     .float()
@@ -396,7 +436,8 @@ class DualObserver:
             )
             if will_call_native_n:
                 self.native_cme_frames.add(audit_frame)
-            else:
+            observed = None
+            if (not will_call_native_n) or self.rescore_candidates:
                 snapshot = _snapshot_state(model)
                 self._in_observation = True
                 try:
@@ -404,11 +445,74 @@ class DualObserver:
                         observed = original_n(
                             backbone_out, idx, motion=motion
                         )
-                    self._capture("l", audit_frame, observed)
-                    self.observed_l_frames.add(audit_frame)
+                    if not will_call_native_n:
+                        self._capture("l", audit_frame, observed)
+                        self.observed_l_frames.add(audit_frame)
                 finally:
                     self._in_observation = False
                 _restore_state(model, snapshot)
+            if self.rescore_candidates and observed is not None:
+                with torch.no_grad():
+                    high_res = backbone_out.get_high_res_features(
+                        current_feats
+                    )
+                    pix_nomem = (
+                        current_feats[-1] + model.sam.no_mem_embed
+                    ).permute(1, 2, 0).view(1, 256, 64, 64)
+                    text_cls = backbone_out.state[idx:idx + 1]
+
+                    def rescore(candidate):
+                        result = model.sam._forward_sam_heads(
+                            backbone_features=pix_nomem,
+                            text_inputs=text_cls,
+                            mask_inputs=candidate.low_res_masks,
+                            high_res_features=high_res,
+                            multimask_output=False,
+                        )
+                        a = candidate.low_res_masks > 0
+                        b = result.low_res_masks > 0
+                        inter = int((a & b).sum().item())
+                        union = int((a | b).sum().item())
+                        rec_iou = 1.0 if union == 0 else inter / union
+                        delta = float(
+                            (
+                                torch.sigmoid(
+                                    result.low_res_masks.float()
+                                )
+                                - torch.sigmoid(
+                                    candidate.low_res_masks.float()
+                                )
+                            )
+                            .abs()
+                            .mean()
+                            .item()
+                        )
+                        return {
+                            "rec_iou": rec_iou,
+                            "delta": delta,
+                            "iou_pred": (
+                                float(result.ious.mean().item())
+                                if result.ious is not None
+                                else 0.0
+                            ),
+                            "obj_score": (
+                                float(
+                                    result.object_score_logits.mean().item()
+                                )
+                                if result.object_score_logits is not None
+                                else 0.0
+                            ),
+                        }
+
+                    for branch, candidate in (
+                        ("m", out),
+                        ("l", observed),
+                    ):
+                        values = rescore(candidate)
+                        for name, value in values.items():
+                            self.meta.setdefault(audit_frame, {})[
+                                f"rescore_{branch}_{name}"
+                            ] = value
             return out
 
         def n_wrapper(backbone_out, idx, motion=None):
@@ -434,6 +538,7 @@ class DualObserver:
         model.compute_decoder_out_w_mem = w_wrapper
         model.compute_decoder_out_no_mem = n_wrapper
         model.apply_decision = apply_wrapper
+        model._early_fusion_stage = early_wrapper
         self.hook = model.conditional_memory_encoder.register_forward_hook(
             cme_hook
         )
@@ -463,6 +568,56 @@ class DualObserver:
             denom = float(np.linalg.norm(a) * np.linalg.norm(b))
             return 0.0 if denom <= 1e-8 else float(np.dot(a, b) / denom)
 
+        def grid_patches(f0, weight):
+            if f0 is None:
+                return np.zeros((64, 256), dtype=np.float32)
+            value = f0.detach().float()
+            if value.ndim == 3 and value.shape[1] == 1:
+                value = value[:, 0, :]
+            elif value.ndim == 3 and value.shape[0] == 1:
+                value = value[0]
+            if value.ndim != 2 or value.shape[1] != 256:
+                raise RuntimeError(("grid feature shape", tuple(value.shape)))
+            side = int(math.isqrt(value.shape[0]))
+            if side * side != value.shape[0]:
+                raise RuntimeError(("non-square grid", value.shape[0]))
+            feat = value.reshape(side, side, 256)
+            feat64 = F.interpolate(
+                feat.permute(2, 0, 1)[None],
+                size=(64, 64),
+                mode="bilinear",
+                align_corners=False,
+            )[0].permute(1, 2, 0)
+            patches = []
+            for gy in range(8):
+                for gx in range(8):
+                    wc = weight[
+                        gy * 8:(gy + 1) * 8,
+                        gx * 8:(gx + 1) * 8,
+                    ]
+                    fc = feat64[
+                        gy * 8:(gy + 1) * 8,
+                        gx * 8:(gx + 1) * 8,
+                        :,
+                    ]
+                    denom = float(wc.sum().item())
+                    if denom <= 1e-8:
+                        patches.append(
+                            torch.zeros(
+                                256,
+                                device=value.device,
+                                dtype=value.dtype,
+                            )
+                        )
+                    else:
+                        patches.append(
+                            (fc * wc[:, :, None]).sum(dim=(0, 1))
+                            / denom
+                        )
+            return torch.stack(patches, dim=0).cpu().numpy().astype(
+                np.float32
+            )
+
         out = {}
         for frame in frames:
             data = self.masks.pop(frame)
@@ -490,6 +645,9 @@ class DualObserver:
             m_L = pool(mpix, wl)
             n_M = pool(npix, wm)
             n_L = pool(npix, wl)
+            raw_f0 = data.get("_raw_f0")
+            m_patches = grid_patches(raw_f0, wm)
+            l_patches = grid_patches(raw_f0, wl)
             meta = self.meta.pop(frame, {})
             meta.update(
                 {
@@ -516,6 +674,8 @@ class DualObserver:
                     "m_nomem": n_M,
                     "l_mem": m_L,
                     "l_nomem": n_L,
+                    "m_patches": m_patches,
+                    "l_patches": l_patches,
                 },
             }
         return out
@@ -525,10 +685,34 @@ class DualObserver:
         model.compute_decoder_out_w_mem = self.originals["w"]
         model.compute_decoder_out_no_mem = self.originals["n"]
         model.apply_decision = self.originals["apply"]
+        model._early_fusion_stage = self.originals["early"]
         if self.hook is not None:
             self.hook.remove()
             self.hook = None
         return False
+
+    def clip_prompt_tokens(self):
+        if self.clip_full_gpu is None or self.clip_valid_cpu is None:
+            return None, None
+        with torch.no_grad():
+            prompt = self.model.sam.sam_prompt_encoder._embed_text(
+                self.clip_full_gpu.float()
+            )
+        if prompt.ndim != 3:
+            raise RuntimeError(("clip prompt shape", tuple(prompt.shape)))
+        if prompt.shape[0] == 1:
+            prompt = prompt[0]
+        elif prompt.shape[1] == 1:
+            prompt = prompt[:, 0]
+        else:
+            raise RuntimeError(("clip prompt batch", tuple(prompt.shape)))
+        valid = self.clip_valid_cpu
+        if valid.ndim == 2 and valid.shape[0] == 1:
+            valid = valid[0]
+        return (
+            prompt.detach().float().cpu().half().numpy(),
+            valid.numpy().astype(bool),
+        )
 
 
 def _decode_gt_full(mask_dict, anno_ids: list, frame: int, oh: int, ow: int):
@@ -608,8 +792,17 @@ def main() -> None:
         default="none",
         choices=["none", "skip_conflict"],
     )
+    parser.add_argument("--text-tokens", type=int, default=1)
+    parser.add_argument("--text-skip-cls", action="store_true")
+    parser.add_argument("--text-pool", action="store_true")
+    parser.add_argument("--rescore-candidates", action="store_true")
     parser.add_argument("--threshold", type=float, default=0.5)
     args = parser.parse_args()
+    os.environ["SAMWISE_TEXT_TOKENS"] = str(max(1, args.text_tokens))
+    os.environ["SAMWISE_TEXT_SKIP_CLS"] = (
+        "1" if args.text_skip_cls else "0"
+    )
+    os.environ["SAMWISE_TEXT_POOL"] = "1" if args.text_pool else "0"
     args.output_dir.mkdir(parents=True, exist_ok=True)
     (args.output_dir / "expressions").mkdir(exist_ok=True)
 
@@ -694,6 +887,7 @@ def main() -> None:
         frames = meta[video]["frames"]
         n_frames = len(frames)
         if video not in video_cache:
+            video_cache.clear()
             dataset = VideoEvalDataset(
                 str(data_dir / "JPEGImages" / video),
                 frames,
@@ -732,7 +926,9 @@ def main() -> None:
             "l_nomem": [],
             "prompt_cls": [],
         }
-        obs = DualObserver(model)
+        obs = DualObserver(
+            model, rescore_candidates=args.rescore_candidates
+        )
         with obs:
             for start in range(0, n_frames, 8):
                 end = min(n_frames, start + 8)
@@ -1035,6 +1231,26 @@ def main() -> None:
                 "l_obj_score": meta_row.get("l_obj_score"),
                 "m_iou_pred": meta_row.get("m_iou_pred"),
                 "l_iou_pred": meta_row.get("l_iou_pred"),
+                "rescore_m_rec_iou": meta_row.get(
+                    "rescore_m_rec_iou"
+                ),
+                "rescore_l_rec_iou": meta_row.get(
+                    "rescore_l_rec_iou"
+                ),
+                "rescore_m_delta": meta_row.get("rescore_m_delta"),
+                "rescore_l_delta": meta_row.get("rescore_l_delta"),
+                "rescore_m_iou_pred": meta_row.get(
+                    "rescore_m_iou_pred"
+                ),
+                "rescore_l_iou_pred": meta_row.get(
+                    "rescore_l_iou_pred"
+                ),
+                "rescore_m_obj_score": meta_row.get(
+                    "rescore_m_obj_score"
+                ),
+                "rescore_l_obj_score": meta_row.get(
+                    "rescore_l_obj_score"
+                ),
                 "cos_mem_own_nomem_own": meta_row.get(
                     "cos_mem_own_nomem_own"
                 ),
@@ -1140,6 +1356,9 @@ def main() -> None:
     summary = {
         "shard": args.shard_index,
         "shard_count": args.shard_count,
+        "text_tokens": max(1, args.text_tokens),
+        "text_skip_cls": bool(args.text_skip_cls),
+        "text_pool": bool(args.text_pool),
         "videos_assigned": video_list,
         "assigned_work": int(assigned_work),
         "expressions": len(expr_rows),

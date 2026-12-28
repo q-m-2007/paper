@@ -112,3 +112,23 @@ both-wrong frames). No full793 run is justified yet.
   M/L/native J/F/J&F and causal internal features.
 - Raw expression NPZ masks/pointers remain on the server under
   `samwise_native_full793_dual_audit_v1/{dev32,train64}/expressions/`.
+
+## 2026-12-28 Dense phrase, full-token, and candidate-rescore round
+
+- Built dense causal patch packs (`m_patches/l_patches`, 64x256) and full
+  projected CMT tokens for train64/dev32/dev64 with exact native smoke parity.
+- Learned dense phrase adapter and fixed dense linear probe both failed
+  train64 OOF (`dense_full -1.605`; `dense_all -0.069`). Fold0 train AUROC
+  `0.999` versus held-out `0.459` confirms video-fold overfit.
+- Directly passing full CMT tokens to the original mask decoder failed on
+  full train64: `-7.148 J&F` (18/42/4 W/L/T; all five folds negative).
+  The apparent `+7.35` on the first shard was shard bias.
+- Candidate mask-decoder self-consistency (`rec_iou`) gave train64 OOF
+  `+0.522` with all folds positive, but dev32 `-1.019` despite frame AUROC
+  `0.759`. A train64-OOF calibrated logistic gave train `+0.105` and dev32
+  `-1.114` (0/3/29 W/L/T). High AUROC did not translate into action payoff.
+- Decision: stop frozen-output branch selection variants. No full793 run.
+  Next work must optimize clip/expression action payoff or change the learned
+  internal representation rather than adding more gates.
+- Evidence: `ROUND_RESULT_2026-12-28.md`,
+  `results/dense_phrase_round_2026-12-28/`.

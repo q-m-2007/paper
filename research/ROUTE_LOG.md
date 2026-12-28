@@ -365,3 +365,18 @@
   pretrained interaction/supervision mechanism, not another pooled-cosine
   variant of these tensors.
 
+## 2026-12-28 | Dense phrase, direct full tokens, and candidate rescoring closed
+
+- Dense phrase-patch extraction was output-neutral, but learned and
+  fixed-linear readouts failed train64 video-grouped OOF and dev did not
+  unlock.
+- Direct full CMT tokens into the original mask decoder were rejected on
+  full train64 (`-7.148 J&F`, all folds negative).
+- Candidate mask-decoder self-consistency showed a real ranking signal
+  (`rec_iou` train AUROC `0.667`, deviation `+0.522`), but fixed-sign
+  switching failed dev32 (`-1.019`), and a train-OOF calibrated selector
+  also failed dev32 (`-1.114`, 0 wins/3 losses).
+- Stop condition reached for frozen-output branch arbitration. Do not
+  add another threshold or gate. Future work must target clip-level
+  action payoff or a learned baseline-internal representation.
+

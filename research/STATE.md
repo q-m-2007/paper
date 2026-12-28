@@ -397,3 +397,22 @@ Updated: 2026-12-28 15:26 CST
   skip-conflict memory writing lost `-1.065` on dev32. Frozen-output P1
   gates and naive memory-write gating are now closed; do not run full793.
 
+## 2026-12-28 dense phrase / full token / candidate rescore round
+
+- Built dense causal patch packs and projected CMT tokens for
+  train64/dev32/dev64 with exact native smoke parity.
+- Learned dense phrase adapter (`-1.605` train64 OOF; fold0 train AUROC
+  `0.999` vs held-out `0.459`) and fixed 9-statistic dense linear probe
+  (`dense_all -0.069`) failed. Close dense readout on frozen features.
+- Passing full CMT tokens directly into the original mask decoder failed
+  on full train64: `-7.148 J&F`, 18/42/4 W/L/T, all five folds negative.
+  The first-shard `+7.35` was sampling bias.
+- Candidate mask-decoder self-consistency `rec_iou` had train64 OOF
+  `+0.522` (all folds positive) but dev32 `-1.019` despite AUROC `0.759`.
+  A train-OOF calibrated logistic gave train `+0.105`, dev32 `-1.114`
+  (0/3/29 W/L/T). High ranking AUROC did not convert to positive switch
+  payoff.
+- Decision: stop frozen-output branch selection variants; no full793
+  run. Next work must optimize clip/expression action payoff or modify
+  the learned internal representation.
+
