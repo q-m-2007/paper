@@ -1,0 +1,448 @@
+{
+  "seed": "p1p2-r0-natural-v1",
+  "natural32": [
+    {
+      "task": 52,
+      "video": "3ce39548588b",
+      "exp_id": "1",
+      "frames": 90,
+      "fold": 4
+    },
+    {
+      "task": 54,
+      "video": "77dcbfaec115",
+      "exp_id": "1",
+      "frames": 34,
+      "fold": 2
+    },
+    {
+      "task": 65,
+      "video": "9f9baf3dec1a",
+      "exp_id": "2",
+      "frames": 90,
+      "fold": 3
+    },
+    {
+      "task": 105,
+      "video": "46a0e5d13e8d",
+      "exp_id": "1",
+      "frames": 90,
+      "fold": 4
+    },
+    {
+      "task": 109,
+      "video": "d929ab9197dd",
+      "exp_id": "29",
+      "frames": 60,
+      "fold": 3
+    },
+    {
+      "task": 115,
+      "video": "e56c455d3487",
+      "exp_id": "1",
+      "frames": 31,
+      "fold": 3
+    },
+    {
+      "task": 132,
+      "video": "0d4efd4adace",
+      "exp_id": "2",
+      "frames": 40,
+      "fold": 0
+    },
+    {
+      "task": 146,
+      "video": "527b9d1bb705",
+      "exp_id": "15",
+      "frames": 93,
+      "fold": 2
+    },
+    {
+      "task": 148,
+      "video": "79404555b980",
+      "exp_id": "1",
+      "frames": 40,
+      "fold": 3
+    },
+    {
+      "task": 186,
+      "video": "80cfdfe2f0a6",
+      "exp_id": "4",
+      "frames": 90,
+      "fold": 3
+    },
+    {
+      "task": 202,
+      "video": "0679992bb240",
+      "exp_id": "2",
+      "frames": 40,
+      "fold": 1
+    },
+    {
+      "task": 204,
+      "video": "6ad7548e5df3",
+      "exp_id": "4",
+      "frames": 40,
+      "fold": 4
+    },
+    {
+      "task": 240,
+      "video": "a3563aebfa73",
+      "exp_id": "0",
+      "frames": 40,
+      "fold": 1
+    },
+    {
+      "task": 262,
+      "video": "976c642987e6",
+      "exp_id": "0",
+      "frames": 36,
+      "fold": 3
+    },
+    {
+      "task": 265,
+      "video": "d470fa3beeaa",
+      "exp_id": "1",
+      "frames": 90,
+      "fold": 4
+    },
+    {
+      "task": 271,
+      "video": "d6c2488461a7",
+      "exp_id": "11",
+      "frames": 90,
+      "fold": 3
+    },
+    {
+      "task": 277,
+      "video": "15108718cdc2",
+      "exp_id": "2",
+      "frames": 39,
+      "fold": 0
+    },
+    {
+      "task": 286,
+      "video": "e62fb3021728",
+      "exp_id": "3",
+      "frames": 40,
+      "fold": 4
+    },
+    {
+      "task": 306,
+      "video": "3f0f3b1209db",
+      "exp_id": "0",
+      "frames": 40,
+      "fold": 0
+    },
+    {
+      "task": 309,
+      "video": "a1a46c91c7f2",
+      "exp_id": "9",
+      "frames": 42,
+      "fold": 4
+    },
+    {
+      "task": 332,
+      "video": "b567831f5456",
+      "exp_id": "0",
+      "frames": 40,
+      "fold": 0
+    },
+    {
+      "task": 335,
+      "video": "ba09f9269b9d",
+      "exp_id": "16",
+      "frames": 50,
+      "fold": 1
+    },
+    {
+      "task": 337,
+      "video": "66dc530fff4b",
+      "exp_id": "4",
+      "frames": 36,
+      "fold": 1
+    },
+    {
+      "task": 368,
+      "video": "a0a19e1eb2cc",
+      "exp_id": "37",
+      "frames": 59,
+      "fold": 1
+    },
+    {
+      "task": 416,
+      "video": "f147698bb286",
+      "exp_id": "4",
+      "frames": 50,
+      "fold": 0
+    },
+    {
+      "task": 424,
+      "video": "3da0c3629ab5",
+      "exp_id": "25",
+      "frames": 84,
+      "fold": 3
+    },
+    {
+      "task": 430,
+      "video": "bd1e5f9f9601",
+      "exp_id": "1",
+      "frames": 90,
+      "fold": 4
+    },
+    {
+      "task": 471,
+      "video": "39d59448d1c0",
+      "exp_id": "4",
+      "frames": 40,
+      "fold": 2
+    },
+    {
+      "task": 475,
+      "video": "3a7632236da5",
+      "exp_id": "1",
+      "frames": 77,
+      "fold": 1
+    },
+    {
+      "task": 492,
+      "video": "cf6524ce0d9b",
+      "exp_id": "39",
+      "frames": 68,
+      "fold": 0
+    },
+    {
+      "task": 504,
+      "video": "749e36bf037b",
+      "exp_id": "1",
+      "frames": 40,
+      "fold": 0
+    },
+    {
+      "task": 510,
+      "video": "0b256bc9646f",
+      "exp_id": "11",
+      "frames": 36,
+      "fold": 1
+    }
+  ],
+  "error24_rule": "disjoint first 24 by descending frozen P1 error_mass plus candidate oracle positive headroom; no policy scores used",
+  "error24": [
+    {
+      "task": 5,
+      "video": "a9244b4df48e",
+      "exp_id": "1",
+      "frames": 40,
+      "fold": 4,
+      "frozen_p1_error_mass": 84.34050140082836,
+      "candidate_oracle_headroom": 117.3536483809352
+    },
+    {
+      "task": 20,
+      "video": "275aa4337be6",
+      "exp_id": "19",
+      "frames": 89,
+      "fold": 3,
+      "frozen_p1_error_mass": 87.91190889176357,
+      "candidate_oracle_headroom": 100.51759814412407
+    },
+    {
+      "task": 74,
+      "video": "c55b54a78ae3",
+      "exp_id": "1",
+      "frames": 90,
+      "fold": 2,
+      "frozen_p1_error_mass": 99.98629629645083,
+      "candidate_oracle_headroom": 84.53142170508703
+    },
+    {
+      "task": 80,
+      "video": "dd7deadc1033",
+      "exp_id": "1",
+      "frames": 33,
+      "fold": 0,
+      "frozen_p1_error_mass": 90.9090909090909,
+      "candidate_oracle_headroom": 81.24029564135003
+    },
+    {
+      "task": 93,
+      "video": "d5154b22eb94",
+      "exp_id": "2",
+      "frames": 40,
+      "fold": 0,
+      "frozen_p1_error_mass": 100.0,
+      "candidate_oracle_headroom": 151.8243685245514
+    },
+    {
+      "task": 126,
+      "video": "7ed834998adb",
+      "exp_id": "1",
+      "frames": 40,
+      "fold": 2,
+      "frozen_p1_error_mass": 86.6093292966485,
+      "candidate_oracle_headroom": 177.75400977730752
+    },
+    {
+      "task": 167,
+      "video": "92692e379102",
+      "exp_id": "6",
+      "frames": 43,
+      "fold": 4,
+      "frozen_p1_error_mass": 81.3953488372093,
+      "candidate_oracle_headroom": 89.55052224979845
+    },
+    {
+      "task": 173,
+      "video": "8efdb105f6c0",
+      "exp_id": "14",
+      "frames": 90,
+      "fold": 2,
+      "frozen_p1_error_mass": 93.33333333333333,
+      "candidate_oracle_headroom": 169.9166061401367
+    },
+    {
+      "task": 197,
+      "video": "5674aa2b1d90",
+      "exp_id": "7",
+      "frames": 61,
+      "fold": 4,
+      "frozen_p1_error_mass": 72.1311475409836,
+      "candidate_oracle_headroom": 151.87596317979157
+    },
+    {
+      "task": 248,
+      "video": "74d19b8d1c82",
+      "exp_id": "4",
+      "frames": 40,
+      "fold": 4,
+      "frozen_p1_error_mass": 87.30331900417805,
+      "candidate_oracle_headroom": 112.55184752345085
+    },
+    {
+      "task": 249,
+      "video": "f53306ade50a",
+      "exp_id": "12",
+      "frames": 30,
+      "fold": 4,
+      "frozen_p1_error_mass": 98.01797410647075,
+      "candidate_oracle_headroom": 76.43908166885376
+    },
+    {
+      "task": 281,
+      "video": "fa60241a7a0a",
+      "exp_id": "12",
+      "frames": 93,
+      "fold": 4,
+      "frozen_p1_error_mass": 100.0,
+      "candidate_oracle_headroom": 245.8398905108052
+    },
+    {
+      "task": 287,
+      "video": "8d07983c74e2",
+      "exp_id": "5",
+      "frames": 70,
+      "fold": 0,
+      "frozen_p1_error_mass": 65.82422432899475,
+      "candidate_oracle_headroom": 97.69629640579224
+    },
+    {
+      "task": 321,
+      "video": "1fe76eec59d1",
+      "exp_id": "4",
+      "frames": 40,
+      "fold": 4,
+      "frozen_p1_error_mass": 97.8437310770154,
+      "candidate_oracle_headroom": 129.24531984329224
+    },
+    {
+      "task": 344,
+      "video": "b4eb2e79f26f",
+      "exp_id": "1",
+      "frames": 31,
+      "fold": 1,
+      "frozen_p1_error_mass": 77.35032875307145,
+      "candidate_oracle_headroom": 173.40349578857422
+    },
+    {
+      "task": 376,
+      "video": "c0bab5248966",
+      "exp_id": "19",
+      "frames": 30,
+      "fold": 4,
+      "frozen_p1_error_mass": 98.5196346282959,
+      "candidate_oracle_headroom": 118.33158248265585
+    },
+    {
+      "task": 452,
+      "video": "63c159bdcd70",
+      "exp_id": "3",
+      "frames": 40,
+      "fold": 4,
+      "frozen_p1_error_mass": 94.11771629452706,
+      "candidate_oracle_headroom": 83.35742602944374
+    },
+    {
+      "task": 456,
+      "video": "1a18f2d863e3",
+      "exp_id": "1",
+      "frames": 90,
+      "fold": 1,
+      "frozen_p1_error_mass": 100.0,
+      "candidate_oracle_headroom": 145.30156276490953
+    },
+    {
+      "task": 457,
+      "video": "6a29f4b93a6d",
+      "exp_id": "11",
+      "frames": 40,
+      "fold": 1,
+      "frozen_p1_error_mass": 83.75325145125389,
+      "candidate_oracle_headroom": 145.6899211168289
+    },
+    {
+      "task": 461,
+      "video": "8c62f65179eb",
+      "exp_id": "7",
+      "frames": 84,
+      "fold": 0,
+      "frozen_p1_error_mass": 95.23809523809524,
+      "candidate_oracle_headroom": 205.20697920663017
+    },
+    {
+      "task": 462,
+      "video": "523a57e162f3",
+      "exp_id": "5",
+      "frames": 90,
+      "fold": 2,
+      "frozen_p1_error_mass": 88.88888888888889,
+      "candidate_oracle_headroom": 193.82207142512004
+    },
+    {
+      "task": 463,
+      "video": "16ad15f9d270",
+      "exp_id": "21",
+      "frames": 70,
+      "fold": 0,
+      "frozen_p1_error_mass": 86.84404176984515,
+      "candidate_oracle_headroom": 103.3293179341725
+    },
+    {
+      "task": 466,
+      "video": "dcd4c18169c7",
+      "exp_id": "1",
+      "frames": 40,
+      "fold": 1,
+      "frozen_p1_error_mass": 67.8415283203125,
+      "candidate_oracle_headroom": 108.62291498184204
+    },
+    {
+      "task": 470,
+      "video": "4642f4d4f775",
+      "exp_id": "1",
+      "frames": 90,
+      "fold": 4,
+      "frozen_p1_error_mass": 68.88888888888889,
+      "candidate_oracle_headroom": 91.71945080227322
+    }
+  ]
+}

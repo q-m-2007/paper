@@ -216,3 +216,26 @@
   choice; until then, keep this route blocked rather than calling it
   mechanism NO-GO.
 
+## 2026-12-28 16:18 | P1/P2 frozen CCMF R0 (source pass, external blocked)
+
+- Reopened the original P1/P2 route under the explicit rescue taskbook.
+  Used only the frozen 2026-12-18 models and saved source OOF score
+  tables; no fold-model in-sample scoring, no new training, no official
+  submission.
+- Seven model hashes matched the frozen manifest. Coverage hard assertions
+  passed: 529 tasks, 28,247 unique frames, contiguous `frame_pos`, exact
+  label/score alignment.
+- Source exact96 macro J&F: P1 `61.2677108`; `clear_only +0.446874`;
+  `a_only +1.107328`; `b_only +0.257517`; `ccmf_only +1.364845`;
+  `full_no_b +1.553683`; `full +1.827290`. The full and full_no_b values
+  reproduce the old frozen numbers to zero floating-point difference.
+- The full gain is not uniform: fixed `natural32` is `+0.492611`, while
+  `high_p1_ge80` is `-0.596397` (CI `[-1.0155, -0.2456]`) and worst
+  task is `-27.9177`. The result is not promotable without risk repair.
+- External R0 diagnosed a concrete blocker: exact 436/512/496/573 frozen
+  feature tables are absent for DAVIS/YTVOS train; existing
+  `p2_cross_domain_train_v3` has a different adopted-P1 schema. In
+  addition, DAVIS `boxing-fisheye` has 3-frame mask mismatch between
+  `external_train_p1_v1/packed.npz` and `external_branch_pool_v1`.
+- Artifacts and independent audit: `experiments/p1p2_ccmf_rescue_mvp_v1/`.
+

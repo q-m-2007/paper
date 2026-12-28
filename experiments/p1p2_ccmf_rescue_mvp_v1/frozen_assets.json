@@ -1,0 +1,55 @@
+{
+  "name": "P2-frozen-empty-a-ccmf-v1",
+  "manifest_path": "/mnt/data0/qiaomai/Documents/reports/p2_identity_metric_v1/frozen_p2_manifest_2026-12-18.json",
+  "thresholds": {
+    "empty_enter_absent_score": 0.4519179178628365,
+    "empty_exit_absent_score": 0.3163425425039853,
+    "a_gate": 0.7496240210807781,
+    "ccmf_pred_jf": 1.0
+  },
+  "models": {
+    "empty": {
+      "path": "/mnt/data0/qiaomai/Documents/reports/p2_identity_metric_v1/unified_presence_oof_v1/models.joblib",
+      "expected_sha256": "b0af41305874d693c62886d17dbd3f7fc77b5ded389993ef003ae8fef2b6faca"
+    },
+    "a_u2_clip_hgb": {
+      "path": "/mnt/data0/qiaomai/Documents/reports/p2_identity_metric_v1/unified_presence_oof_v2_clip/models.joblib",
+      "expected_sha256": "cefeb47d1cbac3839f05c7360633dbabc09abc7124c4e16604cd53f3cb3bcb43"
+    },
+    "a_et_20261218": {
+      "path": "/mnt/data0/qiaomai/Documents/reports/p2_identity_metric_v1/unified_presence_et/models.joblib",
+      "expected_sha256": "d8a5dfa3150098658fc9b600eb9ca659b5cf1c1a1ffb27356012313527b41efe"
+    },
+    "a_et_20261219": {
+      "path": "/mnt/data0/qiaomai/Documents/reports/p2_identity_metric_v1/unified_presence_et_s20261219/models.joblib",
+      "expected_sha256": "a00e2ac02bb14fe8f2816551eda75de4ad1283096db821eca26c57542e7148a8"
+    },
+    "a_et_20261220": {
+      "path": "/mnt/data0/qiaomai/Documents/reports/p2_identity_metric_v1/unified_presence_et_s20261220/models.joblib",
+      "expected_sha256": "535e281a71b08633f21ef77bf24dc163e8652df691af371cbf203b17b648b952"
+    },
+    "ccmf_v3": {
+      "path": "/mnt/data0/qiaomai/Documents/reports/p2_identity_metric_v1/ccmf_component_quality_oof_v3_clean/models.joblib",
+      "expected_sha256": "5d2a0827cb7190da3200648c2ee6e424c3fb4e813194e2509810e9f4e2089a66"
+    },
+    "ccmf_v5": {
+      "path": "/mnt/data0/qiaomai/Documents/reports/p2_identity_metric_v1/ccmf_component_quality_oof_v5_clip/models.joblib",
+      "expected_sha256": "4bfd4a3c026a9ab500d18b17be6c40195ccb127bf6a336443346eb7f8b3ce2da"
+    }
+  },
+  "source_oof_scores": {
+    "empty": "/mnt/data0/qiaomai/Documents/reports/p2_identity_metric_v1/unified_presence_oof_v1/train_scores.npz",
+    "a_u2": "/mnt/data0/qiaomai/Documents/reports/p2_identity_metric_v1/unified_presence_oof_v2_clip/train_scores.npz",
+    "a_et": [
+      "/mnt/data0/qiaomai/Documents/reports/p2_identity_metric_v1/unified_presence_et/train_scores.npz",
+      "/mnt/data0/qiaomai/Documents/reports/p2_identity_metric_v1/unified_presence_et_s20261219/train_scores.npz",
+      "/mnt/data0/qiaomai/Documents/reports/p2_identity_metric_v1/unified_presence_et_s20261220/train_scores.npz"
+    ],
+    "ccmf_v3": "/mnt/data0/qiaomai/Documents/reports/p2_identity_metric_v1/ccmf_component_quality_oof_v3_clean/train_oof_candidate_scores.npz",
+    "ccmf_v5": "/mnt/data0/qiaomai/Documents/reports/p2_identity_metric_v1/ccmf_component_quality_oof_v5_clip/train_oof_candidate_scores.npz"
+  },
+  "source_labels": "/mnt/data0/qiaomai/Documents/reports/p2_identity_metric_v1/k8_always_train529_v1/exact96_labels/exact96_jf.npz",
+  "source_records": "/mnt/data0/qiaomai/Documents/reports/p2_identity_metric_v1/k8_always_train529_v1/features_combined/train_combined_records.json",
+  "source_pool": "/mnt/data0/qiaomai/Documents/reports/p2_identity_metric_v1/k8_always_train529_v1/tasks/cache249_plus_extra200_plus_v3/pool.npz",
+  "fold_function": "int(sha256('samwise-p2-counterfactual-v1|' + video).hexdigest()[:8], 16) % 5"
+}

@@ -224,3 +224,32 @@ Updated: 2026-12-28 15:26 CST
 - No SSA S0/S1 experiment, feature extraction, full529, external, or
   official evaluation was launched. Sealed splits and GPU0 untouched.
 
+## 2026-12-28 16:18 P1/P2 frozen CCMF R0
+
+- Switched back to the explicit P1/P2 rescue taskbook. The frozen
+  2026-12-18 `P2-frozen-empty-a-ccmf-v1` manifest and all seven model
+  SHA256 values matched the remote files.
+- Exact cached source replay used saved video-grouped OOF scores, not
+  full-fold model ensembles on training rows. Coverage passed at
+  529 tasks / 28,247 unique frames.
+- Source results: frozen P1 `61.2677108`; `clear_only +0.446874`;
+  `a_only +1.107328`; `b_only +0.257517`; `ccmf_only +1.364845`;
+  `full_no_b +1.553683`; `full +1.827290` (exact match to the frozen
+  record, all five folds positive).
+- Risk result: `high_p1_ge80` (210 tasks) is `-0.596397` for `full`,
+  bootstrap 95% CI `[-1.0155, -0.2456]`, worst task `-27.918`.
+  Fixed `natural32` is only `+0.492611`; fixed `error24` is `+28.462270`.
+- External R0 is blocked. DAVIS/YTVOS train caches have original P1
+  decisions, K8 masks and DINO evidence, but not the exact 436/512/496/573
+  frozen P2 feature tensors. The different-schema adopted-P1
+  `p2_cross_domain_train_v3` pack was not substituted.
+- Two-video cache cross-check passed on YTVOS, but DAVIS
+  `boxing-fisheye` differed on 3 frames between `packed.npz` and
+  `external_branch_pool_v1` (raw-code buckets 2/3). No external score was
+  produced.
+- Independent audit: `PASS` for the frozen source replay only; no
+  promotion, main-code change or official submission. Current safe action:
+  keep P1; do not enable the frozen P2 globally. Next bounded source target
+  is the B component, because B-only is weak and the high-P1 slice is the
+  observed regression.
+

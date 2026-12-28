@@ -1,0 +1,1268 @@
+{
+  "davis": {
+    "status": "BLOCKED_P1_CACHE_MASK_PARITY_AND_FROZEN_FEATURES_MISSING",
+    "selection_rule": "all train-split tasks for first 30 unique videos by sha256('p1p2-r0-external-v1|dataset|video')",
+    "available_train_tasks": 123,
+    "available_train_videos": 24,
+    "selected_videos": [
+      "bmx-bumps",
+      "boxing-fisheye",
+      "cat-girl",
+      "classic-car",
+      "crossing",
+      "dancing",
+      "dogs-scale",
+      "drone",
+      "hockey",
+      "horsejump-low",
+      "kite-walk",
+      "lady-running",
+      "lindy-hop",
+      "longboard",
+      "motorbike",
+      "night-race",
+      "schoolgirls",
+      "scooter-gray",
+      "sheep",
+      "stunt",
+      "surf",
+      "tennis",
+      "tractor-sand",
+      "walking"
+    ],
+    "selected_task_count": 123,
+    "selected_frame_count": 8606,
+    "selected_tasks": [
+      {
+        "video": "bmx-bumps",
+        "exp_id": "0",
+        "frames": 90,
+        "split": "train"
+      },
+      {
+        "video": "bmx-bumps",
+        "exp_id": "1",
+        "frames": 90,
+        "split": "train"
+      },
+      {
+        "video": "bmx-bumps",
+        "exp_id": "4",
+        "frames": 90,
+        "split": "train"
+      },
+      {
+        "video": "bmx-bumps",
+        "exp_id": "6",
+        "frames": 90,
+        "split": "train"
+      },
+      {
+        "video": "boxing-fisheye",
+        "exp_id": "0",
+        "frames": 87,
+        "split": "train"
+      },
+      {
+        "video": "boxing-fisheye",
+        "exp_id": "1",
+        "frames": 87,
+        "split": "train"
+      },
+      {
+        "video": "boxing-fisheye",
+        "exp_id": "10",
+        "frames": 87,
+        "split": "train"
+      },
+      {
+        "video": "boxing-fisheye",
+        "exp_id": "11",
+        "frames": 87,
+        "split": "train"
+      },
+      {
+        "video": "boxing-fisheye",
+        "exp_id": "4",
+        "frames": 87,
+        "split": "train"
+      },
+      {
+        "video": "boxing-fisheye",
+        "exp_id": "5",
+        "frames": 87,
+        "split": "train"
+      },
+      {
+        "video": "cat-girl",
+        "exp_id": "0",
+        "frames": 89,
+        "split": "train"
+      },
+      {
+        "video": "cat-girl",
+        "exp_id": "1",
+        "frames": 89,
+        "split": "train"
+      },
+      {
+        "video": "cat-girl",
+        "exp_id": "4",
+        "frames": 89,
+        "split": "train"
+      },
+      {
+        "video": "cat-girl",
+        "exp_id": "5",
+        "frames": 89,
+        "split": "train"
+      },
+      {
+        "video": "classic-car",
+        "exp_id": "0",
+        "frames": 63,
+        "split": "train"
+      },
+      {
+        "video": "classic-car",
+        "exp_id": "1",
+        "frames": 63,
+        "split": "train"
+      },
+      {
+        "video": "classic-car",
+        "exp_id": "10",
+        "frames": 63,
+        "split": "train"
+      },
+      {
+        "video": "classic-car",
+        "exp_id": "11",
+        "frames": 63,
+        "split": "train"
+      },
+      {
+        "video": "classic-car",
+        "exp_id": "4",
+        "frames": 63,
+        "split": "train"
+      },
+      {
+        "video": "classic-car",
+        "exp_id": "5",
+        "frames": 63,
+        "split": "train"
+      },
+      {
+        "video": "crossing",
+        "exp_id": "0",
+        "frames": 52,
+        "split": "train"
+      },
+      {
+        "video": "crossing",
+        "exp_id": "1",
+        "frames": 52,
+        "split": "train"
+      },
+      {
+        "video": "crossing",
+        "exp_id": "10",
+        "frames": 52,
+        "split": "train"
+      },
+      {
+        "video": "crossing",
+        "exp_id": "11",
+        "frames": 52,
+        "split": "train"
+      },
+      {
+        "video": "crossing",
+        "exp_id": "4",
+        "frames": 52,
+        "split": "train"
+      },
+      {
+        "video": "crossing",
+        "exp_id": "5",
+        "frames": 52,
+        "split": "train"
+      },
+      {
+        "video": "dancing",
+        "exp_id": "0",
+        "frames": 62,
+        "split": "train"
+      },
+      {
+        "video": "dancing",
+        "exp_id": "1",
+        "frames": 62,
+        "split": "train"
+      },
+      {
+        "video": "dancing",
+        "exp_id": "10",
+        "frames": 62,
+        "split": "train"
+      },
+      {
+        "video": "dancing",
+        "exp_id": "11",
+        "frames": 62,
+        "split": "train"
+      },
+      {
+        "video": "dancing",
+        "exp_id": "4",
+        "frames": 62,
+        "split": "train"
+      },
+      {
+        "video": "dancing",
+        "exp_id": "5",
+        "frames": 62,
+        "split": "train"
+      },
+      {
+        "video": "dogs-scale",
+        "exp_id": "0",
+        "frames": 83,
+        "split": "train"
+      },
+      {
+        "video": "dogs-scale",
+        "exp_id": "1",
+        "frames": 83,
+        "split": "train"
+      },
+      {
+        "video": "dogs-scale",
+        "exp_id": "10",
+        "frames": 83,
+        "split": "train"
+      },
+      {
+        "video": "dogs-scale",
+        "exp_id": "11",
+        "frames": 83,
+        "split": "train"
+      },
+      {
+        "video": "dogs-scale",
+        "exp_id": "4",
+        "frames": 83,
+        "split": "train"
+      },
+      {
+        "video": "dogs-scale",
+        "exp_id": "5",
+        "frames": 83,
+        "split": "train"
+      },
+      {
+        "video": "drone",
+        "exp_id": "0",
+        "frames": 91,
+        "split": "train"
+      },
+      {
+        "video": "drone",
+        "exp_id": "1",
+        "frames": 91,
+        "split": "train"
+      },
+      {
+        "video": "drone",
+        "exp_id": "10",
+        "frames": 91,
+        "split": "train"
+      },
+      {
+        "video": "drone",
+        "exp_id": "11",
+        "frames": 91,
+        "split": "train"
+      },
+      {
+        "video": "drone",
+        "exp_id": "4",
+        "frames": 91,
+        "split": "train"
+      },
+      {
+        "video": "drone",
+        "exp_id": "5",
+        "frames": 91,
+        "split": "train"
+      },
+      {
+        "video": "hockey",
+        "exp_id": "0",
+        "frames": 75,
+        "split": "train"
+      },
+      {
+        "video": "hockey",
+        "exp_id": "10",
+        "frames": 75,
+        "split": "train"
+      },
+      {
+        "video": "hockey",
+        "exp_id": "11",
+        "frames": 75,
+        "split": "train"
+      },
+      {
+        "video": "hockey",
+        "exp_id": "3",
+        "frames": 75,
+        "split": "train"
+      },
+      {
+        "video": "hockey",
+        "exp_id": "4",
+        "frames": 75,
+        "split": "train"
+      },
+      {
+        "video": "hockey",
+        "exp_id": "7",
+        "frames": 75,
+        "split": "train"
+      },
+      {
+        "video": "horsejump-low",
+        "exp_id": "0",
+        "frames": 60,
+        "split": "train"
+      },
+      {
+        "video": "horsejump-low",
+        "exp_id": "1",
+        "frames": 60,
+        "split": "train"
+      },
+      {
+        "video": "horsejump-low",
+        "exp_id": "4",
+        "frames": 60,
+        "split": "train"
+      },
+      {
+        "video": "horsejump-low",
+        "exp_id": "5",
+        "frames": 60,
+        "split": "train"
+      },
+      {
+        "video": "kite-walk",
+        "exp_id": "0",
+        "frames": 80,
+        "split": "train"
+      },
+      {
+        "video": "kite-walk",
+        "exp_id": "1",
+        "frames": 80,
+        "split": "train"
+      },
+      {
+        "video": "kite-walk",
+        "exp_id": "10",
+        "frames": 80,
+        "split": "train"
+      },
+      {
+        "video": "kite-walk",
+        "exp_id": "11",
+        "frames": 80,
+        "split": "train"
+      },
+      {
+        "video": "kite-walk",
+        "exp_id": "4",
+        "frames": 80,
+        "split": "train"
+      },
+      {
+        "video": "kite-walk",
+        "exp_id": "5",
+        "frames": 80,
+        "split": "train"
+      },
+      {
+        "video": "lady-running",
+        "exp_id": "0",
+        "frames": 65,
+        "split": "train"
+      },
+      {
+        "video": "lady-running",
+        "exp_id": "1",
+        "frames": 65,
+        "split": "train"
+      },
+      {
+        "video": "lady-running",
+        "exp_id": "4",
+        "frames": 65,
+        "split": "train"
+      },
+      {
+        "video": "lady-running",
+        "exp_id": "5",
+        "frames": 65,
+        "split": "train"
+      },
+      {
+        "video": "lindy-hop",
+        "exp_id": "0",
+        "frames": 73,
+        "split": "train"
+      },
+      {
+        "video": "lindy-hop",
+        "exp_id": "1",
+        "frames": 73,
+        "split": "train"
+      },
+      {
+        "video": "lindy-hop",
+        "exp_id": "10",
+        "frames": 73,
+        "split": "train"
+      },
+      {
+        "video": "lindy-hop",
+        "exp_id": "11",
+        "frames": 73,
+        "split": "train"
+      },
+      {
+        "video": "lindy-hop",
+        "exp_id": "4",
+        "frames": 73,
+        "split": "train"
+      },
+      {
+        "video": "lindy-hop",
+        "exp_id": "5",
+        "frames": 73,
+        "split": "train"
+      },
+      {
+        "video": "longboard",
+        "exp_id": "0",
+        "frames": 52,
+        "split": "train"
+      },
+      {
+        "video": "longboard",
+        "exp_id": "1",
+        "frames": 52,
+        "split": "train"
+      },
+      {
+        "video": "longboard",
+        "exp_id": "10",
+        "frames": 52,
+        "split": "train"
+      },
+      {
+        "video": "longboard",
+        "exp_id": "11",
+        "frames": 52,
+        "split": "train"
+      },
+      {
+        "video": "longboard",
+        "exp_id": "4",
+        "frames": 52,
+        "split": "train"
+      },
+      {
+        "video": "longboard",
+        "exp_id": "5",
+        "frames": 52,
+        "split": "train"
+      },
+      {
+        "video": "motorbike",
+        "exp_id": "0",
+        "frames": 43,
+        "split": "train"
+      },
+      {
+        "video": "motorbike",
+        "exp_id": "10",
+        "frames": 43,
+        "split": "train"
+      },
+      {
+        "video": "motorbike",
+        "exp_id": "11",
+        "frames": 43,
+        "split": "train"
+      },
+      {
+        "video": "motorbike",
+        "exp_id": "2",
+        "frames": 43,
+        "split": "train"
+      },
+      {
+        "video": "motorbike",
+        "exp_id": "4",
+        "frames": 43,
+        "split": "train"
+      },
+      {
+        "video": "motorbike",
+        "exp_id": "5",
+        "frames": 43,
+        "split": "train"
+      },
+      {
+        "video": "night-race",
+        "exp_id": "0",
+        "frames": 46,
+        "split": "train"
+      },
+      {
+        "video": "night-race",
+        "exp_id": "1",
+        "frames": 46,
+        "split": "train"
+      },
+      {
+        "video": "night-race",
+        "exp_id": "4",
+        "frames": 46,
+        "split": "train"
+      },
+      {
+        "video": "night-race",
+        "exp_id": "5",
+        "frames": 46,
+        "split": "train"
+      },
+      {
+        "video": "schoolgirls",
+        "exp_id": "0",
+        "frames": 80,
+        "split": "train"
+      },
+      {
+        "video": "schoolgirls",
+        "exp_id": "1",
+        "frames": 80,
+        "split": "train"
+      },
+      {
+        "video": "schoolgirls",
+        "exp_id": "10",
+        "frames": 80,
+        "split": "train"
+      },
+      {
+        "video": "schoolgirls",
+        "exp_id": "11",
+        "frames": 80,
+        "split": "train"
+      },
+      {
+        "video": "schoolgirls",
+        "exp_id": "4",
+        "frames": 80,
+        "split": "train"
+      },
+      {
+        "video": "schoolgirls",
+        "exp_id": "5",
+        "frames": 80,
+        "split": "train"
+      },
+      {
+        "video": "scooter-gray",
+        "exp_id": "0",
+        "frames": 75,
+        "split": "train"
+      },
+      {
+        "video": "scooter-gray",
+        "exp_id": "1",
+        "frames": 75,
+        "split": "train"
+      },
+      {
+        "video": "scooter-gray",
+        "exp_id": "4",
+        "frames": 75,
+        "split": "train"
+      },
+      {
+        "video": "scooter-gray",
+        "exp_id": "5",
+        "frames": 75,
+        "split": "train"
+      },
+      {
+        "video": "sheep",
+        "exp_id": "0",
+        "frames": 68,
+        "split": "train"
+      },
+      {
+        "video": "sheep",
+        "exp_id": "1",
+        "frames": 68,
+        "split": "train"
+      },
+      {
+        "video": "sheep",
+        "exp_id": "10",
+        "frames": 68,
+        "split": "train"
+      },
+      {
+        "video": "sheep",
+        "exp_id": "11",
+        "frames": 68,
+        "split": "train"
+      },
+      {
+        "video": "sheep",
+        "exp_id": "4",
+        "frames": 68,
+        "split": "train"
+      },
+      {
+        "video": "sheep",
+        "exp_id": "5",
+        "frames": 68,
+        "split": "train"
+      },
+      {
+        "video": "stunt",
+        "exp_id": "0",
+        "frames": 71,
+        "split": "train"
+      },
+      {
+        "video": "stunt",
+        "exp_id": "1",
+        "frames": 71,
+        "split": "train"
+      },
+      {
+        "video": "stunt",
+        "exp_id": "4",
+        "frames": 71,
+        "split": "train"
+      },
+      {
+        "video": "stunt",
+        "exp_id": "5",
+        "frames": 71,
+        "split": "train"
+      },
+      {
+        "video": "surf",
+        "exp_id": "0",
+        "frames": 55,
+        "split": "train"
+      },
+      {
+        "video": "surf",
+        "exp_id": "1",
+        "frames": 55,
+        "split": "train"
+      },
+      {
+        "video": "surf",
+        "exp_id": "4",
+        "frames": 55,
+        "split": "train"
+      },
+      {
+        "video": "surf",
+        "exp_id": "5",
+        "frames": 55,
+        "split": "train"
+      },
+      {
+        "video": "tennis",
+        "exp_id": "0",
+        "frames": 70,
+        "split": "train"
+      },
+      {
+        "video": "tennis",
+        "exp_id": "1",
+        "frames": 70,
+        "split": "train"
+      },
+      {
+        "video": "tennis",
+        "exp_id": "4",
+        "frames": 70,
+        "split": "train"
+      },
+      {
+        "video": "tennis",
+        "exp_id": "5",
+        "frames": 70,
+        "split": "train"
+      },
+      {
+        "video": "tractor-sand",
+        "exp_id": "0",
+        "frames": 76,
+        "split": "train"
+      },
+      {
+        "video": "tractor-sand",
+        "exp_id": "1",
+        "frames": 76,
+        "split": "train"
+      },
+      {
+        "video": "tractor-sand",
+        "exp_id": "10",
+        "frames": 76,
+        "split": "train"
+      },
+      {
+        "video": "tractor-sand",
+        "exp_id": "4",
+        "frames": 76,
+        "split": "train"
+      },
+      {
+        "video": "tractor-sand",
+        "exp_id": "5",
+        "frames": 76,
+        "split": "train"
+      },
+      {
+        "video": "walking",
+        "exp_id": "0",
+        "frames": 72,
+        "split": "train"
+      },
+      {
+        "video": "walking",
+        "exp_id": "1",
+        "frames": 72,
+        "split": "train"
+      },
+      {
+        "video": "walking",
+        "exp_id": "4",
+        "frames": 72,
+        "split": "train"
+      },
+      {
+        "video": "walking",
+        "exp_id": "5",
+        "frames": 72,
+        "split": "train"
+      }
+    ],
+    "available_caches": {
+      "p1_train_decisions": "/mnt/data0/qiaomai/Documents/reports/p1_candidate_selector_v1/results/external_train_p1_v1/davis/decisions.npz",
+      "k8_always_task_masks": 123,
+      "dino_mask_cache": 123,
+      "p2_cross_domain_train_v3_feature_dim": 36
+    },
+    "isolation_evidence": {
+      "p2_cross_domain_train_v3_p1_state": "adopted P1; external P1 changed frames are present in /mnt/data0/qiaomai/Documents/reports/p1_candidate_selector_v1/results/p2_cross_domain_train_v3/davis_build.log",
+      "frozen_model_feature_dims": {
+        "empty": 436,
+        "a_u2_and_et": 512,
+        "ccmf_v3": 496,
+        "ccmf_v5": 573
+      },
+      "missing_exact_inputs": [
+        "davis/features_combined records with frozen fields",
+        "davis/global_presence_v1-style 48-d table",
+        "davis/clip_presence_v2-style 76-d table",
+        "davis/mask_motion table",
+        "davis/patch_memory_v2 table",
+        "davis/region_quality_v1 table",
+        "davis/nomem_support_v1 table",
+        "davis/clip_patch_v3 table",
+        "davis/patch_gate_context_v1 and p1only_gate_dino_v1 grids",
+        "davis/kind<=5 CCMF candidate table with exact96 labels"
+      ]
+    }
+  },
+  "ytvos": {
+    "status": "BLOCKED_EXACT_FROZEN_FEATURES_MISSING",
+    "selection_rule": "all train-split tasks for first 30 unique videos by sha256('p1p2-r0-external-v1|dataset|video')",
+    "available_train_tasks": 632,
+    "available_train_videos": 300,
+    "selected_videos": [
+      "0e0930474b",
+      "0eb403a222",
+      "0fb173695b",
+      "16adde065e",
+      "1de4a9e537",
+      "25ad437e29",
+      "29dde5f12b",
+      "360e25da17",
+      "4399ffade3",
+      "4baa1ed4aa",
+      "4fca07ad01",
+      "5bc77844da",
+      "5d1e24b6e3",
+      "619812a1a7",
+      "6927723ba5",
+      "6cb2ee722a",
+      "747f1b1f2f",
+      "79e20fc008",
+      "7f559f9d4a",
+      "a71e0481f5",
+      "af8ad72057",
+      "b6d79a0845",
+      "b9d3b92169",
+      "baedae3442",
+      "bd5b2e2848",
+      "d2a58b4fa6",
+      "dac361e828",
+      "de74a601d3",
+      "e29e9868a8",
+      "f9750192a4"
+    ],
+    "selected_task_count": 66,
+    "selected_frame_count": 1621,
+    "selected_tasks": [
+      {
+        "video": "0e0930474b",
+        "exp_id": "cat_person",
+        "frames": 19,
+        "split": "train"
+      },
+      {
+        "video": "0e0930474b",
+        "exp_id": "cat_sedan",
+        "frames": 19,
+        "split": "train"
+      },
+      {
+        "video": "0eb403a222",
+        "exp_id": "cat_hand",
+        "frames": 20,
+        "split": "train"
+      },
+      {
+        "video": "0eb403a222",
+        "exp_id": "cat_knife",
+        "frames": 20,
+        "split": "train"
+      },
+      {
+        "video": "0fb173695b",
+        "exp_id": "cat_hat",
+        "frames": 20,
+        "split": "train"
+      },
+      {
+        "video": "0fb173695b",
+        "exp_id": "cat_paddle",
+        "frames": 20,
+        "split": "train"
+      },
+      {
+        "video": "0fb173695b",
+        "exp_id": "cat_person",
+        "frames": 20,
+        "split": "train"
+      },
+      {
+        "video": "16adde065e",
+        "exp_id": "cat_cat",
+        "frames": 20,
+        "split": "train"
+      },
+      {
+        "video": "16adde065e",
+        "exp_id": "cat_hat",
+        "frames": 20,
+        "split": "train"
+      },
+      {
+        "video": "16adde065e",
+        "exp_id": "cat_person",
+        "frames": 20,
+        "split": "train"
+      },
+      {
+        "video": "1de4a9e537",
+        "exp_id": "cat_bear",
+        "frames": 20,
+        "split": "train"
+      },
+      {
+        "video": "1de4a9e537",
+        "exp_id": "cat_person",
+        "frames": 20,
+        "split": "train"
+      },
+      {
+        "video": "25ad437e29",
+        "exp_id": "cat_boat",
+        "frames": 20,
+        "split": "train"
+      },
+      {
+        "video": "25ad437e29",
+        "exp_id": "cat_person",
+        "frames": 20,
+        "split": "train"
+      },
+      {
+        "video": "29dde5f12b",
+        "exp_id": "cat_airplane",
+        "frames": 18,
+        "split": "train"
+      },
+      {
+        "video": "29dde5f12b",
+        "exp_id": "cat_motorbike",
+        "frames": 18,
+        "split": "train"
+      },
+      {
+        "video": "29dde5f12b",
+        "exp_id": "cat_person",
+        "frames": 18,
+        "split": "train"
+      },
+      {
+        "video": "360e25da17",
+        "exp_id": "cat_boat",
+        "frames": 20,
+        "split": "train"
+      },
+      {
+        "video": "360e25da17",
+        "exp_id": "cat_paddle",
+        "frames": 20,
+        "split": "train"
+      },
+      {
+        "video": "360e25da17",
+        "exp_id": "cat_person",
+        "frames": 20,
+        "split": "train"
+      },
+      {
+        "video": "4399ffade3",
+        "exp_id": "cat_camel",
+        "frames": 20,
+        "split": "train"
+      },
+      {
+        "video": "4399ffade3",
+        "exp_id": "cat_cow",
+        "frames": 20,
+        "split": "train"
+      },
+      {
+        "video": "4399ffade3",
+        "exp_id": "cat_person",
+        "frames": 20,
+        "split": "train"
+      },
+      {
+        "video": "4baa1ed4aa",
+        "exp_id": "cat_person",
+        "frames": 19,
+        "split": "train"
+      },
+      {
+        "video": "4baa1ed4aa",
+        "exp_id": "cat_truck",
+        "frames": 19,
+        "split": "train"
+      },
+      {
+        "video": "4fca07ad01",
+        "exp_id": "cat_motorbike",
+        "frames": 19,
+        "split": "train"
+      },
+      {
+        "video": "4fca07ad01",
+        "exp_id": "cat_person",
+        "frames": 19,
+        "split": "train"
+      },
+      {
+        "video": "5bc77844da",
+        "exp_id": "cat_lion",
+        "frames": 36,
+        "split": "train"
+      },
+      {
+        "video": "5bc77844da",
+        "exp_id": "cat_person",
+        "frames": 36,
+        "split": "train"
+      },
+      {
+        "video": "5d1e24b6e3",
+        "exp_id": "cat_hand",
+        "frames": 17,
+        "split": "train"
+      },
+      {
+        "video": "5d1e24b6e3",
+        "exp_id": "cat_sedan",
+        "frames": 17,
+        "split": "train"
+      },
+      {
+        "video": "619812a1a7",
+        "exp_id": "cat_bike",
+        "frames": 20,
+        "split": "train"
+      },
+      {
+        "video": "619812a1a7",
+        "exp_id": "cat_person",
+        "frames": 20,
+        "split": "train"
+      },
+      {
+        "video": "6927723ba5",
+        "exp_id": "cat_giant_panda",
+        "frames": 36,
+        "split": "train"
+      },
+      {
+        "video": "6927723ba5",
+        "exp_id": "cat_person",
+        "frames": 36,
+        "split": "train"
+      },
+      {
+        "video": "6cb2ee722a",
+        "exp_id": "cat_fox",
+        "frames": 36,
+        "split": "train"
+      },
+      {
+        "video": "6cb2ee722a",
+        "exp_id": "cat_hand",
+        "frames": 36,
+        "split": "train"
+      },
+      {
+        "video": "747f1b1f2f",
+        "exp_id": "cat_earless_seal",
+        "frames": 29,
+        "split": "train"
+      },
+      {
+        "video": "747f1b1f2f",
+        "exp_id": "cat_hand",
+        "frames": 29,
+        "split": "train"
+      },
+      {
+        "video": "79e20fc008",
+        "exp_id": "cat_person",
+        "frames": 20,
+        "split": "train"
+      },
+      {
+        "video": "79e20fc008",
+        "exp_id": "cat_skateboard",
+        "frames": 20,
+        "split": "train"
+      },
+      {
+        "video": "7f559f9d4a",
+        "exp_id": "cat_hand",
+        "frames": 29,
+        "split": "train"
+      },
+      {
+        "video": "7f559f9d4a",
+        "exp_id": "cat_hedgehog",
+        "frames": 29,
+        "split": "train"
+      },
+      {
+        "video": "a71e0481f5",
+        "exp_id": "cat_giant_panda",
+        "frames": 20,
+        "split": "train"
+      },
+      {
+        "video": "a71e0481f5",
+        "exp_id": "cat_person",
+        "frames": 20,
+        "split": "train"
+      },
+      {
+        "video": "af8ad72057",
+        "exp_id": "cat_person",
+        "frames": 36,
+        "split": "train"
+      },
+      {
+        "video": "af8ad72057",
+        "exp_id": "cat_snowboard",
+        "frames": 36,
+        "split": "train"
+      },
+      {
+        "video": "b6d79a0845",
+        "exp_id": "cat_frisbee",
+        "frames": 36,
+        "split": "train"
+      },
+      {
+        "video": "b6d79a0845",
+        "exp_id": "cat_person",
+        "frames": 36,
+        "split": "train"
+      },
+      {
+        "video": "b9d3b92169",
+        "exp_id": "cat_parachute",
+        "frames": 36,
+        "split": "train"
+      },
+      {
+        "video": "b9d3b92169",
+        "exp_id": "cat_person",
+        "frames": 36,
+        "split": "train"
+      },
+      {
+        "video": "baedae3442",
+        "exp_id": "cat_person",
+        "frames": 36,
+        "split": "train"
+      },
+      {
+        "video": "baedae3442",
+        "exp_id": "cat_skateboard",
+        "frames": 36,
+        "split": "train"
+      },
+      {
+        "video": "bd5b2e2848",
+        "exp_id": "cat_person",
+        "frames": 9,
+        "split": "train"
+      },
+      {
+        "video": "bd5b2e2848",
+        "exp_id": "cat_sign",
+        "frames": 9,
+        "split": "train"
+      },
+      {
+        "video": "bd5b2e2848",
+        "exp_id": "cat_train",
+        "frames": 9,
+        "split": "train"
+      },
+      {
+        "video": "d2a58b4fa6",
+        "exp_id": "cat_dog",
+        "frames": 19,
+        "split": "train"
+      },
+      {
+        "video": "d2a58b4fa6",
+        "exp_id": "cat_person",
+        "frames": 19,
+        "split": "train"
+      },
+      {
+        "video": "dac361e828",
+        "exp_id": "cat_airplane",
+        "frames": 36,
+        "split": "train"
+      },
+      {
+        "video": "dac361e828",
+        "exp_id": "cat_person",
+        "frames": 36,
+        "split": "train"
+      },
+      {
+        "video": "de74a601d3",
+        "exp_id": "cat_cat",
+        "frames": 36,
+        "split": "train"
+      },
+      {
+        "video": "de74a601d3",
+        "exp_id": "cat_lizard",
+        "frames": 36,
+        "split": "train"
+      },
+      {
+        "video": "e29e9868a8",
+        "exp_id": "cat_person",
+        "frames": 36,
+        "split": "train"
+      },
+      {
+        "video": "e29e9868a8",
+        "exp_id": "cat_tennis_racket",
+        "frames": 36,
+        "split": "train"
+      },
+      {
+        "video": "f9750192a4",
+        "exp_id": "cat_bear",
+        "frames": 19,
+        "split": "train"
+      },
+      {
+        "video": "f9750192a4",
+        "exp_id": "cat_fish",
+        "frames": 19,
+        "split": "train"
+      }
+    ],
+    "available_caches": {
+      "p1_train_decisions": "/mnt/data0/qiaomai/Documents/reports/p1_candidate_selector_v1/results/external_train_p1_v1/ytvos/decisions.npz",
+      "k8_always_task_masks": 632,
+      "dino_mask_cache": 632,
+      "p2_cross_domain_train_v3_feature_dim": 36
+    },
+    "isolation_evidence": {
+      "p2_cross_domain_train_v3_p1_state": "adopted P1; external P1 changed frames are present in /mnt/data0/qiaomai/Documents/reports/p1_candidate_selector_v1/results/p2_cross_domain_train_v3/ytvos_build.log",
+      "frozen_model_feature_dims": {
+        "empty": 436,
+        "a_u2_and_et": 512,
+        "ccmf_v3": 496,
+        "ccmf_v5": 573
+      },
+      "missing_exact_inputs": [
+        "ytvos/features_combined records with frozen fields",
+        "ytvos/global_presence_v1-style 48-d table",
+        "ytvos/clip_presence_v2-style 76-d table",
+        "ytvos/mask_motion table",
+        "ytvos/patch_memory_v2 table",
+        "ytvos/region_quality_v1 table",
+        "ytvos/nomem_support_v1 table",
+        "ytvos/clip_patch_v3 table",
+        "ytvos/patch_gate_context_v1 and p1only_gate_dino_v1 grids",
+        "ytvos/kind<=5 CCMF candidate table with exact96 labels"
+      ]
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "version": "p1p2_ccmf_rescue_mvp_r0_manifest_v1",
+  "created_at_utc": "2026-12-28T08:18:19.417773+00:00",
+  "script": {
+    "path": "/mnt/data0/qiaomai/Documents/reports/p1p2_ccmf_rescue_mvp_v1/r0_source_replay.py",
+    "sha256": "deb51192460bae7083e496de7a8621e65e7382baf7e5d9130d0ef6c735834605"
+  },
+  "frozen_assets": {
+    "path": "/mnt/data0/qiaomai/Documents/reports/p1p2_ccmf_rescue_mvp_v1/frozen_assets.json",
+    "sha256": "3f3ba48c8127437c0333bb09339609ce3b44af44c8bee14aa4f30df6bc1bbe03"
+  },
+  "outputs": {
+    "/mnt/data0/qiaomai/Documents/reports/p1p2_ccmf_rescue_mvp_v1/r0_source/source_action_rows.npz": {
+      "bytes": 424350,
+      "sha256": "fbbfc815943806c427a9d43aac71c5741a6cddd3563049a258436ba9b2ca831e"
+    },
+    "/mnt/data0/qiaomai/Documents/reports/p1p2_ccmf_rescue_mvp_v1/r0_source/source_per_expression.csv": {
+      "bytes": 64218,
+      "sha256": "898532dbfd65461b675fe9f15a755c979869451dc68574c4bddcf4bcd5c05d47"
+    },
+    "/mnt/data0/qiaomai/Documents/reports/p1p2_ccmf_rescue_mvp_v1/r0_source/source_sample_manifest.json": {
+      "bytes": 9378,
+      "sha256": "356502ebe746fd94d9bd7b2fbe3edd1b2a1daf5e338ad78f5ef05fa4225acc83"
+    },
+    "/mnt/data0/qiaomai/Documents/reports/p1p2_ccmf_rescue_mvp_v1/r0_source/source_policy_report.json": {
+      "bytes": 34187,
+      "sha256": "85b978881f7d2928ac5067cc53ab8106f98e955b9421b76c0ba2e65e51a4883b"
+    },
+    "/mnt/data0/qiaomai/Documents/reports/p1p2_ccmf_rescue_mvp_v1/r0_source/external_small_sample_manifest.json": {
+      "bytes": 27038,
+      "sha256": "c06d0239f88438e61567a41a08876ff76c5956ef2f92deb26bc7fe33245f0e77"
+    },
+    "/mnt/data0/qiaomai/Documents/reports/p1p2_ccmf_rescue_mvp_v1/r0_source/external_blocker_report.json": {
+      "bytes": 33038,
+      "sha256": "d985163f84bc4d246796150d69663ce073a3a590ef57c3a3cc62c5e92c6c3f71"
+    },
+    "/mnt/data0/qiaomai/Documents/reports/p1p2_ccmf_rescue_mvp_v1/r0_source/report.md": {
+      "bytes": 1631,
+      "sha256": "c7342535a18abe7f16f7d1cdb38c0792c2a64710d604a4391f62e18d51a6ac4f"
+    }
+  },
+  "status": {
+    "source_r0": "PASS_FIXED_FROZEN_REPLAY",
+    "external_r0": "BLOCKED_EXACT_FROZEN_FEATURES_MISSING_AND_DAVIS_CACHE_PARITY",
+    "official_submission": "NOT_RUN"
+  }
+}
