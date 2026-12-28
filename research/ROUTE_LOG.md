@@ -286,3 +286,27 @@
   gate. Reopen only with a new identity/ranking signal, not more time or
   another persistence threshold.
 
+## 2026-12-28 SAMWISE memory/no-memory identity audit | signal found
+
+- Read-only audit on the fixed 100 train-side same-video different-target
+  counterfactual pairs with current-K8 clips; no training, threshold
+  scan, candidate change, or sealed split. M0 baseline parity was exact
+  on all 40 overlapping query rows.
+- No-memory internal support: AUROC `0.8741`, primary/alternate
+  `0.79/0.91`, paired-both `0.72`; memory branch `0.8451`,
+  `0.74/0.83`, paired `0.61`; final P1 `0.8428`, `0.73/0.84`,
+  paired `0.61`. Dual mean (`0.8706/0.67`) and CME weighting
+  (`0.8614/0.66`) do not beat no-memory alone.
+- Complementarity over 200 real queries: both correct `155`, memory-only
+  `2`, no-memory-only `15`, both wrong `28`; mean branch mask IoU
+  `0.7830`, pointer cosine `-0.0839`. CME p_no_mem `0.2127` does not
+  arbitrate identity-correct branch cases.
+- Text controls: no-memory real abs margin `0.578` vs neutral `0.225`
+  and shuffled `0.234`; A preference near chance on controls. Internal
+  text-conditioned signal exists.
+- Decision: keep P1/P2 claims frozen; next evidence-bearing step is a
+  lightweight identity head over SAMWISE no-memory internal features
+  with memory-path disagreement as secondary context, not a branch
+  average or new hard gate. Full529 natural deployment gain and external
+  generalization remain unverified.
+

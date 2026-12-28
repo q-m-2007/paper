@@ -185,3 +185,20 @@ candidate to a positive action. Waiting keeps P1 low during those
 frames. The missing thing is a causal identity/ranking signal, not more
 time.
 
+## 2026-12-28: SAMWISE's no-memory branch is an underused identity signal
+
+On 100 fixed same-video counterfactual pairs, SAMWISE's raw no-memory
+branch ranked the true target better than the final P1 output
+(paired-both `0.72` vs `0.61`, AUROC `0.8741` vs `0.8428`). The
+memory branch and final P1 were almost indistinguishable
+(`0.8451 / 0.61`), while simple dual averaging diluted the no-memory
+evidence. In 200 real queries, no-memory was exclusively correct in 15
+and memory exclusively correct in only 2; both were wrong in 28.
+
+This is the first internal-branch audit showing that the final output
+does not use all available text-instance evidence. It is still a
+fixed GT-enriched mechanism result, not natural J&F; the next step is
+to test a light identity head on the no-memory internal features and
+measure natural five-fold deployment plus risk slices before claiming
+generalization.
+

@@ -79,3 +79,16 @@
   waiting-time problem.
 - The route is stopped for the current features. The next change needs a
   new causal identity/ranking signal, not another temporal threshold.
+
+## SAMWISE internal dual-path audit (mechanism evidence, not deployed J&F)
+
+- On the fixed 100 train-side counterfactual pairs, raw no-memory branch
+  target-other AUROC `0.8741` and paired-both `0.72`, versus final P1
+  `0.8428 / 0.61`; memory branch `0.8451 / 0.61`. No-memory was
+  exclusively correct in `15/200` real queries vs memory `2/200`.
+- The signal is text-conditioned (real abs margin `0.578` vs neutral
+  `0.225` and shuffled `0.234`), with exact M0 baseline parity on 40
+  overlapping rows.
+- This does not replace the best deployed result: it is an internal
+  mechanism result on a GT-enriched fixed pair set. No natural full529
+  J&F or external-domain claim is made.

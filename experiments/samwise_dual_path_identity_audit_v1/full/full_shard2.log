@@ -1,0 +1,12 @@
+[ST_DEBUG] ok st.shape=(768,) dim=1
+[PRIOR_DEBUG] mode='0' text=(1, 768) pix=(1, 256, 64, 64)
+{"shard": 2, "done": 4, "total": 33, "elapsed_s": 18.37}
+{"shard": 2, "done": 8, "total": 33, "elapsed_s": 41.06}
+{"shard": 2, "done": 12, "total": 33, "elapsed_s": 63.04}
+{"shard": 2, "done": 16, "total": 33, "elapsed_s": 85.38}
+{"shard": 2, "done": 20, "total": 33, "elapsed_s": 102.88}
+{"shard": 2, "done": 24, "total": 33, "elapsed_s": 125.16}
+{"shard": 2, "done": 28, "total": 33, "elapsed_s": 149.02}
+{"shard": 2, "done": 32, "total": 33, "elapsed_s": 166.56}
+{"shard": 2, "done": 33, "total": 33, "elapsed_s": 171.82}
+{"shard": 2, "rows": 132, "output": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_dual_path_identity_audit_v1/full/rows_shard2.jsonl", "elapsed_s": 171.83}

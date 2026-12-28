@@ -1,0 +1,31 @@
+{
+  "version": "samwise_dual_path_identity_audit_v1",
+  "status": "completed_read_only_internal_audit",
+  "scope": "100 fixed train-side same-video different-target counterfactual pairs; current K=8 clip only; no training or threshold selection",
+  "remote_root": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_dual_path_identity_audit_v1",
+  "pairs": 100,
+  "queries": 400,
+  "valid_frames_total": 2504,
+  "devices": {
+    "physical_gpus": [1, 2, 3],
+    "gpu0_untouched": true
+  },
+  "code_sha256": {
+    "run_dual_path_identity_audit_v1.py": "a7f393b6e8ef26172bcbdc7b074ea8ec0f7f6520dbcfa07fa0a898d78d651554",
+    "aggregate_dual_path_identity_audit_v1.py": "1be4ec83f41e915d2c41fb5f12240b66f04e5b3ee034044e3fb2d0bc830a2fe6",
+    "contract.md": "4ca35b87b164b025c0bc5ef8ae5a270434ae4ce81fc1baf7d10c7f55a50c808f"
+  },
+  "output_sha256": {
+    "full/report.json": "38eacfd5c1219866e2786b539a210233846d1b364dc23c342187a0885ee0d7e4",
+    "full/rows_shard0.jsonl": "938370b4e85315811469a71598a43db49c85ad46c81e44b9fdd3df8f9c48267c",
+    "full/rows_shard1.jsonl": "c964e5af2e508402e0595ddc43fe4cbe56587cd75a6c3d76f19ecad48623b517",
+    "full/rows_shard2.jsonl": "c3ee01471164582932b5dc88aeac71625c5240fabd7b9c36568536e404a42f92"
+  },
+  "parity": {
+    "m0_reference": "samwise_multisem_prompt_v1/m0_probe20_clipfiltered_v2/scores.jsonl",
+    "matched_rows": 40,
+    "max_abs_support_diff": 0.0
+  },
+  "sealed_splits_read": [],
+  "verdict": "INTERNAL_DUAL_PATH_SIGNAL_EXISTS"
+}

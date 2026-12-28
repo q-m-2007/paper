@@ -313,3 +313,30 @@ Updated: 2026-12-28 15:26 CST
   a delayed accumulator on these features. This is C evidence that
   target identity/ranking, not waiting time, is the bottleneck.
 
+## 2026-12-28 SAMWISE internal memory/no-memory identity audit
+
+- Read-only audit on the fixed 100 train-side same-video different-target
+  counterfactual pairs (400 current-K8 queries; 2,504 valid candidate
+  frames), using physical GPU1/2/3 only. No training, threshold search,
+  candidate change, or sealed split access. M0 baseline parity on the
+  40 overlapping query rows is exact (`max abs support diff=0`).
+- The no-memory branch is the strongest internal evidence on this
+  diagnostic: target-other AUROC `0.8741`, primary/alternate accuracy
+  `0.79/0.91`, paired-both `0.72`; memory branch `0.8451`, `0.74/0.83`,
+  paired `0.61`; final P1 `0.8428`, `0.73/0.84`, paired `0.61`.
+  Simple dual mean is `0.8706 / 0.67` and CME-weighted is
+  `0.8614 / 0.66`; neither beats no-memory alone.
+- Complementary real queries: both correct `155/200`, memory-only `2/200`,
+  no-memory-only `15/200`, both wrong `28/200`. Mean branch mask IoU
+  `0.7830`, pointer cosine `-0.0839`; CME mean p_nomem `0.2127` does
+  not separate memory-only from no-memory-only correct cases.
+- Text controls for no-memory support: real abs margin `0.578` vs
+  neutral `0.225` and cross-video shuffled `0.234`; neutral/shuffled
+  A-preference near chance `0.48/0.47`. The internal signal is
+  text-conditioned, but this is a GT-enriched mechanism diagnostic, not
+  natural full529 J&F or cross-domain proof.
+- Next implication: investigate a lightweight identity head using
+  SAMWISE's no-memory internal query/mask features and memory-path
+  disagreement as secondary evidence; do not simply average branches or
+  trust the current CME arbitration. No selector integration is claimed.
+
