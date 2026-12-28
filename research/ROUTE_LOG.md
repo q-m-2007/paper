@@ -333,6 +333,13 @@
   Therefore a P1-only frozen gate is structurally insufficient for the
   full793 `+4.4` objective; next work must train internal identity
   representation and keep a P2 same-identity/both-wrong recovery path.
+- Follow-up tests closed the remaining frozen-readout variants:
+  rank-8 bilinear pooled-feature head inverted sign across dev32/dev64;
+  clip-level logistic was negative on train OOF and dev64; naive CMC
+  skip-conflict memory writing was `-1.065` on dev32. No full793 run.
+  Stop adding gates to frozen SAMWISE representations; next route must
+  alter the learned internal representation or a different causal
+  control point.
 
 ## 2026-12-28 19:23 | Internal pooled text-instance binding MVP failed
 

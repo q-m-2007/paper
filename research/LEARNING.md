@@ -236,3 +236,9 @@ claimed to reach `57.1 -> 61.5`; internal representation training must
 be paired with P2/local pixel correction, and both must be judged by
 final J&F rather than intermediate ranking metrics.
 
+The subsequent pooled-feature bilinear head and CMC test reinforce the
+same boundary: richer frozen features gave inconsistent signs across
+dev32/dev64, and skipping memory writes on M/L conflict lost `1.065`
+J&F. The next attempt must change what the learned baseline represents
+or how it predicts, not add another readout threshold.
+

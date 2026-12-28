@@ -67,6 +67,29 @@ gate; it must train the baseline-internal identity representation and
 jointly reserve a P2 same-identity correction path (or otherwise recover
 both-wrong frames). No full793 run is justified yet.
 
+## Follow-up: pooled internal features, bilinear head, clip-level gate, and CMC
+
+- Added same-forward pooled `pix_feat` vectors for both masks and both
+  branches plus the projected SAM decoder prompt CLS. On dev32 low-overlap
+  identity conflicts, the best prompt/feature cosine AUROC remained only
+  `0.54-0.55`.
+- A small rank-8 bilinear text/mask compatibility head trained on train64
+  was unstable across validation slices: an all-frame-label variant gave
+  train64 OOF `+0.090`, dev32 `+0.129`, but dev64 `-0.048`; a labeled-only
+  variant gave dev64 `+0.119` but dev32/train-OOF negative. This is not a
+  robust proof and must not be promoted.
+- A clip-level logistic arbitration head also failed to generalize:
+  train64 OOF below baseline (`49.657` vs `49.869`), dev32 at its best
+  threshold `+0.062`, dev64 `-0.318`.
+- First CMC memory policy (`skip_conflict`: skip write when M/L IoU<0.5)
+  on dev32 changed native J&F from `62.7661` to `61.7013` (`-1.0647`),
+  skipping `651/2239` writes. Naive hard consensus skipping is rejected.
+- Conclusion: none of the frozen-output P1 heads or naive memory-write
+  gates is a viable innovation. Do not run full793 on these policies.
+  A new route must change the learned baseline representation or a
+  different causal control point; more scalar/cosine gate variants are
+  closed.
+
 ## Baseline Parity
 
 - The original `eval_checkpoint.py` run with the frozen

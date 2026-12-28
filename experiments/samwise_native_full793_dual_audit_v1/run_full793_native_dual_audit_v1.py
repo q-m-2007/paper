@@ -144,6 +144,59 @@ def _restore_state(model, snapshot) -> None:
     model.last_frame_cme_applied = snapshot["last_frame_cme_applied"]
 
 
+class ControlledMemoryBank(dict):
+    """Causal consensus-write wrapper around SAMWISE's native bank dict."""
+
+    def __init__(self, owner, initial=None):
+        super().__init__()
+        self._owner = owner
+        if initial:
+            for key, value in initial.items():
+                super().__setitem__(key, value)
+
+    def __setitem__(self, key, value):
+        owner = self._owner
+        mode = getattr(owner, "_cmc_mode", "none")
+        if mode == "skip_conflict":
+            frames = getattr(owner, "_audit_clip_frames", None)
+            idx = int(key)
+            if frames is not None and 0 <= idx < len(frames):
+                abs_frame = int(frames[idx])
+            else:
+                abs_frame = idx
+            allow = getattr(owner, "_cmc_allow_writes", {}).get(
+                abs_frame, True
+            )
+            if not allow:
+                owner._cmc_skipped_writes = (
+                    int(getattr(owner, "_cmc_skipped_writes", 0)) + 1
+                )
+                return
+        super().__setitem__(key, value)
+
+
+def install_cmc_memory_bank(model, mode: str) -> None:
+    model._cmc_mode = str(mode)
+    model._cmc_allow_writes = {}
+    model._cmc_skipped_writes = 0
+    if mode == "none" or isinstance(model.memory_bank, ControlledMemoryBank):
+        return
+    base_class = model.__class__
+
+    class CMCControlledModel(base_class):
+        def __setattr__(self, name, value):
+            if (
+                name == "memory_bank"
+                and isinstance(value, dict)
+                and not isinstance(value, ControlledMemoryBank)
+            ):
+                value = ControlledMemoryBank(self, value)
+            super().__setattr__(name, value)
+
+    model.__class__ = CMCControlledModel
+    model.memory_bank = ControlledMemoryBank(model, model.memory_bank)
+
+
 def load_baseline_model(device: str = "cuda"):
     import opts
     from util.misc import on_load_checkpoint
@@ -276,6 +329,16 @@ class DualObserver:
             )
         except Exception:
             meta[f"{branch}_iou_pred"] = None
+        if branch == "l" and "m" in self.masks.get(int(frame), {}):
+            m_mask = _plane(self.masks[int(frame)]["m"]) > 0
+            l_mask = _plane(output.masks) > 0
+            inter = int((m_mask & l_mask).sum().item())
+            union = int((m_mask | l_mask).sum().item())
+            iou = 1.0 if union == 0 else float(inter / union)
+            meta["cmc_agree_iou"] = iou
+            self.model._cmc_allow_writes[int(frame)] = bool(
+                iou >= 0.5 or union == 0
+            )
 
     def __enter__(self):
         model = self.model
@@ -312,6 +375,19 @@ class DualObserver:
             # the real absolute frame id in the current clip.
             model._last_audit_frame = audit_frame
             self._capture("m", audit_frame, out)
+            state = backbone_out.state[idx]
+            if torch.is_tensor(state):
+                with torch.no_grad():
+                    prompt = model.sam.sam_prompt_encoder._embed_text(
+                        state.detach().float().reshape(1, -1)
+                    )
+                self.meta[audit_frame]["prompt_cls"] = (
+                    prompt.detach()
+                    .float()
+                    .cpu()
+                    .reshape(-1)
+                    .numpy()
+                )
             will_call_native_n = bool(
                 model.use_cme_head
                 and memory_idx - model.last_frame_cme_applied
@@ -424,6 +500,9 @@ class DualObserver:
                     "cos_memL_vs_nomemL": cosine(m_L, n_L),
                 }
             )
+            meta["cmc_write_allowed"] = bool(
+                self.model._cmc_allow_writes.get(frame, True)
+            )
             out[frame] = {
                 "m_full": m_full,
                 "l_full": l_full,
@@ -432,6 +511,12 @@ class DualObserver:
                 "m_confidence": m_conf,
                 "l_confidence": l_conf,
                 "meta": meta,
+                "pooled_vectors": {
+                    "m_mem": m_M,
+                    "m_nomem": n_M,
+                    "l_mem": m_L,
+                    "l_nomem": n_L,
+                },
             }
         return out
 
@@ -518,6 +603,11 @@ def main() -> None:
     parser.add_argument("--limit-expressions", type=int, default=0)
     parser.add_argument("--only-list", type=Path, default=None)
     parser.add_argument("--split", default="valid_u", choices=["train", "valid_u"])
+    parser.add_argument(
+        "--cmc-mode",
+        default="none",
+        choices=["none", "skip_conflict"],
+    )
     parser.add_argument("--threshold", type=float, default=0.5)
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
@@ -587,6 +677,7 @@ def main() -> None:
         tasks = tasks[: args.limit_expressions]
 
     model, model_args = load_baseline_model("cuda")
+    install_cmc_memory_bank(model, args.cmc_mode)
     model._gate_stats = [0, 0]
     started = time.monotonic()
     expr_rows = []
@@ -634,6 +725,13 @@ def main() -> None:
             "gt96": [],
         }
         frame_meta = {}
+        pooled_frames = {
+            "m_mem": [],
+            "m_nomem": [],
+            "l_mem": [],
+            "l_nomem": [],
+            "prompt_cls": [],
+        }
         obs = DualObserver(model)
         with obs:
             for start in range(0, n_frames, 8):
@@ -684,6 +782,15 @@ def main() -> None:
                         "l_confidence"
                     ]
                     frame_meta[frame] = clip_capture[frame]["meta"]
+                    vectors = clip_capture[frame]["pooled_vectors"]
+                    for name in ("m_mem", "m_nomem", "l_mem", "l_nomem"):
+                        pooled_frames[name].append(vectors[name])
+                    prompt_cls = frame_meta[frame].get("prompt_cls")
+                    pooled_frames["prompt_cls"].append(
+                        prompt_cls
+                        if prompt_cls is not None
+                        else np.zeros(256, dtype=np.float32)
+                    )
                 del output, native, images, clip_capture
                 torch.cuda.empty_cache()
 
@@ -863,6 +970,21 @@ def main() -> None:
                     for f in range(n_frames)
                 ]
             ).astype(np.float32),
+            m_mem_pooled=np.stack(pooled_frames["m_mem"]).astype(
+                np.float32
+            ),
+            m_nomem_pooled=np.stack(pooled_frames["m_nomem"]).astype(
+                np.float32
+            ),
+            l_mem_pooled=np.stack(pooled_frames["l_mem"]).astype(
+                np.float32
+            ),
+            l_nomem_pooled=np.stack(pooled_frames["l_nomem"]).astype(
+                np.float32
+            ),
+            prompt_cls=np.stack(pooled_frames["prompt_cls"]).astype(
+                np.float32
+            ),
         )
 
         for frame in range(n_frames):
@@ -934,6 +1056,8 @@ def main() -> None:
                 ),
                 "cme_applied": bool(frame in obs.applied_frames),
                 "observed_l": bool(frame in obs.observed_l_frames),
+                "cmc_agree_iou": meta_row.get("cmc_agree_iou"),
+                "cmc_write_allowed": meta_row.get("cmc_write_allowed"),
                 "m_correct_j05": bool(correct["m"][frame]),
                 "l_correct_j05": bool(correct["l"][frame]),
                 "native_correct_j05": bool(correct["native"][frame]),

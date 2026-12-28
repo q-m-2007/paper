@@ -390,4 +390,10 @@ Updated: 2026-12-28 15:26 CST
   perfect identity-switch P1 cannot alone meet the full793 `+4.4`
   target; internal identity training plus a P2 same-identity correction
   path (or other both-wrong recovery) is required.
+- Follow-up closure: pooled `pix_feat`/prompt CLS features gave only
+  `0.54-0.55` conflict AUROC; a rank-8 bilinear head was positive on one
+  dev slice (`+0.129`) and negative on the other (`-0.048`); clip-level
+  logistic arbitration was negative on train OOF and dev64; naive CMC
+  skip-conflict memory writing lost `-1.065` on dev32. Frozen-output P1
+  gates and naive memory-write gating are now closed; do not run full793.
 
