@@ -1,0 +1,126 @@
+{
+  "files": [
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_p1_prefix5_v1/full/raw/task0011_alternate_prefix56.npz",
+      "name": "task0011_alternate_prefix56.npz",
+      "bytes": 1913813676,
+      "sha256": "446741eec68be9a371282c21a8cc50e7e7aff5e075d6d020b356fbd24d768e5b"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_p1_prefix5_v1/full/raw/task0011_neutral_prefix56.npz",
+      "name": "task0011_neutral_prefix56.npz",
+      "bytes": 1913124740,
+      "sha256": "8dc722918520f7ba2bdd5d62ad57bfad0e61a762e1b08ee601f3b6dad17588d6"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_p1_prefix5_v1/full/raw/task0011_primary_prefix56.npz",
+      "name": "task0011_primary_prefix56.npz",
+      "bytes": 1913985764,
+      "sha256": "4825a0450b5b7d4d639afd377f386efc72db7e9ef20b4e5ea5ca55e536d3ab97"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_p1_prefix5_v1/full/raw/task0011_shuffled_prefix56.npz",
+      "name": "task0011_shuffled_prefix56.npz",
+      "bytes": 1915190380,
+      "sha256": "2cbca6372e67adc0828d682d93216fccd1d3d3059a978b0e62690b94dce2e4ab"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_p1_prefix5_v1/full/raw/task0150_alternate_prefix40.npz",
+      "name": "task0150_alternate_prefix40.npz",
+      "bytes": 1367624648,
+      "sha256": "626538f7e02e68c942313744f80a04529b4f4cb27dbe11052f9c33b72d4e3034"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_p1_prefix5_v1/full/raw/task0150_neutral_prefix40.npz",
+      "name": "task0150_neutral_prefix40.npz",
+      "bytes": 1367009172,
+      "sha256": "2082d6741fa383f430c7240a8045e4f6f344569bce2dfa793cb5901045083b81"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_p1_prefix5_v1/full/raw/task0150_primary_prefix40.npz",
+      "name": "task0150_primary_prefix40.npz",
+      "bytes": 1367500852,
+      "sha256": "e7c621ed4ed094043bcb96ebed888a6ec8a26143b9b7faf2ae0343810d51c2c0"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_p1_prefix5_v1/full/raw/task0150_shuffled_prefix40.npz",
+      "name": "task0150_shuffled_prefix40.npz",
+      "bytes": 1367623772,
+      "sha256": "95b5dc8d20a1aab7b68889c490c2c808b0bff8df9f46c21bb83e61ea958dc6d7"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_p1_prefix5_v1/full/raw/task0235_alternate_prefix38.npz",
+      "name": "task0235_alternate_prefix38.npz",
+      "bytes": 1299009184,
+      "sha256": "101dfec0f80c3ff6b974898ac700137cf6d104ca23213ec57713d79788a95b30"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_p1_prefix5_v1/full/raw/task0235_neutral_prefix38.npz",
+      "name": "task0235_neutral_prefix38.npz",
+      "bytes": 1298191912,
+      "sha256": "39fa6c98773a76b12ba3d4005143c8cc16ddae28f7ae5be58f98c5504021f717"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_p1_prefix5_v1/full/raw/task0235_primary_prefix38.npz",
+      "name": "task0235_primary_prefix38.npz",
+      "bytes": 1299593054,
+      "sha256": "5e3b9df5246147e3f9063351f8be4ac62852e10bcede6edcf7d9537c6761f369"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_p1_prefix5_v1/full/raw/task0235_shuffled_prefix38.npz",
+      "name": "task0235_shuffled_prefix38.npz",
+      "bytes": 1299125958,
+      "sha256": "4d675ed3132d9550346b7d55fa3f4920686597896afa043af433447fc1843a3a"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_p1_prefix5_v1/full/raw/task0495_alternate_prefix48.npz",
+      "name": "task0495_alternate_prefix48.npz",
+      "bytes": 1791553852,
+      "sha256": "e66cc27c22e443cfdefe9dd44ac3376182c2cca1c469d6613725f7a47650fa62"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_p1_prefix5_v1/full/raw/task0495_neutral_prefix48.npz",
+      "name": "task0495_neutral_prefix48.npz",
+      "bytes": 1790226316,
+      "sha256": "4bf8317f86747176e2befd812a53738f4cac086a3bdcefc3a044df3f422df9b3"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_p1_prefix5_v1/full/raw/task0495_primary_prefix48.npz",
+      "name": "task0495_primary_prefix48.npz",
+      "bytes": 1791406348,
+      "sha256": "f134629f1a1e90900cb0c4bfa938c97a2183242473e463abdd96b3adad95c699"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_p1_prefix5_v1/full/raw/task0495_shuffled_prefix48.npz",
+      "name": "task0495_shuffled_prefix48.npz",
+      "bytes": 1790226316,
+      "sha256": "7a40dfd980cf0d4b9263f1da40c7f3ff4f0118a2b980625a58aabdb85e6bd119"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_p1_prefix5_v1/full/raw/task0525_alternate_prefix40.npz",
+      "name": "task0525_alternate_prefix40.npz",
+      "bytes": 1367256048,
+      "sha256": "961e16af941f8e913cdd93af1806af79861eb5198e848ea095dfa2192523c0ff"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_p1_prefix5_v1/full/raw/task0525_neutral_prefix40.npz",
+      "name": "task0525_neutral_prefix40.npz",
+      "bytes": 1366517652,
+      "sha256": "0152a52db896c4ad4cf86c49fe79d8b5a981bab656478e645b08ecdd5a3b15de"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_p1_prefix5_v1/full/raw/task0525_primary_prefix40.npz",
+      "name": "task0525_primary_prefix40.npz",
+      "bytes": 1366517652,
+      "sha256": "823d25ca130210a6f26146221f875824fcb162f16486a9340fe015550632b7e5"
+    },
+    {
+      "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/samwise_native_p1_prefix5_v1/full/raw/task0525_shuffled_prefix40.npz",
+      "name": "task0525_shuffled_prefix40.npz",
+      "bytes": 1367009332,
+      "sha256": "5afc63448ef6eab4bd6f8bf2c945fafd0b851b5366e5960ba538aa2a6a3297c2"
+    }
+  ],
+  "count": 20,
+  "total_bytes": 30952506628
+}

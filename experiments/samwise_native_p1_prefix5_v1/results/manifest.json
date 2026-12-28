@@ -1,0 +1,202 @@
+{
+  "experiment": "samwise_native_p1_prefix5_v1",
+  "created_by": "aggregate_prefix5_native_dual_v1.py",
+  "checkpoint": {
+    "path": "/mnt/data0/qiaomai/Documents/weights/samwise_mevis.pth",
+    "sha256": "92f2c48ecc9695ce87abb12cbf5bb073c5e5aa516e810af35477ba5324e195e7"
+  },
+  "source": {
+    "samwise_py": "50ab6736523ce9ebbd11933f27284163815769358098e64d036fe936441255a4",
+    "conditional_memory_encoder_py": "bb626bf7a08515a8e2053a6e310e1907093aaf48035e957ad7dfa0840378e177",
+    "collector_py": "d8238d4d9fdcea8e1f9926cd59d81970566a2311dd9e579ef360661d15ecf9ac"
+  },
+  "input_manifest": {
+    "path": "/mnt/data0/qiaomai/Documents/reports/upstream_candidate_recovery_v1/DOT_NATIVE_P1_PREFIX5_MANIFEST_2026-12-28.json",
+    "sha256": "4afd322714ae7b93b0173f81777716fd75a1559bfcb92c6c18d178dc1a48d7c0"
+  },
+  "model_config": {
+    "anchor_mode": "clip",
+    "causal_hsa": 0,
+    "text_agg": "mean",
+    "text_tokens": 1,
+    "text_skip_cls": 0,
+    "text_pool": 0,
+    "gate_stats": 1,
+    "strict_causal_k8": true,
+    "training": false
+  },
+  "devices": {
+    "shard0": "GPU1",
+    "shard1": "GPU2",
+    "shard2": "GPU3",
+    "shard3": "GPU1",
+    "shard4": "GPU2",
+    "gpu0": "untouched (FeVOS)"
+  },
+  "selection": "one per fold, start>=16, co_present>=4; ascending sha256(native-p1-prefix-v1|pair_id), no model scores used",
+  "pairs": [
+    {
+      "pair_id": "0:9ab382c375ea:1:9",
+      "task": 495,
+      "fold": 0,
+      "video": "9ab382c375ea",
+      "primary": {
+        "exp_id": "1",
+        "anno_id": 6639,
+        "expression": "The stationary cat not moving from its spot."
+      },
+      "alternate": {
+        "exp_id": "9",
+        "anno_id": 6640,
+        "expression": "The cat that wanders and changes its location."
+      },
+      "clip": {
+        "clip": 5,
+        "start": 40,
+        "end": 48,
+        "co_present_frames": 8,
+        "candidate_a_object_id": 126,
+        "candidate_b_object_id": 25,
+        "candidate_a_iou_target_a": 0.9725420726306466,
+        "candidate_b_iou_target_b": 0.9727475511589565,
+        "candidate_ab_overlap": 0.0,
+        "quality_sum": 1.9452896237896031
+      },
+      "qualifying_clips": 7
+    },
+    {
+      "pair_id": "1:dd99a54ca935:3:10",
+      "task": 525,
+      "fold": 1,
+      "video": "dd99a54ca935",
+      "primary": {
+        "exp_id": "3",
+        "anno_id": 4288,
+        "expression": "talking"
+      },
+      "alternate": {
+        "exp_id": "10",
+        "anno_id": 4290,
+        "expression": "seated then look to the right"
+      },
+      "clip": {
+        "clip": 4,
+        "start": 32,
+        "end": 40,
+        "co_present_frames": 7,
+        "candidate_a_object_id": 137,
+        "candidate_b_object_id": 168,
+        "candidate_a_iou_target_a": 0.9587063051290428,
+        "candidate_b_iou_target_b": 0.8863911046652163,
+        "candidate_ab_overlap": 0.0,
+        "quality_sum": 1.845097409794259
+      },
+      "qualifying_clips": 4
+    },
+    {
+      "pair_id": "2:7fc4e406d39e:3:1",
+      "task": 150,
+      "fold": 2,
+      "video": "7fc4e406d39e",
+      "primary": {
+        "exp_id": "3",
+        "anno_id": 6447,
+        "expression": "child frolicking football"
+      },
+      "alternate": {
+        "exp_id": "1",
+        "anno_id": 6448,
+        "expression": "white football kicked by a child"
+      },
+      "clip": {
+        "clip": 4,
+        "start": 32,
+        "end": 40,
+        "co_present_frames": 8,
+        "candidate_a_object_id": 5,
+        "candidate_b_object_id": 127,
+        "candidate_a_iou_target_a": 0.695,
+        "candidate_b_iou_target_b": 0.6923076923076923,
+        "candidate_ab_overlap": 0.0,
+        "quality_sum": 1.3873076923076924
+      },
+      "qualifying_clips": 1
+    },
+    {
+      "pair_id": "3:92bee97eb8cc:40:11",
+      "task": 11,
+      "fold": 3,
+      "video": "92bee97eb8cc",
+      "primary": {
+        "exp_id": "40",
+        "anno_id": 1448,
+        "expression": "human pushing motorcycle and moving forward"
+      },
+      "alternate": {
+        "exp_id": "11",
+        "anno_id": 1454,
+        "expression": "person moving forward on motorcycle"
+      },
+      "clip": {
+        "clip": 6,
+        "start": 48,
+        "end": 56,
+        "co_present_frames": 8,
+        "candidate_a_object_id": 130,
+        "candidate_b_object_id": 179,
+        "candidate_a_iou_target_a": 0.9078549848942599,
+        "candidate_b_iou_target_b": 0.9158016147635525,
+        "candidate_ab_overlap": 0.0,
+        "quality_sum": 1.8236565996578125
+      },
+      "qualifying_clips": 3
+    },
+    {
+      "pair_id": "4:8a6d1e3ca446:1:0",
+      "task": 235,
+      "fold": 4,
+      "video": "8a6d1e3ca446",
+      "primary": {
+        "exp_id": "1",
+        "anno_id": 4870,
+        "expression": "a lady is talking to the camera and passes ingredients to the man"
+      },
+      "alternate": {
+        "exp_id": "0",
+        "anno_id": 4869,
+        "expression": "a man is putting food in the blender"
+      },
+      "clip": {
+        "clip": 4,
+        "start": 32,
+        "end": 38,
+        "co_present_frames": 6,
+        "candidate_a_object_id": 19,
+        "candidate_b_object_id": 104,
+        "candidate_a_iou_target_a": 0.9711791067841138,
+        "candidate_b_iou_target_b": 0.9186213499281953,
+        "candidate_ab_overlap": 0.0,
+        "quality_sum": 1.889800456712309
+      },
+      "qualifying_clips": 4
+    }
+  ],
+  "pre_registered_gate": {
+    "t0_t1_parity": "binary exact, fp32 max_abs_diff<=1e-5, bank/gate/CME equal, primary native Base cache exact, complete prefix boundaries equal",
+    "directional_nomem": {
+      "real_auroc_min": 0.8,
+      "real_minus_shuffled_auroc_min": 0.1,
+      "paired_both_min": 0.65
+    },
+    "source_p1_exact96": 61.26771077677067,
+    "source_required": 63.0677108,
+    "official_required": 51.5
+  },
+  "commands": [
+    "CUDA_VISIBLE_DEVICES=1 python run_prefix5_native_dual_v1.py --shard-index 0 --shard-count 5 --output-dir full",
+    "CUDA_VISIBLE_DEVICES=2 python run_prefix5_native_dual_v1.py --shard-index 1 --shard-count 5 --output-dir full",
+    "CUDA_VISIBLE_DEVICES=3 python run_prefix5_native_dual_v1.py --shard-index 2 --shard-count 5 --output-dir full",
+    "CUDA_VISIBLE_DEVICES=1 python run_prefix5_native_dual_v1.py --shard-index 3 --shard-count 5 --output-dir full",
+    "CUDA_VISIBLE_DEVICES=2 python run_prefix5_native_dual_v1.py --shard-index 4 --shard-count 5 --output-dir full"
+  ]
+}
